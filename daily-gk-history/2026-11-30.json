@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "date": "2026-11-30",
+  "title": "Daily General Knowledge",
+  "questions": [
+    {
+      "id": "static-renewable-energy",
+      "category": "Environment",
+      "q": "Which energy source uses sunlight to generate electricity?",
+      "a": "Solar energy.",
+      "options": [
+        "Geothermal energy.",
+        "Wind energy.",
+        "Solar energy.",
+        "Hydropower."
+      ]
+    },
+    {
+      "id": "static-water-formula",
+      "category": "Science",
+      "q": "What is the chemical formula of water?",
+      "a": "H₂O.",
+      "options": [
+        "H₂O.",
+        "NaCl.",
+        "O₂.",
+        "CO₂."
+      ]
+    },
+    {
+      "id": "static-human-lungs",
+      "category": "Human Biology",
+      "q": "Which organs help humans breathe?",
+      "a": "The lungs.",
+      "options": [
+        "The lungs.",
+        "The pancreas.",
+        "The kidneys.",
+        "The stomach."
+      ]
+    },
+    {
+      "id": "static-science-red-planet",
+      "category": "Science & Space",
+      "q": "Which planet is commonly called the Red Planet?",
+      "a": "Mars.",
+      "options": [
+        "Jupiter.",
+        "Venus.",
+        "Mercury.",
+        "Mars."
+      ]
+    },
+    {
+      "id": "static-gk-world-ocean",
+      "category": "World Geography",
+      "q": "Which is the largest ocean on Earth?",
+      "a": "Pacific Ocean.",
+      "options": [
+        "Arctic Ocean.",
+        "Atlantic Ocean.",
+        "Pacific Ocean.",
+        "Indian Ocean."
+      ]
+    }
+  ]
+}

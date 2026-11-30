@@ -1,66 +1,66 @@
 {
   "schemaVersion": 3,
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "title": "Daily General Knowledge",
   "questions": [
     {
-      "id": "static-gk-si-force",
-      "category": "Physics",
-      "q": "What is the SI unit of force?",
-      "a": "Newton.",
-      "options": [
-        "Watt.",
-        "Joule.",
-        "Newton.",
-        "Pascal."
-      ]
-    },
-    {
-      "id": "static-sports-olympics",
-      "category": "Sports",
-      "q": "How often are the Summer Olympic Games normally held?",
-      "a": "Every four years.",
-      "options": [
-        "Every three years.",
-        "Every two years.",
-        "Every four years.",
-        "Every five years."
-      ]
-    },
-    {
-      "id": "static-gk-computer-keyboard",
-      "category": "Computers",
-      "q": "Which device is mainly used to type text into a computer?",
-      "a": "Keyboard.",
-      "options": [
-        "Speaker.",
-        "Monitor.",
-        "Keyboard.",
-        "Printer."
-      ]
-    },
-    {
-      "id": "otq-brain-teasers-2310",
-      "category": "brain-teasers",
-      "q": "There is a branch with 10 birds on it. I shot 2 of them and then 1 more. How many birds are left on the branch?",
-      "a": "0",
-      "options": [
-        "2",
-        "0",
-        "1",
-        "3"
-      ]
-    },
-    {
-      "id": "static-environment-tree-gas",
+      "id": "static-renewable-energy",
       "category": "Environment",
-      "q": "Which gas do green plants absorb from the air during photosynthesis?",
-      "a": "Carbon dioxide.",
+      "q": "Which energy source uses sunlight to generate electricity?",
+      "a": "Solar energy.",
       "options": [
-        "Hydrogen.",
-        "Nitrogen.",
-        "Oxygen.",
-        "Carbon dioxide."
+        "Geothermal energy.",
+        "Wind energy.",
+        "Solar energy.",
+        "Hydropower."
+      ]
+    },
+    {
+      "id": "static-water-formula",
+      "category": "Science",
+      "q": "What is the chemical formula of water?",
+      "a": "H₂O.",
+      "options": [
+        "H₂O.",
+        "NaCl.",
+        "O₂.",
+        "CO₂."
+      ]
+    },
+    {
+      "id": "static-human-lungs",
+      "category": "Human Biology",
+      "q": "Which organs help humans breathe?",
+      "a": "The lungs.",
+      "options": [
+        "The lungs.",
+        "The pancreas.",
+        "The kidneys.",
+        "The stomach."
+      ]
+    },
+    {
+      "id": "static-science-red-planet",
+      "category": "Science & Space",
+      "q": "Which planet is commonly called the Red Planet?",
+      "a": "Mars.",
+      "options": [
+        "Jupiter.",
+        "Venus.",
+        "Mercury.",
+        "Mars."
+      ]
+    },
+    {
+      "id": "static-gk-world-ocean",
+      "category": "World Geography",
+      "q": "Which is the largest ocean on Earth?",
+      "a": "Pacific Ocean.",
+      "options": [
+        "Arctic Ocean.",
+        "Atlantic Ocean.",
+        "Pacific Ocean.",
+        "Indian Ocean."
       ]
     }
   ]
