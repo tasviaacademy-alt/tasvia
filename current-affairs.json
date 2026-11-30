@@ -1,69 +1,69 @@
 {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "month": "November 2026",
   "title": "Daily Current Affairs",
   "items": [
     {
-      "category": "India",
-      "icon": "🇮🇳",
-      "title": "UNITE flags alleged job scam by Salem-based Stackly",
-      "text": "UNITE accuses Stackly of ₹200 crore job scam, recruitment fraud, salary delays, and withheld certificates across multiple Indian cities.",
-      "source": "The Hindu National, 2026-11-29",
-      "url": "https://www.thehindu.com/news/national/tamil-nadu/unite-flags-alleged-job-scam-by-salem-based-stackly/article71751529.ece"
+      "category": "Sports",
+      "icon": "🏆",
+      "title": "Musetti guides Italy past Alcaraz's Spain to Davis Cup glory",
+      "text": "The 27th-ranked Musetti then teamed up with Andrea Vavassori to take down Alcaraz and Marcel Granollers 6-2, 7-5 and hand Italy a second consecutive victory over Spain in a Davis Cup final",
+      "source": "The Hindu Sport, 2026-11-30",
+      "url": "https://www.thehindu.com/sport/tennis/musetti-guides-italy-past-alcarazs-spain-to-davis-cup-glory/article71759536.ece"
     },
     {
       "category": "India",
       "icon": "🇮🇳",
-      "title": "Former village official sentenced to jail for accepting bribe",
-      "text": "Former village field assistant in Malappuram jailed for three years for taking a ₹500 bribe to facilitate land tax payment.",
-      "source": "The Hindu National, 2026-11-29",
-      "url": "https://www.thehindu.com/news/national/kerala/former-village-official-sentenced-to-jail-for-accepting-bribe/article71754755.ece"
+      "title": "Mandaviya launches film to mark India’s Olympic campaign",
+      "text": "The edition was celebrated across 100 iconic locations and in every district in the country, with more than 1.5 lakh MY Bharat volunteers participating in cycling rallies across over 600 districts",
+      "source": "The Hindu National, 2026-11-30",
+      "url": "https://www.thehindu.com/sport/mandaviya-launches-film-to-mark-indias-olympic-campaign/article71758867.ece"
+    },
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "Will support 50% reservation for women if there is sub-quota for vulnerable sections: Tejashwi",
+      "text": "\"Those who are criticising us on the issue of women's reservation must first remember that the bill was passed in 2023 itself,\" said the RJD leader, referring to the Nari Shakti Vandan Adhiniyam",
+      "source": "The Hindu National, 2026-11-30",
+      "url": "https://www.thehindu.com/news/national/will-support-50-reservation-for-women-if-there-is-sub-quota-for-vulnerable-sections-tejashwi/article71758709.ece"
+    },
+    {
+      "category": "Economy",
+      "icon": "💹",
+      "title": "Tata Steel Board to weigh feedback on APL Apollo offer",
+      "text": "The purchase triggers ​a mandatory open offer for up to an additional 26% holding, ⁠allowing public shareholders to sell their stakes to Tata Steel",
+      "source": "The Hindu Business, 2026-11-30",
+      "url": "https://www.thehindu.com/business/Industry/tata-steel-board-to-weigh-feedback-on-apl-apollo-offer/article71758641.ece"
     },
     {
       "category": "World",
       "icon": "🌐",
-      "title": "Airstrike on Myanmar wedding venue kills around 20, say witnesses",
-      "text": "Myanmar has been in the throes of civil war since a coup deposed Aung San Suu Kyi's elected government in 2021, and monitoring group ACLED says more than 100,000 people have been killed on all sides",
-      "source": "The Hindu International, 2026-11-28",
-      "url": "https://www.thehindu.com/news/international/airstrike-on-myanmar-wedding-venue-kills-around-20-say-witnesses/article71755393.ece"
-    },
-    {
-      "category": "Economy",
-      "icon": "💹",
-      "title": "Jute Commissioner caps raw jute stockholding, sets December 10 deadline to offload excess stocks",
-      "text": "Jute mills and manufacturing units producing jute goods from raw jute can hold stocks equivalent to a maximum of 90 days’ consumption, based on their current production rates.",
-      "source": "The Hindu Business, 2026-11-28",
-      "url": "https://www.thehindu.com/business/jute-commissioner-caps-raw-jute-stockholding-sets-december-10-deadline-to-offload-excess-stocks/article71755019.ece"
-    },
-    {
-      "category": "Economy",
-      "icon": "💹",
-      "title": "BPCL approves ₹1.27-lakh crore refinery and petrochemical project in Andhra Pradesh",
-      "text": "The proposed complex will include a 9-million-tonne-per-annum (MMTPA) crude refinery and a 1.5-MMTPA mixed-feed ethylene cracker, taking the integrated complex’s combined throughput to 10.5 MMTPA.",
-      "source": "The Hindu Business, 2026-11-28",
-      "url": "https://www.thehindu.com/business/Industry/bpcl-approves-127-lakh-crore-refinery-and-petrochemical-project-in-andhra-pradesh/article71755031.ece"
+      "title": "Spain vote in an election dominated by housing issues and potential far-right gains",
+      "text": "Turnout reached 68.1% ‌by 6 p.m. (1700 GMT), up from ‌53.1% recorded at the same time during ‌the previous ‌national ⁠ballot in July ⁠2023",
+      "source": "The Hindu International, 2026-11-30",
+      "url": "https://www.thehindu.com/news/international/spain-vote-in-an-election-dominated-by-housing-issues-and-potential-far-right-gains/article71757302.ece"
     }
   ],
   "quiz": [
     {
-      "q": "According to the report “UNITE flags alleged job scam by Salem-based Stackly”, what monetary figure was mentioned?",
-      "a": "₹200 crore"
+      "q": "According to the report “Musetti guides Italy past Alcaraz's Spain to Davis Cup glory”, what monetary figure was mentioned?",
+      "a": "rs 6"
     },
     {
-      "q": "According to the report “Former village official sentenced to jail for accepting bribe”, what monetary figure was mentioned?",
-      "a": "₹500"
+      "q": "How many districts were mentioned in the story “Mandaviya launches film to mark India’s Olympic campaign”?",
+      "a": "600 districts"
     },
     {
-      "q": "How many people were mentioned in the story “Airstrike on Myanmar wedding venue kills around 20, say witnesses”?",
-      "a": "100,000 people"
+      "q": "What percentage was reported in the story “Will support 50% reservation for women if there is sub-quota for vulnerable sections: Tejashwi”?",
+      "a": "50%"
     },
     {
-      "q": "How many days were mentioned in the story “Jute Commissioner caps raw jute stockholding, sets December 10 deadline to offload excess stocks”?",
-      "a": "90 days"
+      "q": "What percentage was reported in the story “Tata Steel Board to weigh feedback on APL Apollo offer”?",
+      "a": "26%"
     },
     {
-      "q": "According to the report “BPCL approves ₹1.27-lakh crore refinery and petrochemical project in Andhra Pradesh”, what monetary figure was mentioned?",
-      "a": "₹1.27"
+      "q": "What percentage was reported in the story “Spain vote in an election dominated by housing issues and potential far-right gains”?",
+      "a": "68.1%"
     }
   ]
 }
