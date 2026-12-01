@@ -1,66 +1,66 @@
 {
   "schemaVersion": 3,
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "title": "Daily General Knowledge",
   "questions": [
     {
-      "id": "static-renewable-energy",
-      "category": "Environment",
-      "q": "Which energy source uses sunlight to generate electricity?",
-      "a": "Solar energy.",
-      "options": [
-        "Geothermal energy.",
-        "Wind energy.",
-        "Solar energy.",
-        "Hydropower."
-      ]
-    },
-    {
-      "id": "static-water-formula",
+      "id": "static-solar-planet",
       "category": "Science",
-      "q": "What is the chemical formula of water?",
-      "a": "H₂O.",
+      "q": "Which is the largest planet in our Solar System?",
+      "a": "Jupiter.",
       "options": [
-        "H₂O.",
-        "NaCl.",
-        "O₂.",
-        "CO₂."
-      ]
-    },
-    {
-      "id": "static-human-lungs",
-      "category": "Human Biology",
-      "q": "Which organs help humans breathe?",
-      "a": "The lungs.",
-      "options": [
-        "The lungs.",
-        "The pancreas.",
-        "The kidneys.",
-        "The stomach."
-      ]
-    },
-    {
-      "id": "static-science-red-planet",
-      "category": "Science & Space",
-      "q": "Which planet is commonly called the Red Planet?",
-      "a": "Mars.",
-      "options": [
+        "Neptune.",
         "Jupiter.",
-        "Venus.",
-        "Mercury.",
-        "Mars."
+        "Earth.",
+        "Saturn."
       ]
     },
     {
-      "id": "static-gk-world-ocean",
-      "category": "World Geography",
-      "q": "Which is the largest ocean on Earth?",
-      "a": "Pacific Ocean.",
+      "id": "static-human-heart",
+      "category": "Human Biology",
+      "q": "Which organ pumps blood around the human body?",
+      "a": "The heart.",
       "options": [
-        "Arctic Ocean.",
-        "Atlantic Ocean.",
-        "Pacific Ocean.",
-        "Indian Ocean."
+        "The liver.",
+        "The lungs.",
+        "The kidneys.",
+        "The heart."
+      ]
+    },
+    {
+      "id": "static-national-bird",
+      "category": "National Symbols",
+      "q": "What is the national bird of India?",
+      "a": "The Indian peacock.",
+      "options": [
+        "The Indian parrot.",
+        "The sarus crane.",
+        "The Indian peacock.",
+        "The Himalayan monal."
+      ]
+    },
+    {
+      "id": "static-sports-chess",
+      "category": "Sports",
+      "q": "How many squares are there on a standard chessboard?",
+      "a": "64.",
+      "options": [
+        "48.",
+        "100.",
+        "32.",
+        "64."
+      ]
+    },
+    {
+      "id": "static-economics-currency",
+      "category": "Economics",
+      "q": "What is the currency of India?",
+      "a": "The Indian rupee.",
+      "options": [
+        "The Sri Lankan rupee.",
+        "The Bangladeshi taka.",
+        "The Indian rupee.",
+        "The Nepalese rupee."
       ]
     }
   ]
