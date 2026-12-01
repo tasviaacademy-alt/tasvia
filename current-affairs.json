@@ -1,69 +1,69 @@
 {
-  "date": "2026-11-30",
-  "month": "November 2026",
+  "date": "2026-12-01",
+  "month": "December 2026",
   "title": "Daily Current Affairs",
   "items": [
     {
-      "category": "Sports",
-      "icon": "🏆",
-      "title": "Musetti guides Italy past Alcaraz's Spain to Davis Cup glory",
-      "text": "The 27th-ranked Musetti then teamed up with Andrea Vavassori to take down Alcaraz and Marcel Granollers 6-2, 7-5 and hand Italy a second consecutive victory over Spain in a Davis Cup final",
-      "source": "The Hindu Sport, 2026-11-30",
-      "url": "https://www.thehindu.com/sport/tennis/musetti-guides-italy-past-alcarazs-spain-to-davis-cup-glory/article71759536.ece"
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "Congress wrong in opposing Centre’s efforts to implement 33% quota for women, says Bharathi Shetty",
+      "text": "The former MLC says initiatives launched by PM Narendra Modi are contributing to political, social and economic empowerment of women",
+      "source": "The Hindu National, 2026-12-01",
+      "url": "https://www.thehindu.com/news/national/karnataka/congress-wrong-in-opposing-centres-efforts-to-implement-33-quota-for-women-says-bharathi-shetty/article71761354.ece"
     },
     {
       "category": "India",
       "icon": "🇮🇳",
-      "title": "Mandaviya launches film to mark India’s Olympic campaign",
-      "text": "The edition was celebrated across 100 iconic locations and in every district in the country, with more than 1.5 lakh MY Bharat volunteers participating in cycling rallies across over 600 districts",
-      "source": "The Hindu National, 2026-11-30",
-      "url": "https://www.thehindu.com/sport/mandaviya-launches-film-to-mark-indias-olympic-campaign/article71758867.ece"
-    },
-    {
-      "category": "India",
-      "icon": "🇮🇳",
-      "title": "Will support 50% reservation for women if there is sub-quota for vulnerable sections: Tejashwi",
-      "text": "\"Those who are criticising us on the issue of women's reservation must first remember that the bill was passed in 2023 itself,\" said the RJD leader, referring to the Nari Shakti Vandan Adhiniyam",
-      "source": "The Hindu National, 2026-11-30",
-      "url": "https://www.thehindu.com/news/national/will-support-50-reservation-for-women-if-there-is-sub-quota-for-vulnerable-sections-tejashwi/article71758709.ece"
-    },
-    {
-      "category": "Economy",
-      "icon": "💹",
-      "title": "Tata Steel Board to weigh feedback on APL Apollo offer",
-      "text": "The purchase triggers ​a mandatory open offer for up to an additional 26% holding, ⁠allowing public shareholders to sell their stakes to Tata Steel",
-      "source": "The Hindu Business, 2026-11-30",
-      "url": "https://www.thehindu.com/business/Industry/tata-steel-board-to-weigh-feedback-on-apl-apollo-offer/article71758641.ece"
+      "title": "Delimitation Bill 2026: Who’s backing the Bill and who isn’t?",
+      "text": "Centre introduces three Constitution Amendment bills to expand Lok Sabha seats and reserve 33% for women, while freezing delimitation figures until 2051; Know who backs the legislation and who doesn’t.",
+      "source": "The Hindu National, 2026-12-01",
+      "url": "https://www.thehindu.com/news/national/delimitation-bill-2026-who-backs-nda-and-who-does-not-lok-sabha-parliament-bill-update/article71759956.ece"
     },
     {
       "category": "World",
       "icon": "🌐",
-      "title": "Spain vote in an election dominated by housing issues and potential far-right gains",
-      "text": "Turnout reached 68.1% ‌by 6 p.m. (1700 GMT), up from ‌53.1% recorded at the same time during ‌the previous ‌national ⁠ballot in July ⁠2023",
-      "source": "The Hindu International, 2026-11-30",
-      "url": "https://www.thehindu.com/news/international/spain-vote-in-an-election-dominated-by-housing-issues-and-potential-far-right-gains/article71757302.ece"
+      "title": "Australia imposes $1,000 onshore visa fee to curb migration, visa overstays",
+      "text": "In September, the government banned foreign students from bringing partners and children to Australia, while student visa application fees have nearly quadrupled over four ‌years",
+      "source": "The Hindu International, 2026-12-01",
+      "url": "https://www.thehindu.com/news/international/australia-imposes-1000-onshore-visa-fee-to-curb-migration-visa-overstays/article71764350.ece"
+    },
+    {
+      "category": "Economy",
+      "icon": "💹",
+      "title": "UPI transactions ease from festive high to ₹31.13 lakh crore in November",
+      "text": "The transaction volume also declined by 3% to 24.72 billion as compared to 25.47 billion in October, according to data released by the National Payments Corporation of India (NPCI)",
+      "source": "The Hindu Business, 2026-12-01",
+      "url": "https://www.thehindu.com/business/Economy/upi-transactions-ease-from-festive-high-to-3113-lakh-crore-in-november/article71764209.ece"
+    },
+    {
+      "category": "Economy",
+      "icon": "💹",
+      "title": "Commercial LPG prices hiked ₹20 per cylinder, ATF slashed ₹23.58 per litre",
+      "text": "The price of a 5-kg Free Trade LPG cylinder has been increased by ₹5, taking the revised price in Delhi to ₹787 per cylinder from December 1",
+      "source": "The Hindu Business, 2026-12-01",
+      "url": "https://www.thehindu.com/business/Economy/commercial-lpg-prices-hiked-aviation-fuel-rates-cut-from-december-1/article71763743.ece"
     }
   ],
   "quiz": [
     {
-      "q": "According to the report “Musetti guides Italy past Alcaraz's Spain to Davis Cup glory”, what monetary figure was mentioned?",
-      "a": "rs 6"
+      "q": "What percentage was reported in the story “Congress wrong in opposing Centre’s efforts to implement 33% quota for women, says Bharathi Shetty”?",
+      "a": "33%"
     },
     {
-      "q": "How many districts were mentioned in the story “Mandaviya launches film to mark India’s Olympic campaign”?",
-      "a": "600 districts"
+      "q": "What percentage was reported in the story “Delimitation Bill 2026: Who’s backing the Bill and who isn’t?”?",
+      "a": "33%"
     },
     {
-      "q": "What percentage was reported in the story “Will support 50% reservation for women if there is sub-quota for vulnerable sections: Tejashwi”?",
-      "a": "50%"
+      "q": "According to the report “Australia imposes $1,000 onshore visa fee to curb migration, visa overstays”, what monetary figure was mentioned?",
+      "a": "$1,000"
     },
     {
-      "q": "What percentage was reported in the story “Tata Steel Board to weigh feedback on APL Apollo offer”?",
-      "a": "26%"
+      "q": "According to the report “UPI transactions ease from festive high to ₹31.13 lakh crore in November”, what monetary figure was mentioned?",
+      "a": "₹31.13 lakh crore"
     },
     {
-      "q": "What percentage was reported in the story “Spain vote in an election dominated by housing issues and potential far-right gains”?",
-      "a": "68.1%"
+      "q": "According to the report “Commercial LPG prices hiked ₹20 per cylinder, ATF slashed ₹23.58 per litre”, what monetary figure was mentioned?",
+      "a": "₹5,"
     }
   ]
 }
