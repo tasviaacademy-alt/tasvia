@@ -1,66 +1,66 @@
 {
   "schemaVersion": 3,
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "title": "Daily General Knowledge",
   "questions": [
     {
-      "id": "static-solar-planet",
+      "id": "static-space-isro",
+      "category": "Science & Space",
+      "q": "What is the name of India's national space agency?",
+      "a": "ISRO (Indian Space Research Organisation).",
+      "options": [
+        "BARC (Bhabha Atomic Research Centre).",
+        "CSIR (Council of Scientific and Industrial Research).",
+        "DRDO (Defence Research and Development Organisation).",
+        "ISRO (Indian Space Research Organisation)."
+      ]
+    },
+    {
+      "id": "static-national-anthem",
+      "category": "Indian Culture",
+      "q": "Who wrote the Indian national anthem, Jana Gana Mana?",
+      "a": "Rabindranath Tagore.",
+      "options": [
+        "Bankim Chandra Chattopadhyay.",
+        "Subhas Chandra Bose.",
+        "Rabindranath Tagore.",
+        "Sarojini Naidu."
+      ]
+    },
+    {
+      "id": "static-gk-transpiration",
+      "category": "Plant Science",
+      "q": "What is the process called in which plants release water vapour mainly through their leaves?",
+      "a": "Transpiration.",
+      "options": [
+        "Germination.",
+        "Pollination.",
+        "Fertilisation.",
+        "Transpiration."
+      ]
+    },
+    {
+      "id": "static-first-president",
+      "category": "Indian History",
+      "q": "Who was the first President of India?",
+      "a": "Dr. Rajendra Prasad.",
+      "options": [
+        "V. V. Giri.",
+        "Dr. Sarvepalli Radhakrishnan.",
+        "Dr. Rajendra Prasad.",
+        "Dr. Zakir Husain."
+      ]
+    },
+    {
+      "id": "static-gk-water-formula",
       "category": "Science",
-      "q": "Which is the largest planet in our Solar System?",
-      "a": "Jupiter.",
+      "q": "What is the chemical formula for water?",
+      "a": "H₂O.",
       "options": [
-        "Neptune.",
-        "Jupiter.",
-        "Earth.",
-        "Saturn."
-      ]
-    },
-    {
-      "id": "static-human-heart",
-      "category": "Human Biology",
-      "q": "Which organ pumps blood around the human body?",
-      "a": "The heart.",
-      "options": [
-        "The liver.",
-        "The lungs.",
-        "The kidneys.",
-        "The heart."
-      ]
-    },
-    {
-      "id": "static-national-bird",
-      "category": "National Symbols",
-      "q": "What is the national bird of India?",
-      "a": "The Indian peacock.",
-      "options": [
-        "The Indian parrot.",
-        "The sarus crane.",
-        "The Indian peacock.",
-        "The Himalayan monal."
-      ]
-    },
-    {
-      "id": "static-sports-chess",
-      "category": "Sports",
-      "q": "How many squares are there on a standard chessboard?",
-      "a": "64.",
-      "options": [
-        "48.",
-        "100.",
-        "32.",
-        "64."
-      ]
-    },
-    {
-      "id": "static-economics-currency",
-      "category": "Economics",
-      "q": "What is the currency of India?",
-      "a": "The Indian rupee.",
-      "options": [
-        "The Sri Lankan rupee.",
-        "The Bangladeshi taka.",
-        "The Indian rupee.",
-        "The Nepalese rupee."
+        "CO₂.",
+        "O₂.",
+        "NaCl.",
+        "H₂O."
       ]
     }
   ]
