@@ -1,66 +1,66 @@
 {
   "schemaVersion": 3,
-  "date": "2026-12-02",
-  "title": "Daily General Knowledge",
+  "date": "2026-12-03",
+  "title": "Daily Current Affairs",
   "questions": [
     {
-      "id": "static-space-isro",
-      "category": "Science & Space",
-      "q": "What is the name of India's national space agency?",
-      "a": "ISRO (Indian Space Research Organisation).",
+      "id": "ca-20261203-polity-01",
+      "category": "National Affairs",
+      "q": "Which House of Parliament took up the Constitution (132nd Amendment) Bill on 2 December 2026?",
+      "a": "The Rajya Sabha.",
       "options": [
-        "BARC (Bhabha Atomic Research Centre).",
-        "CSIR (Council of Scientific and Industrial Research).",
-        "DRDO (Defence Research and Development Organisation).",
-        "ISRO (Indian Space Research Organisation)."
+        "Lok Sabha.",
+        "Rajya Sabha.",
+        "State Legislative Council.",
+        "NITI Aayog."
       ]
     },
     {
-      "id": "static-national-anthem",
-      "category": "Indian Culture",
-      "q": "Who wrote the Indian national anthem, Jana Gana Mana?",
-      "a": "Rabindranath Tagore.",
+      "id": "ca-20261203-polity-02",
+      "category": "National Affairs",
+      "q": "What percentage of seats for women is proposed in the legislatures under the 2026 constitutional amendment bills?",
+      "a": "33% (one-third).",
       "options": [
-        "Bankim Chandra Chattopadhyay.",
-        "Subhas Chandra Bose.",
-        "Rabindranath Tagore.",
-        "Sarojini Naidu."
+        "10%.",
+        "25%.",
+        "33% (one-third).",
+        "50%."
       ]
     },
     {
-      "id": "static-gk-transpiration",
-      "category": "Plant Science",
-      "q": "What is the process called in which plants release water vapour mainly through their leaves?",
-      "a": "Transpiration.",
+      "id": "ca-20261203-food-03",
+      "category": "Government & Schemes",
+      "q": "According to a NITI Aayog–World Food Programme compendium, India's major food and nutrition schemes together reach approximately how many people?",
+      "a": "Nearly 100 crore people.",
       "options": [
-        "Germination.",
-        "Pollination.",
-        "Fertilisation.",
-        "Transpiration."
+        "Nearly 10 crore people.",
+        "Nearly 25 crore people.",
+        "Nearly 50 crore people.",
+        "Nearly 100 crore people."
       ]
     },
     {
-      "id": "static-first-president",
-      "category": "Indian History",
-      "q": "Who was the first President of India?",
-      "a": "Dr. Rajendra Prasad.",
+      "id": "ca-20261203-navy-04",
+      "category": "Defence",
+      "q": "What is the name of the Indian Navy operation involving deployment of ships in the Western Arabian Sea to protect Indian trade?",
+      "a": "Operation Urja Suraksha.",
       "options": [
-        "V. V. Giri.",
-        "Dr. Sarvepalli Radhakrishnan.",
-        "Dr. Rajendra Prasad.",
-        "Dr. Zakir Husain."
+        "Operation Sindoor.",
+        "Operation Urja Suraksha.",
+        "Operation Kaveri.",
+        "Operation Samudra Setu."
       ]
     },
     {
-      "id": "static-gk-water-formula",
-      "category": "Science",
-      "q": "What is the chemical formula for water?",
-      "a": "H₂O.",
+      "id": "ca-20261203-science-05",
+      "category": "Science & Technology",
+      "q": "Who became the first Indian to be appointed Foreign Secretary of the UK's Royal Society?",
+      "a": "Professor Krishnaswamy VijayRaghavan.",
       "options": [
-        "CO₂.",
-        "O₂.",
-        "NaCl.",
-        "H₂O."
+        "Dr. A.P.J. Abdul Kalam.",
+        "Professor Krishnaswamy VijayRaghavan.",
+        "Dr. R. Chidambaram.",
+        "Dr. K. Sivan."
       ]
     }
   ]
