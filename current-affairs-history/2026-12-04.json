@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-04",
+  "month": "December 2026",
+  "title": "Daily Current Affairs",
+  "items": [
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "Delimitation Bills: Rahul Gandhi alleges ₹1,000-crore deal to secure the numbers",
+      "text": "Rahul Gandhi accuses Modi-Shah of hijacking democracy as Rajya Sabha passes delimitation, 850-seat Lok Sabha plan, and 33% women's quota.",
+      "source": "The Hindu National, 2026-12-04",
+      "url": "https://www.thehindu.com/news/national/rahul-gandhi-press-meet-on-delimitation-bills-passing-in-delhi-on-december-3-2026/article71773391.ece"
+    },
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "Alcobev bodies urge Telangana govt. to clear ₹4,851 cr dues",
+      "text": "Science For All The weekly newsletter from science writers takes the jargon out of science and puts the fun in!",
+      "source": "The Hindu National, 2026-12-04",
+      "url": "https://www.thehindu.com/news/cities/Hyderabad/alcobev-bodies-urge-telangana-govt-to-clear-4851-cr-dues/article71774403.ece"
+    },
+    {
+      "category": "Economy",
+      "icon": "💹",
+      "title": "RBI drops $2 million threshold for foreign exchange risk reserve; exempts small firms",
+      "text": "In October, ⁠the RBI had mandated that forex dealers maintain a 20% foreign exchange risk reserve (FERR) on ‌derivative contracts used to buy foreign currency against the Rupee",
+      "source": "The Hindu Business, 2026-12-03",
+      "url": "https://www.thehindu.com/business/rbi-drops-2-million-threshold-for-foreign-exchange-risk-reserve-exempts-small-firms/article71774444.ece"
+    },
+    {
+      "category": "Economy",
+      "icon": "💹",
+      "title": "RBI revises norms for small finance banks seeking universal bank status",
+      "text": "The Reserve Bank of India on Thursday revised licensing norms for Small Finance Banks (SFBs) seeking to transition to universal banks, prescribing a minimum net worth of ₹1,000 crore along with average assets of ₹50,000 crore and a satisfactory track record.",
+      "source": "The Hindu Business, 2026-12-03",
+      "url": "https://www.thehindu.com/business/rbi-revises-norms-for-small-finance-banks-seeking-universal-bank-status/article71774449.ece"
+    },
+    {
+      "category": "Sports",
+      "icon": "🏆",
+      "title": "IPL 2027 auction: Stokes among 282 players in the fray",
+      "text": "Twenty-five players have opted for the top base price of ₹2 crore, of whom only two are Indians – Deepak Chahar and Avesh Khan",
+      "source": "The Hindu Sport, 2026-12-03",
+      "url": "https://www.thehindu.com/sport/cricket/ipl-2027-auction-stokes-among-282-players-in-the-fray/article71774415.ece"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "According to the report “Delimitation Bills: Rahul Gandhi alleges ₹1,000-crore deal to secure the numbers”, what monetary figure was mentioned?",
+      "a": "₹1,000"
+    },
+    {
+      "q": "According to the report “Alcobev bodies urge Telangana govt. to clear ₹4,851 cr dues”, what monetary figure was mentioned?",
+      "a": "₹4,851"
+    },
+    {
+      "q": "According to the report “RBI drops $2 million threshold for foreign exchange risk reserve; exempts small firms”, what monetary figure was mentioned?",
+      "a": "$2 million"
+    },
+    {
+      "q": "According to the report “RBI revises norms for small finance banks seeking universal bank status”, what monetary figure was mentioned?",
+      "a": "₹1,000 crore"
+    },
+    {
+      "q": "According to the report “IPL 2027 auction: Stokes among 282 players in the fray”, what monetary figure was mentioned?",
+      "a": "₹2 crore"
+    }
+  ]
+}
