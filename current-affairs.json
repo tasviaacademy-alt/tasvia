@@ -4,54 +4,66 @@
   "title": "Daily Current Affairs",
   "items": [
     {
-      "category": "Telangana State Affairs",
-      "icon": "🟣",
-      "title": "Singareni produces 5.48 million tonnes of coal in November",
-      "text": "Singareni Collieries Company Limited (SCCL) in Telangana produced 5.48 million tonnes of coal in November 2026, an increase of 2.6% compared with the same month last year. Its coal offtake also increased by 6.7%.",
-      "source": "Ministry of Coal, Press Information Bureau · 2 Dec 2026",
-      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2344736&lang=1&reg=48"
-    },
-    {
-      "category": "National Affairs",
+      "category": "India",
       "icon": "🇮🇳",
-      "title": "India enters the high human development category for the first time",
-      "text": "The UNDP Human Development Report 2026 places India in the high human development category for the first time, with a Human Development Index (HDI) value of 0.700 for 2025. HDI considers health, education and living standards.",
-      "source": "Press Information Bureau · 2 Dec 2026",
-      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2344817&lang=1&reg=3"
+      "title": "With Rajya Sabha nod, Parliament passes Constitution Amendment Bill to implement women’s quota",
+      "text": "Rajya Sabha approves motion to consider Constitution Amendment Bill for 33% women’s quota, with 177 in favor, 65 opposed, no abstentions.",
+      "source": "The Hindu National, 2026-12-03",
+      "url": "https://www.thehindu.com/news/national/delimitation-bill-women-quota-rajya-sabha-voting-parliament-special-session/article71772502.ece"
     },
     {
-      "category": "Economy & Banking",
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "Tamil Nadu govt. extends financial assistance scheme to kin of TV news journalists who die in service",
+      "text": "Tamil Nadu extends financial relief to visual media journalists’ families, offering up to ₹10 lakh for 20+ years of service.",
+      "source": "The Hindu National, 2026-12-03",
+      "url": "https://www.thehindu.com/news/national/tamil-nadu/tamil-nadu-government-extends-financial-assistance-scheme-to-kin-of-tv-news-journalists-who-die-in-service/article71772452.ece"
+    },
+    {
+      "category": "Economy",
       "icon": "💹",
-      "title": "RBI proposes raising the wilful-defaulter reporting threshold to ₹50 lakh",
-      "text": "In draft directions issued for public comments, the Reserve Bank of India has proposed increasing the threshold from ₹25 lakh to ₹50 lakh from 1 April 2027. This is a proposal, not yet a final rule. Comments are invited until 28 December 2026.",
-      "source": "Reserve Bank of India · 2 Dec 2026",
-      "url": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64107"
+      "title": "Rupee falls 14 paise to 93.09 against U.S. dollar",
+      "text": "Forex traders said downward pressure on the rupee came mainly from higher dollar demand by state-run oil marketing companies, which returned to the open spot market to source 50 per cent of their daily foreign exchange needs after RBI's recent decision",
+      "source": "The Hindu Business, 2026-12-03",
+      "url": "https://www.thehindu.com/business/markets/rupee-falls-14-paise-to-9309-against-us-dollar/article71771861.ece"
     },
     {
-      "category": "Government Schemes & Policies",
-      "icon": "🏛️",
-      "title": "Rajya Sabha takes up bills linked to 33% women’s reservation",
-      "text": "The Rajya Sabha took up the Constitution (132nd Amendment) Bill, 2026, along with related delimitation and Union Territories bills. The proposal concerns one-third reservation for women in the Lok Sabha and State Legislative Assemblies, subject to the required constitutional process.",
-      "source": "UPSC Current Affairs · 3 Dec 2026",
-      "url": "https://civilsnotes.in/current-affairs/2026-12-03-upsc-prelims-current-affairs"
+      "category": "Telangana",
+      "icon": "📰",
+      "title": "HMR holds first pre-bid meeting for ₹924-crore tender for 60 metro coaches",
+      "text": "The process for submission of technical and financial bids is expected to begin next month, and the contract could be awarded by April, according to senior officials",
+      "source": "The Hindu Telangana, 2026-12-03",
+      "url": "https://www.thehindu.com/news/cities/Hyderabad/hmr-holds-first-pre-bid-meeting-for-924-crore-tender-for-60-metro-coaches/article71769392.ece"
+    },
+    {
+      "category": "Economy",
+      "icon": "💹",
+      "title": "Lakshmi Venu urges Madras HC to restrain her father Venu Srinivasan from alienating ₹1,000 crore worth properties",
+      "text": "She has also sought appointment of an advocate commissioner to ascertain and calculate her one-third share in the family properties",
+      "source": "The Hindu Business, 2026-12-03",
+      "url": "https://www.thehindu.com/news/national/tamil-nadu/lakshmi-venu-urges-madras-hc-to-restrain-her-father-venu-srinivasan-from-alienating-1000-crore-worth-properties/article71768445.ece"
     }
   ],
   "quiz": [
     {
-      "q": "Which Telangana company produced 5.48 million tonnes of coal in November 2026?",
-      "a": "Singareni produces 5.48 million tonnes of coal in November"
+      "q": "What percentage was reported in the story “With Rajya Sabha nod, Parliament passes Constitution Amendment Bill to implement women’s quota”?",
+      "a": "33%"
     },
     {
-      "q": "Which category did India enter for the first time in the UNDP Human Development Report 2026?",
-      "a": "India enters the high human development category for the first time"
+      "q": "According to the report “Tamil Nadu govt. extends financial assistance scheme to kin of TV news journalists who die in…”, what monetary figure was mentioned?",
+      "a": "₹10 lakh"
     },
     {
-      "q": "What new threshold has the RBI proposed for reporting wilful defaulters?",
-      "a": "RBI proposes raising the wilful-defaulter reporting threshold to ₹50 lakh"
+      "q": "What percentage was reported in the story “Rupee falls 14 paise to 93.09 against U.S. dollar”?",
+      "a": "50 per cent"
     },
     {
-      "q": "What percentage of seats for women is proposed in the related legislative bills?",
-      "a": "Rajya Sabha takes up bills linked to 33% women’s reservation"
+      "q": "According to the report “HMR holds first pre-bid meeting for ₹924-crore tender for 60 metro coaches”, what monetary figure was mentioned?",
+      "a": "₹924"
+    },
+    {
+      "q": "According to the report “Lakshmi Venu urges Madras HC to restrain her father Venu Srinivasan from alienating ₹1,000 crore…”, what monetary figure was mentioned?",
+      "a": "₹1,000 crore"
     }
   ]
 }
