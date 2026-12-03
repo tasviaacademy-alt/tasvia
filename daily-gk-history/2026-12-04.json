@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "date": "2026-12-04",
+  "title": "Daily General Knowledge",
+  "questions": [
+    {
+      "id": "static-gk-konark-state",
+      "category": "Indian Geography & Heritage",
+      "q": "In which Indian state is the Sun Temple at Konark located?",
+      "a": "Odisha.",
+      "options": [
+        "Kerala.",
+        "Gujarat.",
+        "Rajasthan.",
+        "Odisha."
+      ]
+    },
+    {
+      "id": "static-photosynthesis",
+      "category": "Science",
+      "q": "What process do green plants use to make food using sunlight?",
+      "a": "Photosynthesis.",
+      "options": [
+        "Transpiration.",
+        "Fermentation.",
+        "Respiration.",
+        "Photosynthesis."
+      ]
+    },
+    {
+      "id": "static-ozone",
+      "category": "Environment",
+      "q": "Which atmospheric layer helps protect Earth from much of the Sun's harmful ultraviolet radiation?",
+      "a": "The ozone layer.",
+      "options": [
+        "The mesosphere.",
+        "The troposphere.",
+        "The thermosphere.",
+        "The ozone layer."
+      ]
+    },
+    {
+      "id": "static-earth-satellite",
+      "category": "Astronomy",
+      "q": "What is Earth's natural satellite?",
+      "a": "The Moon.",
+      "options": [
+        "Venus.",
+        "Mars.",
+        "The Moon.",
+        "The Sun."
+      ]
+    },
+    {
+      "id": "static-computer-www",
+      "category": "Computer Basics",
+      "q": "What does WWW stand for?",
+      "a": "World Wide Web.",
+      "options": [
+        "Wireless World Web.",
+        "Wide World Web.",
+        "World Wide Web.",
+        "World Web Window."
+      ]
+    }
+  ]
+}

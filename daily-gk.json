@@ -1,66 +1,66 @@
 {
   "schemaVersion": 3,
-  "date": "2026-12-03",
-  "title": "Daily Current Affairs",
+  "date": "2026-12-04",
+  "title": "Daily General Knowledge",
   "questions": [
     {
-      "id": "ca-20261203-polity-01",
-      "category": "National Affairs",
-      "q": "Which House of Parliament took up the Constitution (132nd Amendment) Bill on 2 December 2026?",
-      "a": "The Rajya Sabha.",
+      "id": "static-gk-konark-state",
+      "category": "Indian Geography & Heritage",
+      "q": "In which Indian state is the Sun Temple at Konark located?",
+      "a": "Odisha.",
       "options": [
-        "Lok Sabha.",
-        "Rajya Sabha.",
-        "State Legislative Council.",
-        "NITI Aayog."
+        "Kerala.",
+        "Gujarat.",
+        "Rajasthan.",
+        "Odisha."
       ]
     },
     {
-      "id": "ca-20261203-polity-02",
-      "category": "National Affairs",
-      "q": "What percentage of seats for women is proposed in the legislatures under the 2026 constitutional amendment bills?",
-      "a": "33% (one-third).",
+      "id": "static-photosynthesis",
+      "category": "Science",
+      "q": "What process do green plants use to make food using sunlight?",
+      "a": "Photosynthesis.",
       "options": [
-        "10%.",
-        "25%.",
-        "33% (one-third).",
-        "50%."
+        "Transpiration.",
+        "Fermentation.",
+        "Respiration.",
+        "Photosynthesis."
       ]
     },
     {
-      "id": "ca-20261203-food-03",
-      "category": "Government & Schemes",
-      "q": "According to a NITI Aayog–World Food Programme compendium, India's major food and nutrition schemes together reach approximately how many people?",
-      "a": "Nearly 100 crore people.",
+      "id": "static-ozone",
+      "category": "Environment",
+      "q": "Which atmospheric layer helps protect Earth from much of the Sun's harmful ultraviolet radiation?",
+      "a": "The ozone layer.",
       "options": [
-        "Nearly 10 crore people.",
-        "Nearly 25 crore people.",
-        "Nearly 50 crore people.",
-        "Nearly 100 crore people."
+        "The mesosphere.",
+        "The troposphere.",
+        "The thermosphere.",
+        "The ozone layer."
       ]
     },
     {
-      "id": "ca-20261203-navy-04",
-      "category": "Defence",
-      "q": "What is the name of the Indian Navy operation involving deployment of ships in the Western Arabian Sea to protect Indian trade?",
-      "a": "Operation Urja Suraksha.",
+      "id": "static-earth-satellite",
+      "category": "Astronomy",
+      "q": "What is Earth's natural satellite?",
+      "a": "The Moon.",
       "options": [
-        "Operation Sindoor.",
-        "Operation Urja Suraksha.",
-        "Operation Kaveri.",
-        "Operation Samudra Setu."
+        "Venus.",
+        "Mars.",
+        "The Moon.",
+        "The Sun."
       ]
     },
     {
-      "id": "ca-20261203-science-05",
-      "category": "Science & Technology",
-      "q": "Who became the first Indian to be appointed Foreign Secretary of the UK's Royal Society?",
-      "a": "Professor Krishnaswamy VijayRaghavan.",
+      "id": "static-computer-www",
+      "category": "Computer Basics",
+      "q": "What does WWW stand for?",
+      "a": "World Wide Web.",
       "options": [
-        "Dr. A.P.J. Abdul Kalam.",
-        "Professor Krishnaswamy VijayRaghavan.",
-        "Dr. R. Chidambaram.",
-        "Dr. K. Sivan."
+        "Wireless World Web.",
+        "Wide World Web.",
+        "World Wide Web.",
+        "World Web Window."
       ]
     }
   ]
