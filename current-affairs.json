@@ -4,66 +4,61 @@
   "title": "Daily Current Affairs",
   "items": [
     {
-      "category": "India",
-      "icon": "🇮🇳",
-      "title": "Delimitation Bills: Rahul Gandhi alleges ₹1,000-crore deal to secure the numbers",
-      "text": "Rahul Gandhi accuses Modi-Shah of hijacking democracy as Rajya Sabha passes delimitation, 850-seat Lok Sabha plan, and 33% women's quota.",
-      "source": "The Hindu National, 2026-12-04",
-      "url": "https://www.thehindu.com/news/national/rahul-gandhi-press-meet-on-delimitation-bills-passing-in-delhi-on-december-3-2026/article71773391.ece"
+      "category": "Economy & Banking",
+      "title": "RBI raises policy repo rate by 50 basis points to 6.00%",
+      "text": "On 4 December 2026, the Reserve Bank of India's Monetary Policy Committee increased the policy repo rate by 50 basis points to 6.00%. The RBI said the decision was aimed at addressing rising and broad-based inflationary pressures. The MPC retained its stance of calibrated tightening.",
+      "source": "Reserve Bank of India, 4 December 2026",
+      "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116"
     },
     {
-      "category": "India",
-      "icon": "🇮🇳",
-      "title": "Alcobev bodies urge Telangana govt. to clear ₹4,851 cr dues",
-      "text": "Science For All The weekly newsletter from science writers takes the jargon out of science and puts the fun in!",
-      "source": "The Hindu National, 2026-12-04",
-      "url": "https://www.thehindu.com/news/cities/Hyderabad/alcobev-bodies-urge-telangana-govt-to-clear-4851-cr-dues/article71774403.ece"
+      "category": "National Affairs",
+      "title": "Rajya Sabha passes bills related to women's reservation",
+      "text": "The Prime Minister's Office said on 4 December that bills related to women's reservation had been passed in the Rajya Sabha. The government described the passage as an important step towards greater participation of women in legislative decision-making.",
+      "source": "Press Information Bureau, Prime Minister's Office, 4 December 2026",
+      "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PMO=3&PRID=2345443&lang=1&reg=3"
     },
     {
-      "category": "Economy",
-      "icon": "💹",
-      "title": "RBI drops $2 million threshold for foreign exchange risk reserve; exempts small firms",
-      "text": "In October, ⁠the RBI had mandated that forex dealers maintain a 20% foreign exchange risk reserve (FERR) on ‌derivative contracts used to buy foreign currency against the Rupee",
-      "source": "The Hindu Business, 2026-12-03",
-      "url": "https://www.thehindu.com/business/rbi-drops-2-million-threshold-for-foreign-exchange-risk-reserve-exempts-small-firms/article71774444.ece"
+      "category": "Art & Culture",
+      "title": "Henna inscription takes India's UNESCO intangible heritage total to 17",
+      "text": "UNESCO's Representative List of the Intangible Cultural Heritage of Humanity has been extended to include the multinational element 'Henna: Rituals, Aesthetic and Social Practices'. With India's participation in the inscription, the country's total number of elements on UNESCO's Intangible Cultural Heritage lists has reached 17. The decision was adopted on 3 December 2026.",
+      "source": "Ministry of Culture, Press Information Bureau, 4 December 2026",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345493&lang=1&reg=48"
     },
     {
-      "category": "Economy",
-      "icon": "💹",
-      "title": "RBI revises norms for small finance banks seeking universal bank status",
-      "text": "The Reserve Bank of India on Thursday revised licensing norms for Small Finance Banks (SFBs) seeking to transition to universal banks, prescribing a minimum net worth of ₹1,000 crore along with average assets of ₹50,000 crore and a satisfactory track record.",
-      "source": "The Hindu Business, 2026-12-03",
-      "url": "https://www.thehindu.com/business/rbi-revises-norms-for-small-finance-banks-seeking-universal-bank-status/article71774449.ece"
+      "category": "Defence",
+      "title": "Indian Navy showcases maritime capabilities in Navy Day operational demonstration",
+      "text": "The Indian Navy held an operational demonstration at Ernakulam Wharf, Kochi, on 3 December as part of Navy Day 2026 celebrations. The event highlighted the Navy's maritime preparedness and capabilities, including naval aviation, search-and-rescue activities and coordinated operations.",
+      "source": "Ministry of Defence, Press Information Bureau, 4 December 2026",
+      "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2345584&lang=2&reg=48"
     },
     {
-      "category": "Sports",
-      "icon": "🏆",
-      "title": "IPL 2027 auction: Stokes among 282 players in the fray",
-      "text": "Twenty-five players have opted for the top base price of ₹2 crore, of whom only two are Indians – Deepak Chahar and Avesh Khan",
-      "source": "The Hindu Sport, 2026-12-03",
-      "url": "https://www.thehindu.com/sport/cricket/ipl-2027-auction-stokes-among-282-players-in-the-fray/article71774415.ece"
+      "category": "Banking & Financial Inclusion",
+      "title": "RBI plans to expand Account Aggregator framework to joint and entity deposit accounts",
+      "text": "In its statement on developmental and regulatory policies dated 4 December 2026, the RBI announced that it will enable financial information from deposit accounts held jointly by two or more individuals and by legal entities to be shared through the Account Aggregator ecosystem. Draft amendment directions will be issued for stakeholder consultation.",
+      "source": "Reserve Bank of India, 4 December 2026",
+      "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64118"
     }
   ],
   "quiz": [
     {
-      "q": "According to the report “Delimitation Bills: Rahul Gandhi alleges ₹1,000-crore deal to secure the numbers”, what monetary figure was mentioned?",
-      "a": "₹1,000"
+      "q": "On 4 December 2026, what was the policy repo rate announced by the RBI?",
+      "a": "RBI raises policy repo rate by 50 basis points to 6.00%"
     },
     {
-      "q": "According to the report “Alcobev bodies urge Telangana govt. to clear ₹4,851 cr dues”, what monetary figure was mentioned?",
-      "a": "₹4,851"
+      "q": "Which House passed the bills related to women's reservation, as reported by the Prime Minister's Office?",
+      "a": "Rajya Sabha passes bills related to women's reservation"
     },
     {
-      "q": "According to the report “RBI drops $2 million threshold for foreign exchange risk reserve; exempts small firms”, what monetary figure was mentioned?",
-      "a": "$2 million"
+      "q": "After the new Henna inscription, how many Indian elements are on UNESCO's Intangible Cultural Heritage lists?",
+      "a": "Henna inscription takes India's UNESCO intangible heritage total to 17"
     },
     {
-      "q": "According to the report “RBI revises norms for small finance banks seeking universal bank status”, what monetary figure was mentioned?",
-      "a": "₹1,000 crore"
+      "q": "At which city was the Indian Navy's Navy Day operational demonstration held?",
+      "a": "Indian Navy showcases maritime capabilities in Navy Day operational demonstration"
     },
     {
-      "q": "According to the report “IPL 2027 auction: Stokes among 282 players in the fray”, what monetary figure was mentioned?",
-      "a": "₹2 crore"
+      "q": "Which RBI framework is being expanded to include joint and entity deposit accounts?",
+      "a": "RBI plans to expand Account Aggregator framework to joint and entity deposit accounts"
     }
   ]
 }
