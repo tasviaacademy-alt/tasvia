@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "date": "2026-12-05",
+  "title": "Daily General Knowledge",
+  "questions": [
+    {
+      "id": "static-maths-triangle",
+      "category": "Mathematics",
+      "q": "How many sides does a triangle have?",
+      "a": "Three.",
+      "options": [
+        "Five.",
+        "Four.",
+        "Three.",
+        "Six."
+      ]
+    },
+    {
+      "id": "static-gk-white-blood-cells",
+      "category": "Human Body",
+      "q": "Which blood cells help the body fight infections?",
+      "a": "White blood cells.",
+      "options": [
+        "Red blood cells.",
+        "White blood cells.",
+        "Nerve cells.",
+        "Platelets."
+      ]
+    },
+    {
+      "id": "static-national-flower",
+      "category": "National Symbols",
+      "q": "What is the national flower of India?",
+      "a": "The lotus.",
+      "options": [
+        "The jasmine.",
+        "The sunflower.",
+        "The rose.",
+        "The lotus."
+      ]
+    },
+    {
+      "id": "static-india-capital",
+      "category": "Indian General Knowledge",
+      "q": "What is the capital of India?",
+      "a": "New Delhi.",
+      "options": [
+        "Chennai",
+        "Mumbai",
+        "New Delhi.",
+        "Kolkata"
+      ]
+    },
+    {
+      "id": "static-gk-nepal-capital",
+      "category": "World Geography",
+      "q": "What is the capital of Nepal?",
+      "a": "Kathmandu.",
+      "options": [
+        "Kathmandu.",
+        "Colombo.",
+        "Thimphu.",
+        "Dhaka."
+      ]
+    }
+  ]
+}
