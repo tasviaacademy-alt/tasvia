@@ -4,66 +4,61 @@
   "title": "Daily Current Affairs",
   "items": [
     {
-      "category": "India",
-      "icon": "🇮🇳",
-      "title": "NHRC issues notice to Rajasthan govt. over lack of accessible toilets, ramps in schools; seeks report",
-      "text": "The action came following reports which stated that around 58,781 students with disabilities are enrolled in 24,934 schools across the State while only 22.8% of them reportedly have accessible toilets",
-      "source": "The Hindu National, 2026-12-05",
-      "url": "https://www.thehindu.com/news/national/rajasthan/nhrc-issues-notice-to-rajasthan-govt-over-lack-of-accessible-toilets-ramps-in-schools-seeks-report/article71777279.ece"
+      "category": "Economy & Rural Development",
+      "title": "NABARD showcases rural artisans and 30 GI-tagged products at MahaBharat Expo 2026",
+      "text": "NABARD is supporting rural artisans, weavers and producers from 25 states and regions at the MahaBharat International Trade Expo 2026 in Mumbai, held from 4 to 14 December. The showcase includes 30 GI-tagged products, including Telangana’s Pochampally Ikat.",
+      "source": "Press Information Bureau, Ministry of Finance, 2026-12-05",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345949&lang=2&reg=48"
     },
     {
-      "category": "India",
-      "icon": "🇮🇳",
-      "title": "J&K highways to get traffic aid posts at 50-km gaps, 3D mapping of accident spots",
-      "text": "According to official figures, a total of 514 people were killed in 3,562 accidents reported between January 2025 and September 2026 in Kashmir",
-      "source": "The Hindu National, 2026-12-05",
-      "url": "https://www.thehindu.com/news/national/jammu-and-kashmir/jk-highways-to-get-traffic-aid-posts-at-50-km-gaps-3d-mapping-of-accident-spots/article71778365.ece"
+      "category": "Railways",
+      "title": "Six Vande Bharat Sleeper services record 112% occupancy till November 2026",
+      "text": "Indian Railways reported 6,31,078 net passengers across six Vande Bharat Sleeper services between 22 January and 30 November 2026. The newly introduced Bengaluru–Mumbai service recorded the highest occupancy at 122%.",
+      "source": "Press Information Bureau, Ministry of Railways, 2026-12-05",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345903&lang=1&reg=3"
     },
     {
-      "category": "Economy",
-      "icon": "💹",
-      "title": "Loans to turn costlier as RBI raises repo rate to 6%",
-      "text": "Central bank hikes its lending rate by 50 bps to tame inflation; this is the second hike in three months; EMIs likely to increase; RBI Governor says outlook for GDP growth is ‘brighter’ at 7.5%",
-      "source": "The Hindu Business, 2026-12-05",
-      "url": "https://www.thehindu.com/business/Economy/rbi-mpc-monetary-policy-updates-december-4-2026/article71775878.ece"
+      "category": "Agriculture & Digital India",
+      "title": "AgriStack creates 11.64 crore Farmer IDs five months ahead of target",
+      "text": "The Government reported that AgriStack had generated 11.64 crore Farmer IDs by 30 November 2026, achieving its target five months ahead of schedule. The digital agriculture platform links farmer identity, land records and crop information to support delivery of services.",
+      "source": "Press Information Bureau, PIB Backgrounder, 2026-12-05",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345904&lang=2&reg=48"
     },
     {
-      "category": "Telangana",
-      "icon": "📰",
-      "title": "State earmarks ₹40,000 crore eight lakh Indiramma houses",
-      "text": "Science For All The weekly newsletter from science writers takes the jargon out of science and puts the fun in!",
-      "source": "The Hindu Telangana, 2026-12-04",
-      "url": "https://www.thehindu.com/news/national/telangana/state-earmarks-40000-crore-eight-lakh-indiramma-houses/article71776732.ece"
+      "category": "Science & Technology",
+      "title": "CIPET and IIT Jammu sign MoU for research and skill development",
+      "text": "The Central Institute of Petrochemicals Engineering & Technology and IIT Jammu signed an MoU to collaborate in research, innovation, technology development and skill development, including advanced polymers, sustainable plastics and additive manufacturing.",
+      "source": "Press Information Bureau, Department of Chemicals and Petrochemicals, 2026-12-05",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345947&lang=1&reg=48"
     },
     {
-      "category": "Telangana",
-      "icon": "📰",
-      "title": "Women’s SHG-run petrol bunk to be inaugurated in Nelakondapalli by January 15, says Minister Ponguleti",
-      "text": "Women’s SHG to open a ₹1.30 crore petrol bunk in Nelakondapalli, aiming for January 15, 2027 inauguration and women’s financial independence.",
-      "source": "The Hindu Telangana, 2026-12-04",
-      "url": "https://www.thehindu.com/news/national/telangana/womens-shg-run-petrol-bunk-to-be-inaugurated-in-nelakondapalli-by-january-15-says-minister-ponguleti/article71777111.ece"
+      "category": "Transport & Economy",
+      "title": "Indian Railways records 140.63 million tonnes of freight loading in November 2026",
+      "text": "Indian Railways reported freight loading of 140.63 million tonnes in November 2026, a 3.63% increase over November 2025. Cumulative freight loading from April to November 2026 reached 1,119 million tonnes, up 4.54%.",
+      "source": "Press Information Bureau, Ministry of Railways, 2026-12-05",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345945&lang=1&reg=48"
     }
   ],
   "quiz": [
     {
-      "q": "What percentage was reported in the story “NHRC issues notice to Rajasthan govt. over lack of accessible toilets, ramps in schools; seeks…”?",
-      "a": "22.8%"
+      "q": "How many GI-tagged products are featured in NABARD’s showcase at the MahaBharat International Trade Expo 2026?",
+      "a": "NABARD showcases rural artisans and 30 GI-tagged products at MahaBharat Expo 2026"
     },
     {
-      "q": "How many people were mentioned in the story “J&K highways to get traffic aid posts at 50-km gaps, 3D mapping of accident spots”?",
-      "a": "514 people"
+      "q": "What was the overall occupancy recorded by six Vande Bharat Sleeper services till November 2026?",
+      "a": "Six Vande Bharat Sleeper services record 112% occupancy till November 2026"
     },
     {
-      "q": "What percentage was reported in the story “Loans to turn costlier as RBI raises repo rate to 6%”?",
-      "a": "6%"
+      "q": "How many Farmer IDs had AgriStack created by 30 November 2026?",
+      "a": "AgriStack creates 11.64 crore Farmer IDs five months ahead of target"
     },
     {
-      "q": "According to the report “State earmarks ₹40,000 crore eight lakh Indiramma houses”, what monetary figure was mentioned?",
-      "a": "₹40,000 crore"
+      "q": "Which two institutions signed an MoU for research and skill development?",
+      "a": "CIPET and IIT Jammu sign MoU for research and skill development"
     },
     {
-      "q": "According to the report “Women’s SHG-run petrol bunk to be inaugurated in Nelakondapalli by January 15, says Minister…”, what monetary figure was mentioned?",
-      "a": "₹1.30 crore"
+      "q": "How much freight did Indian Railways load in November 2026?",
+      "a": "Indian Railways records 140.63 million tonnes of freight loading in November 2026"
     }
   ]
 }
