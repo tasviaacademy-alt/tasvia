@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-05",
+  "month": "December 2026",
+  "title": "Daily Current Affairs",
+  "items": [
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "NHRC issues notice to Rajasthan govt. over lack of accessible toilets, ramps in schools; seeks report",
+      "text": "The action came following reports which stated that around 58,781 students with disabilities are enrolled in 24,934 schools across the State while only 22.8% of them reportedly have accessible toilets",
+      "source": "The Hindu National, 2026-12-05",
+      "url": "https://www.thehindu.com/news/national/rajasthan/nhrc-issues-notice-to-rajasthan-govt-over-lack-of-accessible-toilets-ramps-in-schools-seeks-report/article71777279.ece"
+    },
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "J&K highways to get traffic aid posts at 50-km gaps, 3D mapping of accident spots",
+      "text": "According to official figures, a total of 514 people were killed in 3,562 accidents reported between January 2025 and September 2026 in Kashmir",
+      "source": "The Hindu National, 2026-12-05",
+      "url": "https://www.thehindu.com/news/national/jammu-and-kashmir/jk-highways-to-get-traffic-aid-posts-at-50-km-gaps-3d-mapping-of-accident-spots/article71778365.ece"
+    },
+    {
+      "category": "Economy",
+      "icon": "💹",
+      "title": "Loans to turn costlier as RBI raises repo rate to 6%",
+      "text": "Central bank hikes its lending rate by 50 bps to tame inflation; this is the second hike in three months; EMIs likely to increase; RBI Governor says outlook for GDP growth is ‘brighter’ at 7.5%",
+      "source": "The Hindu Business, 2026-12-05",
+      "url": "https://www.thehindu.com/business/Economy/rbi-mpc-monetary-policy-updates-december-4-2026/article71775878.ece"
+    },
+    {
+      "category": "Telangana",
+      "icon": "📰",
+      "title": "State earmarks ₹40,000 crore eight lakh Indiramma houses",
+      "text": "Science For All The weekly newsletter from science writers takes the jargon out of science and puts the fun in!",
+      "source": "The Hindu Telangana, 2026-12-04",
+      "url": "https://www.thehindu.com/news/national/telangana/state-earmarks-40000-crore-eight-lakh-indiramma-houses/article71776732.ece"
+    },
+    {
+      "category": "Telangana",
+      "icon": "📰",
+      "title": "Women’s SHG-run petrol bunk to be inaugurated in Nelakondapalli by January 15, says Minister Ponguleti",
+      "text": "Women’s SHG to open a ₹1.30 crore petrol bunk in Nelakondapalli, aiming for January 15, 2027 inauguration and women’s financial independence.",
+      "source": "The Hindu Telangana, 2026-12-04",
+      "url": "https://www.thehindu.com/news/national/telangana/womens-shg-run-petrol-bunk-to-be-inaugurated-in-nelakondapalli-by-january-15-says-minister-ponguleti/article71777111.ece"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What percentage was reported in the story “NHRC issues notice to Rajasthan govt. over lack of accessible toilets, ramps in schools; seeks…”?",
+      "a": "22.8%"
+    },
+    {
+      "q": "How many people were mentioned in the story “J&K highways to get traffic aid posts at 50-km gaps, 3D mapping of accident spots”?",
+      "a": "514 people"
+    },
+    {
+      "q": "What percentage was reported in the story “Loans to turn costlier as RBI raises repo rate to 6%”?",
+      "a": "6%"
+    },
+    {
+      "q": "According to the report “State earmarks ₹40,000 crore eight lakh Indiramma houses”, what monetary figure was mentioned?",
+      "a": "₹40,000 crore"
+    },
+    {
+      "q": "According to the report “Women’s SHG-run petrol bunk to be inaugurated in Nelakondapalli by January 15, says Minister…”, what monetary figure was mentioned?",
+      "a": "₹1.30 crore"
+    }
+  ]
+}

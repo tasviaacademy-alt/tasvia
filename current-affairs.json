@@ -1,69 +1,69 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "month": "December 2026",
   "title": "Daily Current Affairs",
   "items": [
     {
       "category": "India",
       "icon": "🇮🇳",
-      "title": "Delimitation Bills: Rahul Gandhi alleges ₹1,000-crore deal to secure the numbers",
-      "text": "Rahul Gandhi accuses Modi-Shah of hijacking democracy as Rajya Sabha passes delimitation, 850-seat Lok Sabha plan, and 33% women's quota.",
-      "source": "The Hindu National, 2026-12-04",
-      "url": "https://www.thehindu.com/news/national/rahul-gandhi-press-meet-on-delimitation-bills-passing-in-delhi-on-december-3-2026/article71773391.ece"
+      "title": "NHRC issues notice to Rajasthan govt. over lack of accessible toilets, ramps in schools; seeks report",
+      "text": "The action came following reports which stated that around 58,781 students with disabilities are enrolled in 24,934 schools across the State while only 22.8% of them reportedly have accessible toilets",
+      "source": "The Hindu National, 2026-12-05",
+      "url": "https://www.thehindu.com/news/national/rajasthan/nhrc-issues-notice-to-rajasthan-govt-over-lack-of-accessible-toilets-ramps-in-schools-seeks-report/article71777279.ece"
     },
     {
       "category": "India",
       "icon": "🇮🇳",
-      "title": "Alcobev bodies urge Telangana govt. to clear ₹4,851 cr dues",
+      "title": "J&K highways to get traffic aid posts at 50-km gaps, 3D mapping of accident spots",
+      "text": "According to official figures, a total of 514 people were killed in 3,562 accidents reported between January 2025 and September 2026 in Kashmir",
+      "source": "The Hindu National, 2026-12-05",
+      "url": "https://www.thehindu.com/news/national/jammu-and-kashmir/jk-highways-to-get-traffic-aid-posts-at-50-km-gaps-3d-mapping-of-accident-spots/article71778365.ece"
+    },
+    {
+      "category": "Economy",
+      "icon": "💹",
+      "title": "Loans to turn costlier as RBI raises repo rate to 6%",
+      "text": "Central bank hikes its lending rate by 50 bps to tame inflation; this is the second hike in three months; EMIs likely to increase; RBI Governor says outlook for GDP growth is ‘brighter’ at 7.5%",
+      "source": "The Hindu Business, 2026-12-05",
+      "url": "https://www.thehindu.com/business/Economy/rbi-mpc-monetary-policy-updates-december-4-2026/article71775878.ece"
+    },
+    {
+      "category": "Telangana",
+      "icon": "📰",
+      "title": "State earmarks ₹40,000 crore eight lakh Indiramma houses",
       "text": "Science For All The weekly newsletter from science writers takes the jargon out of science and puts the fun in!",
-      "source": "The Hindu National, 2026-12-04",
-      "url": "https://www.thehindu.com/news/cities/Hyderabad/alcobev-bodies-urge-telangana-govt-to-clear-4851-cr-dues/article71774403.ece"
+      "source": "The Hindu Telangana, 2026-12-04",
+      "url": "https://www.thehindu.com/news/national/telangana/state-earmarks-40000-crore-eight-lakh-indiramma-houses/article71776732.ece"
     },
     {
-      "category": "Economy",
-      "icon": "💹",
-      "title": "RBI drops $2 million threshold for foreign exchange risk reserve; exempts small firms",
-      "text": "In October, ⁠the RBI had mandated that forex dealers maintain a 20% foreign exchange risk reserve (FERR) on ‌derivative contracts used to buy foreign currency against the Rupee",
-      "source": "The Hindu Business, 2026-12-03",
-      "url": "https://www.thehindu.com/business/rbi-drops-2-million-threshold-for-foreign-exchange-risk-reserve-exempts-small-firms/article71774444.ece"
-    },
-    {
-      "category": "Economy",
-      "icon": "💹",
-      "title": "RBI revises norms for small finance banks seeking universal bank status",
-      "text": "The Reserve Bank of India on Thursday revised licensing norms for Small Finance Banks (SFBs) seeking to transition to universal banks, prescribing a minimum net worth of ₹1,000 crore along with average assets of ₹50,000 crore and a satisfactory track record.",
-      "source": "The Hindu Business, 2026-12-03",
-      "url": "https://www.thehindu.com/business/rbi-revises-norms-for-small-finance-banks-seeking-universal-bank-status/article71774449.ece"
-    },
-    {
-      "category": "Sports",
-      "icon": "🏆",
-      "title": "IPL 2027 auction: Stokes among 282 players in the fray",
-      "text": "Twenty-five players have opted for the top base price of ₹2 crore, of whom only two are Indians – Deepak Chahar and Avesh Khan",
-      "source": "The Hindu Sport, 2026-12-03",
-      "url": "https://www.thehindu.com/sport/cricket/ipl-2027-auction-stokes-among-282-players-in-the-fray/article71774415.ece"
+      "category": "Telangana",
+      "icon": "📰",
+      "title": "Women’s SHG-run petrol bunk to be inaugurated in Nelakondapalli by January 15, says Minister Ponguleti",
+      "text": "Women’s SHG to open a ₹1.30 crore petrol bunk in Nelakondapalli, aiming for January 15, 2027 inauguration and women’s financial independence.",
+      "source": "The Hindu Telangana, 2026-12-04",
+      "url": "https://www.thehindu.com/news/national/telangana/womens-shg-run-petrol-bunk-to-be-inaugurated-in-nelakondapalli-by-january-15-says-minister-ponguleti/article71777111.ece"
     }
   ],
   "quiz": [
     {
-      "q": "According to the report “Delimitation Bills: Rahul Gandhi alleges ₹1,000-crore deal to secure the numbers”, what monetary figure was mentioned?",
-      "a": "₹1,000"
+      "q": "What percentage was reported in the story “NHRC issues notice to Rajasthan govt. over lack of accessible toilets, ramps in schools; seeks…”?",
+      "a": "22.8%"
     },
     {
-      "q": "According to the report “Alcobev bodies urge Telangana govt. to clear ₹4,851 cr dues”, what monetary figure was mentioned?",
-      "a": "₹4,851"
+      "q": "How many people were mentioned in the story “J&K highways to get traffic aid posts at 50-km gaps, 3D mapping of accident spots”?",
+      "a": "514 people"
     },
     {
-      "q": "According to the report “RBI drops $2 million threshold for foreign exchange risk reserve; exempts small firms”, what monetary figure was mentioned?",
-      "a": "$2 million"
+      "q": "What percentage was reported in the story “Loans to turn costlier as RBI raises repo rate to 6%”?",
+      "a": "6%"
     },
     {
-      "q": "According to the report “RBI revises norms for small finance banks seeking universal bank status”, what monetary figure was mentioned?",
-      "a": "₹1,000 crore"
+      "q": "According to the report “State earmarks ₹40,000 crore eight lakh Indiramma houses”, what monetary figure was mentioned?",
+      "a": "₹40,000 crore"
     },
     {
-      "q": "According to the report “IPL 2027 auction: Stokes among 282 players in the fray”, what monetary figure was mentioned?",
-      "a": "₹2 crore"
+      "q": "According to the report “Women’s SHG-run petrol bunk to be inaugurated in Nelakondapalli by January 15, says Minister…”, what monetary figure was mentioned?",
+      "a": "₹1.30 crore"
     }
   ]
 }
