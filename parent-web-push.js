@@ -167,6 +167,10 @@
       return;
     }
     if (!button) button = makeButton();
+    if (!("Notification" in window) || !("PushManager" in window) || !("serviceWorker" in navigator)) {
+      setStatus("Notifications are not supported by this browser", true);
+      return;
+    }
     if (code !== lastCode) {
       lastCode = code;
       if (Notification.permission === "granted") {
