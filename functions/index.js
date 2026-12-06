@@ -16,9 +16,18 @@ function validCode(value) {
 function hashToken(token) {
   return createHash("sha256").update(token).digest("hex");
 }
+function canonical(value) {
+  if (Array.isArray(value)) return value.map(canonical);
+  if (value && typeof value === "object") {
+    return Object.keys(value).sort().reduce((out, key) => {
+      out[key] = canonical(value[key]);
+      return out;
+    }, {});
+  }
+  return value;
+}
 function stable(value) {
-  if (value === undefined) return "undefined";
-  return JSON.stringify(value, Object.keys(value && typeof value === "object" ? value : {}).sort());
+  return JSON.stringify(canonical(value));
 }
 function changed(before, after, keys) {
   return keys.some((key) => stable(before[key]) !== stable(after[key]));
