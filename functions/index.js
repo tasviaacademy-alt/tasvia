@@ -33,23 +33,24 @@ function changed(before, after, keys) {
   return keys.some((key) => stable(before[key]) !== stable(after[key]));
 }
 function notificationFor(before, after) {
-  if (changed(before, after, ["att", "attendanceDays", "yr", "abs", "attendance", "attendanceUpdated"])) {
+  // These names match the fields published by the existing staff portal's buildParentView().
+  if (changed(before, after, ["att", "attendanceDays", "yr", "abs"])) {
     return { title: "Attendance Updated", body: "Your child's attendance has been updated.", section: "attendance" };
   }
   if (changed(before, after, ["hw", "homework", "homeworkUpdated"])) {
     return { title: "New Homework", body: "New homework or a homework update is available.", section: "homework" };
   }
-  if (changed(before, after, ["tests", "testMarks", "marks", "results", "testUpdated"])) {
+  if (changed(before, after, ["tests"])) {
     return { title: "Test Results Updated", body: "New test marks or results are available.", section: "tests" };
   }
-  if (changed(before, after, ["fee", "fees", "due", "paid", "currentFee", "payments", "feeUpdated"])) {
+  if (changed(before, after, ["fee", "fees", "pays", "currentFee"])) {
     return { title: "Fee Information Updated", body: "Your child's fee details have been updated. Please check the Parent Portal.", section: "fees" };
   }
-  if (changed(before, after, ["notice", "announcement", "announcements", "noticeUpdated"])) {
+  const oldNotice = before.centre && before.centre.notice || before.notice || "";
+  const newNotice = after.centre && after.centre.notice || after.notice || "";
+  if (stable(oldNotice) !== stable(newNotice) ||
+      changed(before, after, ["announcement", "announcements", "noticeUpdated"])) {
     return { title: "New TASVIA Announcement", body: "Please open the Parent Portal to read the latest announcement.", section: "announcements" };
-  }
-  if (changed(before, after, ["currentAffairs", "dailyGK", "gk", "gkUpdated"])) {
-    return { title: "Daily Learning Update", body: "Today's learning update is now available.", section: "current-affairs" };
   }
   return null;
 }
