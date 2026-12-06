@@ -108,7 +108,7 @@ td.r,th.r{text-align:right;white-space:nowrap}
  .receipt-all-btn{min-height:44px;border:0;cursor:pointer;font:700 15px Hind,sans-serif}
  @media(max-width:380px){.receipt-row{align-items:flex-start;gap:8px}.receipt-download-btn{padding:8px 9px;font-size:12px}.receipt-panel{padding:11px}}
  @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-.foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}.parent-footer-note{grid-column:1/-1;width:100%;max-width:none;box-sizing:border-box;justify-self:stretch;margin:2px 0 0;padding:16px 18px;border:1px solid #D7E0EC;border-radius:18px;background:linear-gradient(145deg,#FFFFFF,#F5F8FC);color:#4B5870;text-align:center;font-size:13px;line-height:1.5;box-shadow:0 5px 18px rgba(16,40,88,.06)}.parent-footer-note b{display:block;color:#102858;margin:0 0 6px;font-size:14px;font-weight:800;line-height:1.35}.parent-footer-note span{display:block;max-width:560px;margin:0 auto;color:#667085}.parent-footer-updated{display:inline-block;margin-top:10px;padding:5px 10px;border-radius:999px;background:#EEF3F9;color:#667085;font-size:11px;font-weight:600;text-align:center}@media(max-width:560px){.parent-footer-note{grid-column:1/-1;width:100%;margin:2px 0 0;padding:15px 14px;border-radius:16px;font-size:12.5px}.parent-footer-note b{font-size:14px}.parent-footer-note span{max-width:100%}.parent-footer-updated{font-size:11px}}
+.foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}.parent-logout-wrap{display:flex;justify-content:center;margin:18px 0 8px}.parent-logout-btn{width:min(100%,260px);min-height:48px;border:1px solid #D7A22A!important;border-radius:13px!important;background:linear-gradient(135deg,#173A75,#0B2455)!important;color:#fff!important;font:800 15px Hind,sans-serif!important;cursor:pointer}.parent-footer-note{grid-column:1/-1;width:100%;max-width:none;box-sizing:border-box;justify-self:stretch;margin:2px 0 0;padding:16px 18px;border:1px solid #D7E0EC;border-radius:18px;background:linear-gradient(145deg,#FFFFFF,#F5F8FC);color:#4B5870;text-align:center;font-size:13px;line-height:1.5;box-shadow:0 5px 18px rgba(16,40,88,.06)}.parent-footer-note b{display:block;color:#102858;margin:0 0 6px;font-size:14px;font-weight:800;line-height:1.35}.parent-footer-note span{display:block;max-width:560px;margin:0 auto;color:#667085}.parent-footer-updated{display:inline-block;margin-top:10px;padding:5px 10px;border-radius:999px;background:#EEF3F9;color:#667085;font-size:11px;font-weight:600;text-align:center}@media(max-width:560px){.parent-footer-note{grid-column:1/-1;width:100%;margin:2px 0 0;padding:15px 14px;border-radius:16px;font-size:12.5px}.parent-footer-note b{font-size:14px}.parent-footer-note span{max-width:100%}.parent-footer-updated{font-size:11px}}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chips span{background:var(--chip);border-radius:999px;padding:3px 10px;font-size:.88rem}
 
@@ -1515,7 +1515,7 @@ document.body.innerHTML=
       '</div></div>'+
 
       '</div>'+
-      '<div class="parent-footer-note"><b>📌 Save Parent Portal to your Home Screen</b><span>Save this link for quick access to your child’s attendance, homework, fees and updates.</span><div class="parent-footer-updated">✓ Last updated: '+esc(parentUpdatedText)+'</div></div>'+
+      '<div class="parent-logout-wrap"><button type="button" class="parent-logout-btn" onclick="window.tasviaParentLogout()" aria-label="Log out of TASVIA Parent Portal">↪ Log Out</button></div><div class="parent-footer-note"><b>📌 Save Parent Portal to your Home Screen</b><span>Save this link for quick access to your child’s attendance, homework, fees and updates.</span><div class="parent-footer-updated">✓ Last updated: '+esc(parentUpdatedText)+'</div></div>'+
       '</div></main>';
 
     // Show the popup only once the monthly fee cycle has actually reached its due date.
@@ -3059,6 +3059,33 @@ button.action-summary:focus-visible{
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
  else start();
+})();
+</script>
+
+<script id="tasvia-parent-logout">
+(function(){
+  "use strict";
+  window.tasviaParentLogout=function(){
+    try{
+      window.__tasviaParentDashboardActive=false;
+      window.__tasviaAutoCode="";
+      window.__tasviaPendingParentCode="";
+      window.__tasviaParentData=null;
+      window.__tasviaParentLiveRender=null;
+      ["tasvia-parent-session","tasvia-parent-code"].forEach(function(key){
+        try{sessionStorage.removeItem(key)}catch(_){}
+        try{localStorage.removeItem(key)}catch(_){}
+      });
+      try{
+        var cleanUrl=location.pathname;
+        history.replaceState(null,"",cleanUrl);
+      }catch(_){}
+      location.reload();
+    }catch(error){
+      console.warn("TASVIA parent logout:",error);
+      try{location.href=location.pathname}catch(_){}
+    }
+  };
 })();
 </script>
 
