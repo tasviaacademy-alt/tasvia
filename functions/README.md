@@ -8,8 +8,8 @@ This backend sends targeted Firebase Cloud Messaging (FCM) notifications when a 
 - Homework fields → New Homework
 - Test/result fields → Test Results Updated
 - Fee fields → Fee Information Updated
-- Notice/announcement fields → New TASVIA Announcement
-- Daily learning fields → Daily Learning Update
+- Per-student announcement fields → New TASVIA Announcement
+- Centre notice changes in `info/centre` → announcement to all registered parent devices
 
 The notification token is stored only in the Admin-SDK-managed `parentNotificationTokens` collection. Parents register a device by presenting their existing private parent-link code; the HTTPS function verifies that the corresponding `parentView` document is still active. Deleting a parentView document also removes its registered device tokens.
 
@@ -19,7 +19,7 @@ The notification token is stored only in the Admin-SDK-managed `parentNotificati
 2. Upgrade the Firebase project to the Blaze plan if required for Cloud Functions deployment.
 3. Install Firebase CLI and authenticate with an account that has permission to deploy Cloud Functions.
 4. From the repository root run:
-   `firebase deploy --only functions:registerParentDevice,functions:notifyParentOnPortalUpdate,functions:removeParentDeviceTokens`
+   `firebase deploy --only functions:registerParentDevice,functions:notifyParentOnPortalUpdate,functions:notifyParentsOnCentreNotice,functions:removeParentDeviceTokens`
 
 The function region is `asia-south1`. The endpoint used by the parent app is:
 `https://asia-south1-tasvia-academy.cloudfunctions.net/registerParentDevice`
