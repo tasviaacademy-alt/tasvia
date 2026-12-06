@@ -2,8 +2,8 @@ name: Poll Parent Push Notifications (Firebase Spark)
 
 on:
   schedule:
-    # GitHub scheduled workflows run in UTC. Poll every five minutes.
-    - cron: "*/5 * * * *"
+    # GitHub scheduled workflows run in UTC. Poll every fifteen minutes to limit free-tier usage.
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -37,6 +37,8 @@ jobs:
           fi
           printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/firebase-service-account.json"
           echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-service-account.json" >> "$GITHUB_ENV"
+      - name: Validate poller syntax
+        run: node --check scripts/parent-push-poller.js
       - name: Poll Firestore and send FCM notifications
         run: node scripts/parent-push-poller.js
       - name: Clean credentials
