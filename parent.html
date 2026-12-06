@@ -1158,6 +1158,48 @@ document.addEventListener("DOMContentLoaded",function(){
       return x.data;
     }catch(_){return null}
   }
+  // TASVIA parent update sound + spoken alert. Audio is unlocked by the parent's
+  // first tap/key interaction; no sound is played for the initial dashboard load.
+  (function(){
+    if(window.__tasviaParentAlertReady)return;
+    window.__tasviaParentAlertReady=true;
+    var alertAudio=null;
+    function unlock(){
+      try{
+        var Ctx=window.AudioContext||window.webkitAudioContext;
+        if(Ctx&&!alertAudio)alertAudio=new Ctx();
+        if(alertAudio&&alertAudio.state==="suspended")alertAudio.resume();
+      }catch(_){}
+    }
+    ["pointerdown","touchstart","click","keydown"].forEach(function(evt){
+      document.addEventListener(evt,unlock,{passive:true});
+    });
+    window.__tasviaPlayParentUpdateAlert=function(){
+      try{
+        unlock();
+        if(alertAudio&&alertAudio.state==="running"){
+          var now=alertAudio.currentTime;
+          [880,1175].forEach(function(freq,i){
+            var osc=alertAudio.createOscillator(),gain=alertAudio.createGain();
+            osc.type="sine";osc.frequency.value=freq;
+            gain.gain.setValueAtTime(0.0001,now+i*.16);
+            gain.gain.exponentialRampToValueAtTime(.12,now+i*.16+.025);
+            gain.gain.exponentialRampToValueAtTime(.0001,now+i*.16+.19);
+            osc.connect(gain);gain.connect(alertAudio.destination);
+            osc.start(now+i*.16);osc.stop(now+i*.16+.2);
+          });
+        }
+      }catch(e){console.warn("TASVIA update tone:",e);}
+      try{
+        if("speechSynthesis" in window && window.SpeechSynthesisUtterance){
+          window.speechSynthesis.cancel();
+          var msg=new SpeechSynthesisUtterance("You have a new message from TASVIA Academy.");
+          msg.lang="en-IN";msg.rate=.94;msg.pitch=1;
+          window.speechSynthesis.speak(msg);
+        }
+      }catch(e){console.warn("TASVIA spoken alert:",e);}
+    };
+  })();
   function render(d,code){
     window.__tasviaParentLiveRender=function(fresh,liveCode){
       try{
@@ -1166,6 +1208,7 @@ document.addEventListener("DOMContentLoaded",function(){
         var keys=["updated","activityAt","activityAtClient","attendanceUpdatedAt","homeworkUpdatedAt","name","cls","year","att","yr","abs","tests","fees","pays","centre","notice","notices","feeStatus","joined","photo","gk","currentAffairs","assignments"];
         var changed=keys.some(function(k){return JSON.stringify(fresh[k]===undefined?null:fresh[k])!==JSON.stringify(current[k]===undefined?null:current[k]);});
         if(!changed)return;
+        if(typeof window.__tasviaPlayParentUpdateAlert==="function")window.__tasviaPlayParentUpdateAlert();
         render(fresh,liveCode);
       }catch(e){console.warn("TASVIA live parent render:",e);}
     };
