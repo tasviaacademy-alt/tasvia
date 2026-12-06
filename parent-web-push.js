@@ -113,9 +113,11 @@
       localStorage.removeItem("tasvia-parent-webpush-id");
     } catch (_) {}
     try {
-      var registration = await navigator.serviceWorker.ready;
-      var subscription = await registration.pushManager.getSubscription();
-      if (subscription) await subscription.unsubscribe();
+      var registration = await navigator.serviceWorker.getRegistration("./");
+      if (registration) {
+        var subscription = await registration.pushManager.getSubscription();
+        if (subscription) await subscription.unsubscribe();
+      }
     } catch (_) {}
   };
   function makeButton() {
