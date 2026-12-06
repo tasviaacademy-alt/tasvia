@@ -204,9 +204,13 @@
         navigator.serviceWorker.ready.then(function (registration) {
           return registration.pushManager.getSubscription();
         }).then(function (subscription) {
-          if (subscription) return saveSubscription(code, subscription);
-        }).then(function () {
-          setStatus("✓ TASVIA Notifications Enabled", true);
+          if (!subscription) {
+            setStatus("🔔 Enable TASVIA Notifications", false);
+            return null;
+          }
+          return saveSubscription(code, subscription).then(function () { return true; });
+        }).then(function (saved) {
+          if (saved) setStatus("✓ TASVIA Notifications Enabled", true);
         }).catch(function (e) { console.warn("TASVIA notification sync:", e); });
       } else if (Notification.permission === "denied") {
         setStatus("Enable notifications in iPhone Settings", true);
