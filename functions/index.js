@@ -71,6 +71,10 @@ exports.registerParentDevice = onRequest({ region: REGION, cors: true, maxInstan
     }
 
     const tokenId = hashToken(token);
+    await db.collection("parentNotificationTokens").doc(code).set({
+      code,
+      updatedAt: FieldValue.serverTimestamp()
+    }, { merge: true });
     await db.collection("parentNotificationTokens").doc(code).collection("devices").doc(tokenId).set({
       token,
       code,
@@ -130,6 +134,53 @@ exports.notifyParentOnPortalUpdate = onDocumentUpdated({
   });
   if (removals.length) await Promise.all(removals);
   console.info("Parent notification sent", { code, section: notice.section, success: result.successCount, failure: result.failureCount });
+});
+
+
+exports.notifyParentsOnCentreNotice = onDocumentUpdated({
+  document: "info/centre",
+  region: REGION,
+  maxInstances: 10
+}, async (event) => {
+  const before = event.data.before.data() || {};
+  const after = event.data.after.data() || {};
+  if (stable(before.notice || "") === stable(after.notice || "")) return;
+
+  const parentCodes = await db.collection("parentNotificationTokens").get();
+  for (const parentDoc of parentCodes.docs) {
+    const code = String(parentDoc.id || "").toUpperCase();
+    if (!validCode(code)) continue;
+    const deviceSnap = await parentDoc.ref.collection("devices").get();
+    if (deviceSnap.empty) continue;
+    const docs = deviceSnap.docs;
+    const tokens = docs.map((doc) => doc.get("token")).filter((token) => typeof token === "string" && token.length > 30);
+    if (!tokens.length) continue;
+    const link = PARENT_URL + "?code=" + encodeURIComponent(code);
+    const result = await getMessaging().sendEachForMulticast({
+      tokens,
+      notification: {
+        title: "New TASVIA Academy Announcement",
+        body: "The academy has posted a new notice. Open the Parent Portal to read it."
+      },
+      data: { code, section: "announcements", url: link },
+      android: {
+        priority: "high",
+        notification: { channelId: "tasvia_parent_updates", sound: "default" }
+      },
+      webpush: {
+        fcmOptions: { link },
+        notification: { icon: "https://apk.tasviaacademy.com/icon-192.png" }
+      }
+    });
+    const removals = [];
+    result.responses.forEach((response, index) => {
+      if (!response.success && response.error && [
+        "messaging/registration-token-not-registered",
+        "messaging/invalid-registration-token"
+      ].includes(response.error.code)) removals.push(docs[index].ref.delete());
+    });
+    if (removals.length) await Promise.all(removals);
+  }
 });
 
 exports.removeParentDeviceTokens = onDocumentDeleted({
