@@ -137,6 +137,20 @@
     button.textContent = message;
     button.disabled = !!disabled;
     button.style.opacity = disabled ? ".9" : "1";
+    if (String(message).indexOf("✓ TASVIA Notifications Enabled") === 0) {
+      // Show a brief confirmation, then remove the fixed overlay from the dashboard.
+      window.setTimeout(function () {
+        var current = document.getElementById(BUTTON_ID);
+        if (current === button) {
+          button.style.transition = "opacity .25s ease, transform .25s ease";
+          button.style.opacity = "0";
+          button.style.transform = "translateY(12px)";
+          window.setTimeout(function () {
+            if (button.parentNode) button.parentNode.removeChild(button);
+          }, 280);
+        }
+      }, 1800);
+    }
   }
   async function enableNotifications() {
     var code = activeCode();
@@ -189,6 +203,11 @@
     if (!code) {
       if (button) button.remove();
       lastCode = "";
+      return;
+    }
+    // Once enabled for this logged-in parent, keep the dashboard clear.
+    if (code === lastCode && "Notification" in window && Notification.permission === "granted") {
+      if (button) button.remove();
       return;
     }
     if (!button) button = makeButton();
