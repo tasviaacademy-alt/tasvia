@@ -3137,8 +3137,11 @@ button.action-summary:focus-visible{
 <script id="tasvia-parent-logout">
 (function(){
   "use strict";
-  window.tasviaParentLogout=function(){
+  window.tasviaParentLogout=async function(){
     try{
+      try{
+        if(window.tasviaUnregisterParentWebPush) await window.tasviaUnregisterParentWebPush();
+      }catch(_){}
       window.__tasviaParentDashboardActive=false;
       window.__tasviaAutoCode="";
       window.__tasviaPendingParentCode="";
