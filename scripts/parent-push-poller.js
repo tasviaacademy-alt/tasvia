@@ -57,7 +57,7 @@ async function sendToCode(code, notice) {
     const link = PARENT_URL + "?code=" + encodeURIComponent(code);
     const result = await messaging.sendEachForMulticast({
       tokens,
-      notification: { title: notice.title, body: notice.body },
+      notification: { title: "TASVIA ACADEMY", body: "You have a new message from TASVIA Academy. Open the Parent Portal to view the update." },
       data: { code, section: notice.section, url: link },
       android: {
         priority: "high",
