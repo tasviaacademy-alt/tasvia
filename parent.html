@@ -1129,7 +1129,24 @@ document.addEventListener("DOMContentLoaded",function(){
     try{
       var safe={code:valid(code),data:d,ts:Date.now()};
       sessionStorage.setItem("tasvia-parent-session",JSON.stringify(safe));
+      // Keep a lightweight 30-day remembered-device ticket only after a successful
+      // Student ID + Parent PIN login. Never store the PIN or student data here.
+      if(window.__tasviaRememberParentDevice){
+        localStorage.setItem("tasvia-parent-remembered",JSON.stringify({code:valid(code),ts:Date.now()}));
+      }
     }catch(_){ }
+  }
+  function loadRememberedParentCode(){
+    try{
+      var raw=localStorage.getItem("tasvia-parent-remembered");
+      if(!raw)return "";
+      var x=JSON.parse(raw),age=Date.now()-Number(x&&x.ts||0),code=valid(x&&x.code||"");
+      if(!code||!Number.isFinite(age)||age<0||age>30*24*60*60*1000){
+        localStorage.removeItem("tasvia-parent-remembered");
+        return "";
+      }
+      return code;
+    }catch(_){return ""}
   }
   function loadParentSession(code){
     try{
@@ -1785,6 +1802,7 @@ document.body.innerHTML=
           if(!/^\d{4}$/.test(storedPin)||storedPin!==enteredPin) throw new Error("Invalid PIN");
         }
         settled=true;clearTimeout(watchdog);
+        if(!fromDirectLink)window.__tasviaRememberParentDevice=true;
         var retryButton=document.getElementById("tasviaMagicRetry");if(retryButton)retryButton.remove();
         render(d,code);
         window.__tasviaLoginInFlight="";
@@ -1821,7 +1839,9 @@ document.body.innerHTML=
       window.__tasviaParentData=null;
       window.__tasviaPendingParentCode="";
       localStorage.removeItem("tasvia-parent-code");
+      localStorage.removeItem("tasvia-parent-remembered");
       sessionStorage.removeItem("tasvia-parent-code");
+      sessionStorage.removeItem("tasvia-parent-session");
       document.body.innerHTML='<main class="center" role="alert" style="max-width:520px;margin:12vh auto;padding:28px 22px"><h1 style="color:var(--board);margin-bottom:12px">Parent access disabled</h1><p>This student is no longer active in TASVIA Academy. The parent portal link has been deactivated. Please contact the Academy if you think this is a mistake.</p></main>';
     }catch(_){}
   }
@@ -1853,6 +1873,15 @@ document.body.innerHTML=
       // A new magic link must take priority over a dashboard already open in this
       // document (for example, when a PWA/TWA reuses its existing window).
       var code=recoverParentCode();
+      // Restore a previously PIN-authenticated device session after the app/browser
+      // has been closed. A fresh URL code still takes priority over this saved session.
+      if(!code){
+        var rememberedCode=loadRememberedParentCode();
+        if(rememberedCode){
+          code=rememberedCode;
+          window.__tasviaRememberParentDevice=true;
+        }
+      }
       if(window.__tasviaParentDashboardActive){
         if(!code || valid(code)===valid(window.__tasviaAutoCode||"")) return;
         window.__tasviaParentDashboardActive=false;
@@ -3072,7 +3101,8 @@ button.action-summary:focus-visible{
       window.__tasviaPendingParentCode="";
       window.__tasviaParentData=null;
       window.__tasviaParentLiveRender=null;
-      ["tasvia-parent-session","tasvia-parent-code"].forEach(function(key){
+      window.__tasviaRememberParentDevice=false;
+      ["tasvia-parent-session","tasvia-parent-code","tasvia-parent-remembered"].forEach(function(key){
         try{sessionStorage.removeItem(key)}catch(_){}
         try{localStorage.removeItem(key)}catch(_){}
       });
