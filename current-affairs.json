@@ -4,66 +4,50 @@
   "title": "Daily Current Affairs",
   "items": [
     {
-      "category": "India",
-      "icon": "🇮🇳",
-      "title": "Two IAS officers move Madras High Court seeking documents in ₹98.25-crore Corporation tender irregularities case",
-      "text": "K.S. Kandasamy and K. Vijayakarthikeyan urge the court to restrain DVAC from filing a charge sheet against them without furnishing the copies of the documents sought by them",
-      "source": "The Hindu National, 2026-12-06",
-      "url": "https://www.thehindu.com/news/national/tamil-nadu/two-ias-officers-move-madras-high-court-seeking-documents-in-9825-crore-corporation-tender-irregularities-case/article71780852.ece"
+      "category": "Health & Government Schemes",
+      "title": "AB PM-JAY crosses 50 crore Ayushman Cards",
+      "text": "The Ministry of Health and Family Welfare reported on 6 December 2026 that Ayushman Bharat Pradhan Mantri Jan Arogya Yojana has crossed 50 crore Ayushman Cards. The release says the scheme has a beneficiary base of over 60 crore people and provides cashless health cover of ₹5 lakh per family per year.",
+      "source": "Press Information Bureau, Ministry of Health and Family Welfare, 2026-12-06",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2346163&lang=2&reg=48"
     },
     {
-      "category": "India",
-      "icon": "🇮🇳",
-      "title": "Chennai Mayor launches projects for children",
-      "text": "Chennai Mayor inaugurates six child-focused civic projects worth ₹2.35 crore, including playground upgrades, child care centres, LED lights, and worker facilities.",
-      "source": "The Hindu National, 2026-12-06",
-      "url": "https://www.thehindu.com/news/national/tamil-nadu/chennai-mayor-launches-projects-for-children/article71781439.ece"
+      "category": "Agriculture",
+      "title": "Government launches initiative to develop one lakh Soil Health Entrepreneurs",
+      "text": "On 5 December 2026, the Union Agriculture Minister launched an initiative to develop one lakh Soil Health Entrepreneurs across India. The first phase is planned to cover 1,000 entrepreneurs, with the aim of strengthening soil testing and scientific guidance for farmers.",
+      "source": "Press Information Bureau, Ministry of Agriculture & Farmers Welfare, 2026-12-05",
+      "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2346017&lang=1&reg=3"
     },
     {
-      "category": "World",
-      "icon": "🌐",
-      "title": "From energy to smart cities, Indonesia courts investors with $194-billion pipeline",
-      "text": "Among the projects presented to investors was the investment requirement of the State-owned electricity company PLN is seeking to raise investments for developing 100 gigawatts of peak solar power capacity",
-      "source": "The Hindu International, 2026-12-05",
-      "url": "https://www.thehindu.com/news/international/from-energy-to-smart-cities-indonesia-courts-investors-with-194-billion-pipeline/article71780186.ece"
+      "category": "Science & Technology",
+      "title": "India expands undergraduate quantum teaching laboratories to 46",
+      "text": "On 5 December 2026, the Union Minister for Science and Technology launched 23 additional undergraduate quantum teaching laboratories under the National Quantum Mission. Together with the earlier 23 labs, the total has reached 46 across institutions in 17 States and two Union Territories.",
+      "source": "Press Information Bureau, Ministry of Science & Technology, 2026-12-05",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2346002&lang=1&reg=3"
     },
     {
-      "category": "Economy",
-      "icon": "💹",
-      "title": "IRDAI imposes ₹3 crore penalty on Cholamandalam MS General Insurance",
-      "text": "Insurance regulator IRDAI has imposed ₹3 crore penalty on Cholamandalam MS General Insurance Co for violation of regulatory norms.",
-      "source": "The Hindu Business, 2026-12-05",
-      "url": "https://www.thehindu.com/business/irdai-imposes-3-crore-penalty-on-cholamandalam-ms-general-insurance/article71781738.ece"
-    },
-    {
-      "category": "Economy",
-      "icon": "💹",
-      "title": "63 moons’ NSEL completes ₹1,950-crore settlement, ₹1,375 crore disbursed to claimants",
-      "text": "The National Spot Exchange Ltd. (NSEL), a subsidiary of 63 moons technologies, has completed a ₹1,950-crore one-time settlement (OTS) with 5,682 claimants, marking a major step towards resolving one of India’s most protracted corporate and financial controversies that began with a payment default of about ₹5,600 crore in 2013.",
-      "source": "The Hindu Business, 2026-12-05",
-      "url": "https://www.thehindu.com/business/63-moons-nsel-completes-1950-crore-settlement-1375-crore-disbursed-to-claimants/article71780793.ece"
+      "category": "International Affairs & Human Rights",
+      "title": "NHRC seeks MEA response over 71 Indian workers reportedly stranded in Uzbekistan",
+      "text": "On 5 December 2026, the National Human Rights Commission took suo motu cognizance of a report concerning 71 Indian workers reportedly stranded in Uzbekistan amid unpaid wages and shortages of basic necessities. The NHRC called for comments from the Ministry of External Affairs within one week. The reported allegations are subject to verification.",
+      "source": "Press Information Bureau, National Human Rights Commission, 2026-12-05",
+      "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2345955&lang=1&reg=3"
     }
   ],
   "quiz": [
     {
-      "q": "According to the report “Two IAS officers move Madras High Court seeking documents in ₹98.25-crore Corporation tender…”, what monetary figure was mentioned?",
-      "a": "₹98.25"
+      "q": "Which health scheme crossed 50 crore Ayushman Cards on 6 December 2026?",
+      "a": "AB PM-JAY crosses 50 crore Ayushman Cards"
     },
     {
-      "q": "According to the report “Chennai Mayor launches projects for children”, what monetary figure was mentioned?",
-      "a": "₹2.35 crore"
+      "q": "How many Soil Health Entrepreneurs does the new government initiative aim to develop?",
+      "a": "Government launches initiative to develop one lakh Soil Health Entrepreneurs"
     },
     {
-      "q": "According to the report “From energy to smart cities, Indonesia courts investors with $194-billion pipeline”, what monetary figure was mentioned?",
-      "a": "$194"
+      "q": "How many undergraduate quantum teaching laboratories are now reported under the National Quantum Mission?",
+      "a": "India expands undergraduate quantum teaching laboratories to 46"
     },
     {
-      "q": "According to the report “IRDAI imposes ₹3 crore penalty on Cholamandalam MS General Insurance”, what monetary figure was mentioned?",
-      "a": "₹3 crore"
-    },
-    {
-      "q": "According to the report “63 moons’ NSEL completes ₹1,950-crore settlement, ₹1,375 crore disbursed to claimants”, what monetary figure was mentioned?",
-      "a": "₹1,950"
+      "q": "Which Indian commission sought a response from the Ministry of External Affairs concerning workers reportedly stranded in Uzbekistan?",
+      "a": "NHRC seeks MEA response over 71 Indian workers reportedly stranded in Uzbekistan"
     }
   ]
 }
