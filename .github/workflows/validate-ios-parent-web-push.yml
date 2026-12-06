@@ -1,6 +1,9 @@
 name: Validate iPhone Parent Web Push
 
 on:
+  pull_request:
+    branches:
+      - main
   push:
     branches:
       - feature/ios-parent-web-push
