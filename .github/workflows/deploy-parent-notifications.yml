@@ -32,7 +32,7 @@ jobs:
           node-version: 20
           package-manager-cache: false
       - name: Install Firebase Admin SDK
-        run: npm install --no-save firebase-admin@^13.0.0
+        run: npm install --no-save firebase-admin@^13.0.0 web-push@^3.6.7
       - name: Authenticate service account
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
@@ -45,7 +45,10 @@ jobs:
           echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-service-account.json" >> "$GITHUB_ENV"
       - name: Validate poller syntax
         run: node --check scripts/parent-push-poller.js
-      - name: Poll Firestore and send FCM notifications
+      - name: Poll Firestore and send FCM and Web Push notifications
+        env:
+          VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
         run: node scripts/parent-push-poller.js
       - name: Clean credentials
         if: always()
