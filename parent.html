@@ -3062,5 +3062,52 @@ button.action-summary:focus-visible{
 })();
 </script>
 
+<script id="tasvia-native-parent-push-bridge">
+(function(){
+  "use strict";
+  var endpoint="https://asia-south1-tasvia-academy.cloudfunctions.net/registerParentDevice";
+  var lastRegistered="";
+  function activeCode(){
+    try{
+      var raw=sessionStorage.getItem("tasvia-parent-session");
+      if(raw){
+        var session=JSON.parse(raw);
+        var code=String(session&&session.code||"").trim().toUpperCase();
+        if(/^[A-Z0-9][A-Z0-9._-]{2,63}$/.test(code))return code;
+      }
+    }catch(_){}
+    return "";
+  }
+  async function register(token){
+    token=String(token||"").trim();
+    var code=activeCode();
+    if(!code||token.length<30)return false;
+    var signature=code+":"+token;
+    if(signature===lastRegistered)return true;
+    var response=await fetch(endpoint,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({code:code,token:token,platform:"android"})
+    });
+    if(!response.ok)throw new Error("Parent notification registration failed ("+response.status+")");
+    lastRegistered=signature;
+    return true;
+  }
+  window.tasviaRegisterDeviceToken=function(token){
+    window.__tasviaNativeFcmToken=String(token||"");
+    return register(window.__tasviaNativeFcmToken).catch(function(error){
+      console.warn("TASVIA parent notification setup:",error);
+      return false;
+    });
+  };
+  // The native APK may deliver its FCM token before the magic-link session is ready.
+  // Retry briefly after successful parent login without prompting or exposing the token.
+  setInterval(function(){
+    if(window.__tasviaNativeFcmToken&&activeCode()){
+      register(window.__tasviaNativeFcmToken).catch(function(){});
+    }
+  },5000);
+})();
+</script>
 </body>
 </html>
