@@ -36,3 +36,5 @@ jobs:
       - name: Deploy production site
         id: deployment
         uses: actions/deploy-pages@v5
+
+# Fresh deployment run: avoid retrying a run with duplicate Pages artifacts.
