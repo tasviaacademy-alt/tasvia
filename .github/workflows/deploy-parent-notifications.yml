@@ -39,7 +39,7 @@ jobs:
           printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/firebase-service-account.json"
           echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-service-account.json" >> "$GITHUB_ENV"
       - name: Deploy parent notification functions
-        run: firebase deploy --only functions:registerParentDevice,functions:notifyParentOnPortalUpdate,functions:removeParentDeviceTokens --project tasvia-academy --non-interactive
+        run: firebase deploy --only functions:registerParentDevice,functions:notifyParentOnPortalUpdate,functions:notifyParentsOnCentreNotice,functions:removeParentDeviceTokens --project tasvia-academy --non-interactive
       - name: Clean credentials
         if: always()
         run: rm -f "$RUNNER_TEMP/firebase-service-account.json"
