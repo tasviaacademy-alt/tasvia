@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><meta id="tasviaPortalVersion" name="tasvia-parent-version" content="2026-12-07-v129-parent-update-sound-alert">
+<head><meta id="tasviaPortalVersion" name="tasvia-parent-version" content="2026-12-07-v130-ios-web-push">
 <!-- Parent portal Pages refresh: 2026-10-07 learning-content reliability fix -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -974,7 +974,7 @@ document.addEventListener("DOMContentLoaded",function(){
 (function(){
   "use strict";
   if("serviceWorker" in navigator && location.protocol==="https:"){
-    navigator.serviceWorker.register("./sw.js?v=99",{scope:"./",updateViaCache:"none"}).catch(function(){/* Install guidance remains available without a worker. */});
+    navigator.serviceWorker.register("./sw.js?v=130",{scope:"./",updateViaCache:"none"}).catch(function(){/* Install guidance remains available without a worker. */});
   }
   var deferredPrompt=null;
   var btn=document.getElementById("addToHomeScreenBtn");
@@ -3137,8 +3137,11 @@ button.action-summary:focus-visible{
 <script id="tasvia-parent-logout">
 (function(){
   "use strict";
-  window.tasviaParentLogout=function(){
+  window.tasviaParentLogout=async function(){
     try{
+      try{
+        if(window.tasviaUnregisterParentWebPush) await window.tasviaUnregisterParentWebPush();
+      }catch(_){}
       window.__tasviaParentDashboardActive=false;
       window.__tasviaAutoCode="";
       window.__tasviaPendingParentCode="";
@@ -3239,5 +3242,6 @@ button.action-summary:focus-visible{
   },5000);
 })();
 </script>
+<script src="./parent-web-push.js?v=130" defer></script>
 </body>
 </html>

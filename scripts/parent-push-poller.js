@@ -6,6 +6,12 @@ const credential = admin.credential.applicationDefault();
 admin.initializeApp({ credential, projectId: "tasvia-academy" });
 const db = admin.firestore();
 const messaging = admin.messaging();
+const webpush = require("web-push");
+const VAPID_PUBLIC_KEY = String(process.env.VAPID_PUBLIC_KEY || "").trim();
+const VAPID_PRIVATE_KEY = String(process.env.VAPID_PRIVATE_KEY || "").trim();
+const webPushEnabled = Boolean(VAPID_PUBLIC_KEY && VAPID_PRIVATE_KEY);
+if (webPushEnabled) webpush.setVapidDetails("https://tasviaacademy.com", VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
+else console.warn("TASVIA iPhone Web Push is disabled: VAPID GitHub Actions secrets are not configured.");
 const PARENT_URL = "https://apk.tasviaacademy.com/parent.html";
 const STATE = "_parentPushState";
 
@@ -42,41 +48,77 @@ function notificationFor(before, after) {
 function validCode(value) {
   return /^[A-Z0-9][A-Z0-9._-]{2,63}$/.test(String(value || "").trim().toUpperCase());
 }
+async function sendWebPushToCode(code, notice) {
+  if (!webPushEnabled) return { sent: 0, failed: 0, disabled: true };
+  const snapshot = await db.collection("parentNotificationTokens").doc(code).collection("webpush").get();
+  let sent = 0, failed = 0;
+  const payload = JSON.stringify({
+    title: "TASVIA ACADEMY",
+    body: "You have a new message from TASVIA Academy.",
+    url: PARENT_URL + "?code=" + encodeURIComponent(code),
+    section: notice.section || "updates"
+  });
+  for (const doc of snapshot.docs) {
+    const endpoint = doc.get("endpoint");
+    const keys = doc.get("keys");
+    if (typeof endpoint !== "string" || !keys || typeof keys.p256dh !== "string" || typeof keys.auth !== "string") {
+      failed++;
+      continue;
+    }
+    try {
+      await webpush.sendNotification({ endpoint, keys }, payload, { TTL: 60, urgency: "high" });
+      sent++;
+    } catch (error) {
+      failed++;
+      const status = Number(error.statusCode || 0);
+      if (status === 404 || status === 410) {
+        await doc.ref.delete();
+      } else {
+        console.warn("TASVIA Web Push delivery failed", { code, status, message: error.message });
+      }
+    }
+  }
+  return { sent, failed, disabled: false };
+}
+
 async function sendToCode(code, notice) {
   const devices = await db.collection("parentNotificationTokens").doc(code).collection("devices").get();
-  if (devices.empty) return { sent: 0, failed: 0 };
-  const docs = devices.docs;
-  const valid = docs.filter((doc) => {
-    const token = doc.get("token");
-    return typeof token === "string" && token.length > 30;
-  });
   let sent = 0, failed = 0;
-  for (let offset = 0; offset < valid.length; offset += 500) {
-    const batch = valid.slice(offset, offset + 500);
-    const tokens = batch.map((doc) => doc.get("token"));
-    const link = PARENT_URL + "?code=" + encodeURIComponent(code);
-    const result = await messaging.sendEachForMulticast({
-      tokens,
-      notification: { title: "TASVIA ACADEMY", body: "You have a new message from TASVIA Academy. Open the Parent Portal to view the update." },
-      data: { code, section: notice.section, url: link },
-      android: {
-        priority: "high",
-        notification: { channelId: "tasvia_parent_updates", sound: "default" }
-      }
+  if (!devices.empty) {
+    const docs = devices.docs;
+    const valid = docs.filter((doc) => {
+      const token = doc.get("token");
+      return typeof token === "string" && token.length > 30;
     });
-    sent += result.successCount;
-    failed += result.failureCount;
-    const removals = [];
-    result.responses.forEach((response, index) => {
-      if (!response.success && response.error && [
-        "messaging/registration-token-not-registered",
-        "messaging/invalid-registration-token"
-      ].includes(response.error.code)) removals.push(batch[index].ref.delete());
-    });
-    if (removals.length) await Promise.all(removals);
+    for (let offset = 0; offset < valid.length; offset += 500) {
+      const batch = valid.slice(offset, offset + 500);
+      const tokens = batch.map((doc) => doc.get("token"));
+      const link = PARENT_URL + "?code=" + encodeURIComponent(code);
+      const result = await messaging.sendEachForMulticast({
+        tokens,
+        notification: { title: "TASVIA ACADEMY", body: "You have a new message from TASVIA Academy." },
+        data: { code, section: notice.section, url: link },
+        android: {
+          priority: "high",
+          notification: { channelId: "tasvia_parent_updates", sound: "default" }
+        }
+      });
+      sent += result.successCount;
+      failed += result.failureCount;
+      const removals = [];
+      result.responses.forEach((response, index) => {
+        if (!response.success && response.error && [
+          "messaging/registration-token-not-registered",
+          "messaging/invalid-registration-token"
+        ].includes(response.error.code)) removals.push(batch[index].ref.delete());
+      });
+      if (removals.length) await Promise.all(removals);
+    }
   }
-  return { sent, failed };
+  const web = await sendWebPushToCode(code, notice);
+  return { sent, failed, webSent: web.sent, webFailed: web.failed, webDisabled: web.disabled };
 }
+
 function trackedSnapshot(data) {
   const keys = ["att", "attendanceDays", "yr", "abs", "hw", "homework", "homeworkUpdated", "tests", "fee", "fees", "pays", "currentFee", "centre", "notice", "announcement", "announcements", "noticeUpdated"];
   const snapshot = {};

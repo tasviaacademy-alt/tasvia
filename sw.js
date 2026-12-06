@@ -1,7 +1,7 @@
 // TASVIA Academy service worker
 // HTML is network-first so production fixes are not hidden behind stale cache.
 // Firebase/Auth/API traffic is never cached.
-const CACHE = "tasvia-v95-secure-login-2026"
+const CACHE = "tasvia-v130-ios-web-push-2026"
 const STATIC_SHELL = [
   "/",
   "/index.html",
@@ -99,4 +99,43 @@ self.addEventListener("fetch", event => {
       );
     }
   }
+});
+
+
+// Web Push background delivery for installed TASVIA Parent Portal apps.
+self.addEventListener("push", function (event) {
+  let payload = {};
+  try { payload = event.data ? event.data.json() : {}; }
+  catch (_) { payload = { body: event.data ? event.data.text() : "" }; }
+  const title = "TASVIA ACADEMY";
+  const options = {
+    body: "You have a new message from TASVIA Academy.",
+    icon: "/icon-192.png",
+    badge: "/icon-192.png",
+    tag: "tasvia-parent-update",
+    renotify: true,
+    data: {
+      url: payload.url || "/parent.html",
+      section: payload.section || "updates"
+    }
+  };
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener("notificationclick", function (event) {
+  event.notification.close();
+  const target = new URL(
+    event.notification.data && event.notification.data.url || "/parent.html",
+    self.location.origin
+  );
+  if (target.origin !== self.location.origin) return;
+  event.waitUntil(clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (list) {
+    for (const client of list) {
+      if (new URL(client.url).origin === self.location.origin) {
+        if ("navigate" in client) client.navigate(target.href);
+        return client.focus();
+      }
+    }
+    return clients.openWindow(target.href);
+  }));
 });
