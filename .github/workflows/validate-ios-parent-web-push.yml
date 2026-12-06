@@ -1,0 +1,26 @@
+name: Validate iPhone Parent Web Push
+
+on:
+  push:
+    branches:
+      - feature/ios-parent-web-push
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 20
+          package-manager-cache: false
+      - name: Check JavaScript syntax
+        run: |
+          node --check parent-web-push.js
+          node --check sw.js
+          node --check scripts/parent-push-poller.js
