@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "date": "2026-12-06",
+  "title": "Daily General Knowledge",
+  "questions": [
+    {
+      "id": "static-science-boiling-water",
+      "category": "Science",
+      "q": "At what temperature does pure water boil at sea level?",
+      "a": "100°C.",
+      "options": [
+        "0°C.",
+        "150°C.",
+        "100°C.",
+        "50°C."
+      ]
+    },
+    {
+      "id": "static-maths-right-angle",
+      "category": "Mathematics",
+      "q": "How many degrees are in a right angle?",
+      "a": "90 degrees.",
+      "options": [
+        "180 degrees.",
+        "45 degrees.",
+        "360 degrees.",
+        "90 degrees."
+      ]
+    },
+    {
+      "id": "static-literature-mahabharata",
+      "category": "Literature & Culture",
+      "q": "Who is traditionally credited with composing the Mahabharata?",
+      "a": "Vyasa.",
+      "options": [
+        "Vyasa.",
+        "Tulsidas.",
+        "Kalidasa.",
+        "Valmiki."
+      ]
+    },
+    {
+      "id": "static-gk-prime-meridian",
+      "category": "World Geography",
+      "q": "What is the line of longitude at 0 degrees called?",
+      "a": "The Prime Meridian.",
+      "options": [
+        "The International Date Line.",
+        "The Equator.",
+        "The Prime Meridian.",
+        "The Tropic of Cancer."
+      ]
+    },
+    {
+      "id": "static-india-national-flag",
+      "category": "National Symbols",
+      "q": "How many colours are there in the Indian national flag, excluding the Ashoka Chakra?",
+      "a": "Three.",
+      "options": [
+        "Five.",
+        "Four.",
+        "Three.",
+        "Two."
+      ]
+    }
+  ]
+}
