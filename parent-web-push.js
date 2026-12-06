@@ -95,6 +95,29 @@
       localStorage.setItem("tasvia-parent-webpush-id", id);
     } catch (_) {}
   }
+  window.tasviaUnregisterParentWebPush = async function () {
+    var code = "", id = "";
+    try {
+      code = localStorage.getItem("tasvia-parent-webpush-code") || "";
+      id = localStorage.getItem("tasvia-parent-webpush-id") || "";
+    } catch (_) {}
+    if (code && id) {
+      try {
+        var db = await firestore();
+        await db.collection("parentNotificationTokens").doc(code)
+          .collection("webpush").doc(id).delete();
+      } catch (e) { console.warn("TASVIA Web Push logout cleanup:", e); }
+    }
+    try {
+      localStorage.removeItem("tasvia-parent-webpush-code");
+      localStorage.removeItem("tasvia-parent-webpush-id");
+    } catch (_) {}
+    try {
+      var registration = await navigator.serviceWorker.ready;
+      var subscription = await registration.pushManager.getSubscription();
+      if (subscription) await subscription.unsubscribe();
+    } catch (_) {}
+  };
   function makeButton() {
     var button = document.createElement("button");
     button.id = BUTTON_ID;
