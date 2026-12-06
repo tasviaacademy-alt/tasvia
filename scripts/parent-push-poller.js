@@ -77,6 +77,12 @@ async function sendToCode(code, notice) {
   }
   return { sent, failed };
 }
+function trackedSnapshot(data) {
+  const keys = ["att", "attendanceDays", "yr", "abs", "hw", "homework", "homeworkUpdated", "tests", "fee", "fees", "pays", "currentFee", "centre", "notice", "announcement", "announcements", "noticeUpdated"];
+  const snapshot = {};
+  for (const key of keys) if (Object.prototype.hasOwnProperty.call(data, key)) snapshot[key] = data[key];
+  return snapshot;
+}
 async function saveSnapshot(id, data) {
   await db.collection(STATE).doc(id).set({
     snapshot: data,
@@ -93,7 +99,7 @@ async function main() {
     const stateRef = db.collection(STATE).doc("parent-" + code);
     const stateSnap = await stateRef.get();
     if (!stateSnap.exists) {
-      await saveSnapshot("parent-" + code, current);
+      await saveSnapshot("parent-" + code, trackedSnapshot(current));
       examined++;
       continue;
     }
