@@ -1342,10 +1342,10 @@ async function migrateAssignedHomeworkToParentViews(){
     console.warn("TASVIA homework migration to parent views:",e);
   }
 }
-function schedulePV(force=false){if(force)pvForce=true;clearTimeout(pvT);pvT=setTimeout(syncPV,600)}
+function schedulePV(force=false){if(force)pvForce=true;clearTimeout(pvT);pvT=setTimeout(syncPV,150)}
 async function syncPV(){
   if(!db||!pvReady)return;
-  if(pvBusy){clearTimeout(pvT);pvT=setTimeout(syncPV,1200);return}
+  if(pvBusy){clearTimeout(pvT);pvT=setTimeout(syncPV,250);return}
   pvBusy=true;
   const usedCodes=new Set();
   const forceWrite=pvForce;
