@@ -3065,8 +3065,8 @@ button.action-summary:focus-visible{
 <script id="tasvia-native-parent-push-bridge">
 (function(){
   "use strict";
-  var endpoint="https://asia-south1-tasvia-academy.cloudfunctions.net/registerParentDevice";
   var lastRegistered="";
+  var dbPromise=null;
   function activeCode(){
     try{
       var raw=sessionStorage.getItem("tasvia-parent-session");
@@ -3078,18 +3078,49 @@ button.action-summary:focus-visible{
     }catch(_){}
     return "";
   }
+  function loadScript(src){
+    return new Promise(function(resolve,reject){
+      var script=document.createElement("script");script.src=src;script.async=true;
+      script.onload=resolve;script.onerror=function(){reject(new Error("Could not load "+src));};
+      document.head.appendChild(script);
+    });
+  }
+  async function firestore(){
+    if(dbPromise)return dbPromise;
+    dbPromise=(async function(){
+      if(!window.FIREBASE_CONFIG)await loadScript("/firebase-config.js");
+      if(!window.firebase||!window.firebase.initializeApp)
+        await loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js");
+      if(!window.firebase.firestore)
+        await loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js");
+      if(!window.firebase.apps.length)window.firebase.initializeApp(window.FIREBASE_CONFIG);
+      return window.firebase.firestore();
+    })().catch(function(error){dbPromise=null;throw error;});
+    return dbPromise;
+  }
+  async function tokenId(token){
+    if(!window.crypto||!window.crypto.subtle)throw new Error("Secure token hashing is unavailable on this device");
+    var bytes=new TextEncoder().encode(token);
+    var digest=await window.crypto.subtle.digest("SHA-256",bytes);
+    return Array.from(new Uint8Array(digest)).map(function(b){return b.toString(16).padStart(2,"0");}).join("");
+  }
   async function register(token){
     token=String(token||"").trim();
     var code=activeCode();
     if(!code||token.length<30)return false;
     var signature=code+":"+token;
     if(signature===lastRegistered)return true;
-    var response=await fetch(endpoint,{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({code:code,token:token,platform:"android"})
-    });
-    if(!response.ok)throw new Error("Parent notification registration failed ("+response.status+")");
+    var store=await firestore();
+    var parent=await store.collection("parentView").doc(code).get();
+    if(!parent.exists||!parent.data().studentId)throw new Error("This parent access link is not active");
+    var id=await tokenId(token);
+    var stamp=window.firebase.firestore.FieldValue.serverTimestamp();
+    await store.collection("parentNotificationTokens").doc(code).set({
+      code:code,updatedAt:stamp
+    },{merge:true});
+    await store.collection("parentNotificationTokens").doc(code).collection("devices").doc(id).set({
+      token:token,code:code,platform:"android",updatedAt:stamp
+    },{merge:true});
     lastRegistered=signature;
     return true;
   }
@@ -3101,7 +3132,6 @@ button.action-summary:focus-visible{
     });
   };
   // The native APK may deliver its FCM token before the magic-link session is ready.
-  // Retry briefly after successful parent login without prompting or exposing the token.
   setInterval(function(){
     if(window.__tasviaNativeFcmToken&&activeCode()){
       register(window.__tasviaNativeFcmToken).catch(function(){});
