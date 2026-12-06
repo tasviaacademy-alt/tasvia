@@ -1,6 +1,12 @@
 name: Poll Parent Push Notifications (Firebase Spark)
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'scripts/parent-push-poller.js'
+      - '.github/workflows/deploy-parent-notifications.yml'
   schedule:
     # GitHub scheduled workflows run in UTC. Poll every fifteen minutes to limit free-tier usage.
     - cron: "*/15 * * * *"
