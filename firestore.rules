@@ -232,6 +232,29 @@ service cloud.firestore {
           && get(/databases/$(database)/documents/parentView/$(code)).data.studentId is string;
         allow delete: if staff();
       }
+
+      // iPhone Home Screen Web Push subscriptions are write-only to the parent.
+      // The server-side scheduled poller reads them with Firebase Admin credentials.
+      match /webpush/{subscriptionId} {
+        allow get, list: if false;
+        allow create, update: if !signedIn()
+          && subscriptionId.size() == 64
+          && request.resource.data.keys().hasOnly(['endpoint', 'keys', 'code', 'platform', 'updatedAt'])
+          && request.resource.data.endpoint is string
+          && request.resource.data.endpoint.size() >= 30
+          && request.resource.data.endpoint.size() <= 2048
+          && request.resource.data.keys is map
+          && request.resource.data.keys.p256dh is string
+          && request.resource.data.keys.p256dh.size() >= 40
+          && request.resource.data.keys.auth is string
+          && request.resource.data.keys.auth.size() >= 16
+          && request.resource.data.code == code
+          && request.resource.data.platform == 'ios-web'
+          && request.resource.data.updatedAt is timestamp
+          && exists(/databases/$(database)/documents/parentView/$(code))
+          && get(/databases/$(database)/documents/parentView/$(code)).data.studentId is string;
+        allow delete: if !signedIn() && resource.data.code == code;
+      }
     }
 
     // Parents can persist homework completion for their own bearer-code portal.
