@@ -110,7 +110,7 @@ async function main() {
       if (result.sent || result.failed === 0) notifications++;
       console.info("Parent update notification", { code, section: notice.section, ...result });
     }
-    await saveSnapshot("parent-" + code, current);
+    await saveSnapshot("parent-" + code, trackedSnapshot(current));
     examined++;
   }
 
