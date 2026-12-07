@@ -2412,17 +2412,23 @@ async function exportCSV(kind){
   try{const r=await downloads.save({filename:name,data:toCSV(rows)});if(r&&r.status==="saved")toast("Downloaded")}catch(e){if(e&&e.code==="unavailable"){downloads=null;render()}}
 }
 
-function buildFullBackup(){
-  const data={version:1,createdAt:new Date().toISOString(),app:"TASVIA Academy",collections:{
+async function buildFullBackup(){
+  let courseAttendance=S.courseAttendance||{},courseFees=S.courseFees||{};
+  if(db){
+    const snaps=await Promise.all([db.collection("courseAttendance").get(),db.collection("courseFees").get()]);
+    courseAttendance={};snaps[0].docs.forEach(d=>courseAttendance[d.id]=d.data()||{});
+    courseFees={};snaps[1].docs.forEach(d=>courseFees[d.id]=d.data()||{});
+  }
+  return {version:2,createdAt:new Date().toISOString(),app:"TASVIA Academy",collections:{
     students:S.students||{},fees:S.fees||{},paymentRecords:S.paymentRecords||{},tests:S.tests||{},attendance:S.att||{},diary:S.diary||{},
+    courseAttendance,courseFees,
     teachers:S.teachers||{},salaries:S.salaries||{},expenses:S.expenses||{},staffattendance:S.tatt||{},assignments:S.assignments||{},leaveApplications:S.leaveApplications||{},
     info:S.info?{centre:S.info}:{} ,gkBackup:gkBackupRows||{}
   }};
-  return data;
 }
 async function backupNow(){
   if(!isAdmin()){toast("Admin access required.");return}
-  const data=buildFullBackup(),name="tasvia-full-backup-"+today()+".json";
+  const data=await buildFullBackup(),name="tasvia-full-backup-"+today()+".json";
   try{
     if(downloads){const r=await downloads.save({filename:name,data:JSON.stringify(data,null,2)});if(r&&r.status==="saved")toast("Full backup downloaded")}
     else{
@@ -2440,7 +2446,7 @@ function restoreBackupFile(){
       const data=JSON.parse(await f.text()),c=data&&data.collections;
       if(!c||data.app!=="TASVIA Academy")throw new Error("Invalid backup");      if(!confirm("Restore this TASVIA backup? Existing matching records will be overwritten. This cannot be undone."))return;
       if(!db)throw new Error("Database unavailable");
-      const maps={students:c.students,fees:c.fees,paymentRecords:c.paymentRecords,tests:c.tests,attendance:c.attendance,diary:c.diary,teachers:c.teachers,salaries:c.salaries,expenses:c.expenses,staffattendance:c.staffattendance,assignments:c.assignments,leaveApplications:c.leaveApplications,gkBackup:c.gkBackup};
+      const maps={students:c.students,fees:c.fees,paymentRecords:c.paymentRecords,tests:c.tests,attendance:c.attendance,diary:c.diary,courseAttendance:c.courseAttendance,courseFees:c.courseFees,teachers:c.teachers,salaries:c.salaries,expenses:c.expenses,staffattendance:c.staffattendance,assignments:c.assignments,leaveApplications:c.leaveApplications,gkBackup:c.gkBackup};
       for(const [col,docs] of Object.entries(maps)){
         if(!docs||typeof docs!=="object")continue;
         const entries=Array.isArray(docs)?docs.map(x=>[x.id,x]):Object.entries(docs);
