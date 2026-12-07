@@ -8,6 +8,7 @@ on:
     paths:
       - firestore.rules
       - firebase.json
+      - 'functions/**'
 
 jobs:
   deploy:
