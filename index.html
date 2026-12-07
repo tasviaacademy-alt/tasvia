@@ -2428,8 +2428,8 @@ async function buildFullBackup(){
 }
 async function backupNow(){
   if(!isAdmin()){toast("Admin access required.");return}
-  const data=await buildFullBackup(),name="tasvia-full-backup-"+today()+".json";
   try{
+    const data=await buildFullBackup(),name="tasvia-full-backup-"+today()+".json";
     if(downloads){const r=await downloads.save({filename:name,data:JSON.stringify(data,null,2)});if(r&&r.status==="saved")toast("Full backup downloaded")}
     else{
       const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
