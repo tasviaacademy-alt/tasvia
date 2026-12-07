@@ -38,7 +38,7 @@ jobs:
           echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-service-account.json" >> "$GITHUB_ENV"
 
       - name: Deploy Firestore rules
-        run: firebase deploy --only firestore:rules,functions:parentLogin --project tasvia-academy --non-interactive
+        run: firebase deploy --only firestore:rules --project tasvia-academy --non-interactive
 
       - name: Clean credentials
         if: always()
