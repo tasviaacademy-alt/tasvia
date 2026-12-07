@@ -1970,7 +1970,7 @@ function courseReportSheet(){
   const month=UI.feeMonth||today().slice(0,7),rows=STUDENT_COURSES.map(course=>{
     let enrolled=0,present=0,absent=0,expected=0,collected=0;
     Object.entries(S.students||{}).forEach(([sid,st])=>{
-      if(!active(st)||!studentCourses(st).includes(course))return;
+      if(!active(st)||!studentCourses(st).includes(course)||(st.joined&&String(st.joined).slice(0,7)>month))return;
       enrolled++;
       const fee=courseFeeRecord(sid,course);
       expected+=fee.monthlyFee;
