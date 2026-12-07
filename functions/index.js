@@ -42,7 +42,7 @@ function makeParentCode() {
   return Array.from(bytes, (b) => alphabet[b % alphabet.length]).join("");
 }
 
-// Student-ID + PIN login is verified on the server. Never expose the PIN or
+// Student-ID + PIN login is verified on the server with a short-lived attempt limit. Never expose the PIN or
 // the full parentView record before the PIN has been validated.
 exports.parentLogin = onRequest({ region: REGION, cors: true, maxInstances: 20 }, async (req, res) => {
   if (req.method === "OPTIONS") return res.status(204).send("");
