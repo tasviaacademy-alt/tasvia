@@ -1,7 +1,7 @@
 /* TASVIA Parent Portal — iPhone/Home Screen Web Push */
 (function () {
   "use strict";
-  var VAPID_PUBLIC_KEY = "BF1GgT1HsC0xnHD9VO8cE81B5oSFwvBup1blHGsuX0SmFUCCzNV4y5CYjO7aIRJ8WHcB8JkAd_CIb5TZMSMyPEI";
+  var VAPID_PUBLIC_KEY = "BI7WbYq1U9adSN-80TNZc483PnuR-HkLXD5Q0H02Z_hlkhA_y76FymiLiKtmPQxL2Uw2lYNZq7VOWXCezys2m70";
   var BUTTON_ID = "tasvia-parent-webpush-enable";
   var dbPromise = null;
   var lastCode = "";
