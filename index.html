@@ -1960,7 +1960,7 @@ function studentCourses(s){
 function courseKey(course){return String(course||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
 function courseAttendanceRows(sid,course){
   const key=courseKey(course);
-  return Object.values(S.courseAttendance||{}).filter(x=>x&&x.studentId===sid&&x.courseKey===key&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x.date||"")).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  return Object.values(S.courseAttendance||{}).filter(x=>x&&x.studentId===sid&&x.courseKey===key&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
 }
 function courseFeeRecord(sid,course){
   const row=(S.courseFees||{})[sid]||{},c=(row.courses||{})[courseKey(course)]||{};
@@ -2618,7 +2618,7 @@ document.addEventListener("submit",async e=>{
 
   if(f.id==="fCourseAttendance"){
     const sid=f.dataset.id,course=String(f.dataset.course||""),day=String(d.date||""),status=String(d.status||"");
-    if(!db||!S.students[sid]||!studentCourses(S.students[sid]).includes(course)||!/^\\d{4}-\\d{2}-\\d{2}$/.test(day)||!["P","A"].includes(status))return toast("Check course, date and attendance status.");
+    if(!db||!S.students[sid]||!studentCourses(S.students[sid]).includes(course)||!/^\d{4}-\d{2}-\d{2}$/.test(day)||!["P","A"].includes(status))return toast("Check course, date and attendance status.");
     const docId=day+"__"+sid+"__"+courseKey(course),row={date:day,studentId:sid,course,courseKey:courseKey(course),status,updatedAt:Date.now(),updatedBy:String(window.currentUser?.email||"")};
     try{await db.doc("courseAttendance/"+docId).set(row,{merge:true});S.courseAttendance=S.courseAttendance||{};S.courseAttendance[docId]=row;closeSheet();studentSheet(sid);schedulePV(true);toast("Course attendance saved.");}catch(err){console.error("Course attendance save failed",err);toast(errMsg(err));}
   }
@@ -2627,7 +2627,7 @@ document.addEventListener("submit",async e=>{
     if(!db||!S.students[sid]||!studentCourses(S.students[sid]).includes(course))return toast("Student or course not found.");
     const key=courseKey(course),existing=courseFeeRecord(sid,course),payments=Object.fromEntries(existing.payments.map(p=>[p.id,p]));
     if(amount>0){
-      if(!/^\\d{4}-\\d{2}$/.test(String(d.month||""))||!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(d.date||"")))return toast("Enter a valid payment month and date.");
+      if(!/^\d{4}-\d{2}$/.test(String(d.month||""))||!/^\d{4}-\d{2}-\d{2}$/.test(String(d.date||"")))return toast("Enter a valid payment month and date.");
       const pid=uid("cpay");payments[pid]={id:pid,amount,month:String(d.month),date:String(d.date),mode:String(d.mode||"Cash"),createdAt:Date.now()};
     }
     const courseRecord={name:course,monthlyFee,payments};
