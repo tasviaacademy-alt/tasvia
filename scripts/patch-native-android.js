@@ -36,7 +36,7 @@ let manifest = fs.readFileSync(manifestPath, "utf8");
 manifest = mustReplace(manifest, '<manifest xmlns:android="http://schemas.android.com/apk/res/android"',
   '<manifest xmlns:android="http://schemas.android.com/apk/res/android"', "manifest root");
 if (!manifest.includes('android:name="LauncherActivity"')) throw new Error("Bubblewrap LauncherActivity entry not found");
-manifest = manifest.replace('android:name="LauncherActivity"', 'android:name=".MainActivity"');
+manifest = manifest.replace('android:name="LauncherActivity"', 'android:name=".MainActivity"\\n            android:theme="@android:style/Theme.Material.Light.NoActionBar"');
 manifest = manifest.replace('<application\n', '<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n\n    <application\n');
 manifest = manifest.replace('        <activity android:name="com.google.androidbrowserhelper.trusted.FocusActivity" />',
   '        <service android:name=".ParentMessagingService" android:exported="false">\n            <intent-filter><action android:name="com.google.firebase.MESSAGING_EVENT" /></intent-filter>\n        </service>\n\n        <activity android:name="com.google.androidbrowserhelper.trusted.FocusActivity" />');
