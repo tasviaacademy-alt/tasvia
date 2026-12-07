@@ -1224,7 +1224,7 @@ document.addEventListener("DOMContentLoaded",function(){
     window.__tasviaSectionEsc=esc;
     var name=String(d.name||"TASVIA Student");
     var cls=String(d.cls||"");
-    var courses=Array.isArray(d.courses)?d.courses.filter(function(x){return typeof x==="string"&&x.trim();}):[];
+    var rawCourses=Array.isArray(d.courses)?d.courses:(d.course||d.programme||d.program?[d.course||d.programme||d.program]:[]);var courses=[...new Set(rawCourses.filter(function(x){return typeof x==="string";}).map(function(x){return x.trim();}).filter(Boolean))];
     var courseDetails=Array.isArray(d.courseDetails)?d.courseDetails.filter(function(x){return x&&typeof x.name==="string";}):[];
     var courseDetailsHtml=courseDetails.length?'<div style="margin-top:8px;display:grid;gap:5px">'+courseDetails.map(function(c){var a=c.attendance||{};return '<div style="padding:7px 9px;border:1px solid rgba(255,255,255,.25);border-radius:9px;background:rgba(255,255,255,.08);font-size:12px"><b>'+esc(c.name)+'</b><br><span>Attendance: '+(Number(a.present)||0)+' present · '+(Number(a.absent)||0)+' absent</span> · <span>Monthly fee: '+esc(money(c.monthlyFee||0))+'</span>'+(Number(c.monthlyFee)>0?'<br><span>Paid this cycle: '+esc(money(c.paid||0))+' · Remaining this cycle: '+esc(money(c.due||0))+'</span>':'')+'</div>';}).join('')+'</div>':'';
 
