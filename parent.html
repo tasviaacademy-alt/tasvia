@@ -1129,6 +1129,26 @@ document.addEventListener("DOMContentLoaded",function(){
     });
     return Promise.race([request,deadline]).finally(function(){if(timer)clearTimeout(timer);});
   }
+  function authenticateParent(studentId,pin){
+    return fetch("https://asia-south1-tasvia-academy.cloudfunctions.net/parentLogin",{
+      method:"POST",
+      mode:"cors",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({studentId:valid(studentId),pin:String(pin||"").replace(/\\D/g,"").slice(0,4)})
+    }).then(function(response){
+      return response.json().catch(function(){return {};}).then(function(payload){
+        if(!response.ok){
+          if(response.status===401)throw new Error("Invalid PIN");
+          throw new Error(payload&&payload.error?payload.error:"Parent login service is unavailable. Please try again.");
+        }
+        if(!payload||!payload.ok||!payload.data)throw new Error("Parent login service returned an incomplete response.");
+        return {data:payload.data,parentCode:payload.parentCode||studentId};
+      });
+    }).catch(function(error){
+      if(error&&error.name==="TypeError")throw new Error("Unable to connect to TASVIA Parent Login. Check your internet connection and try again.");
+      throw error;
+    });
+  }
   function esc(v){
     return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});
   }
@@ -1210,6 +1230,7 @@ document.addEventListener("DOMContentLoaded",function(){
     };
   })();
   function render(d,code){
+    window.__tasviaAutoCode=valid(code);
     window.__tasviaParentLiveRender=function(fresh,liveCode){
       try{
         if(!fresh||valid(liveCode)!==valid(window.__tasviaAutoCode||""))return;
@@ -1843,26 +1864,25 @@ document.body.innerHTML=
     },20000);
     function load(){
       attempt++;
-      read(code).then(function(d){
+      var loginRequest=fromDirectLink
+        ?read(code).then(function(d){return {data:d,parentCode:code};})
+        :authenticateParent(code,pin);
+      loginRequest.then(function(result){
+        var d=result&&result.data;
+        var dashboardCode=valid(result&&result.parentCode||code);
         if(!d) throw new Error("Student record not found");
-        if(!fromDirectLink){
-          // Parent PINs are stored as strings, but older parentView records may
-          // contain a number or use the legacy parentPin field. Normalize both
-          // sides before comparing so a valid 4-digit PIN is never rejected
-          // because of Firestore value type/legacy field differences.
-          var storedPin=String(
-            d.pin!=null?d.pin:
-            (d.parentPin!=null?d.parentPin:"")
-          ).replace(/\D/g,"").slice(-4);
-          var enteredPin=String(pin||"").replace(/\D/g,"").slice(-4);
-          if(!/^\d{4}$/.test(storedPin)||storedPin!==enteredPin) throw new Error("Invalid PIN");
-        }
+        if(!dashboardCode) throw new Error("Parent link is not active. Please contact TASVIA Academy.");
         settled=true;clearTimeout(watchdog);
         if(!fromDirectLink)window.__tasviaRememberParentDevice=true;
         var retryButton=document.getElementById("tasviaMagicRetry");if(retryButton)retryButton.remove();
-        render(d,code);
+        window.__tasviaAutoCode=dashboardCode;
+        try{
+          localStorage.setItem("tasvia-parent-code",dashboardCode);
+          sessionStorage.setItem("tasvia-parent-code",dashboardCode);
+        }catch(_){}
+        render(d,dashboardCode);
         window.__tasviaLoginInFlight="";
-        try{if(location.hostname==="apk.tasviaacademy.com"){history.replaceState(null,"",location.pathname+"?code="+encodeURIComponent(code));}}catch(_){}
+        try{if(location.hostname==="apk.tasviaacademy.com"){history.replaceState(null,"",location.pathname+"?code="+encodeURIComponent(dashboardCode));}}catch(_){}
       }).catch(function(e){
         console.warn("TASVIA parent login attempt "+attempt,e);
         // Do not retry deterministic failures such as invalid PIN, missing records,
