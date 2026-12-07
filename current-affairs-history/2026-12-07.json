@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-07",
+  "month": "December 2026",
+  "title": "Daily Current Affairs",
+  "items": [
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "‘India has all the ingredients to become a global Sustainable Aviation Fuel player’: Julie Kitcher",
+      "text": "‘By 2050, we’d like to see sustainable aviation fuel account for 60%-70% of global aviation fuel usage. It’s very ambitious, but it’s time now to move from commitment to action,’ said Julie Kitcher, Airbus’s Chief Sustainability and Communications Officer",
+      "source": "The Hindu National, 2026-12-07",
+      "url": "https://www.thehindu.com/news/national/india-has-all-the-ingredients-to-become-a-global-sustainable-aviation-fuel-player-julie-kitcher/article71783727.ece"
+    },
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "Girl arrested for siphoning off ₹80.79 lakh from mother’s account; two others held",
+      "text": "Young woman siphons ₹80.79 lakh from mother's account via SBI YONO; three arrested, cash nearly recovered, investigation ongoing.",
+      "source": "The Hindu National, 2026-12-07",
+      "url": "https://www.thehindu.com/news/national/telangana/20-year-old-woman-siphons-8079-lakh-from-mothers-account-three-arrested/article71784664.ece"
+    },
+    {
+      "category": "Sports",
+      "icon": "🏆",
+      "title": "SMAT 2026: Safvan and Rasikh do the star turn as Baroda ends title drought in style",
+      "text": "The left-arm pacer claims a three-for to bowl Andhra out for 150 before the No. 4 batter smashes an unbeaten 67 off 36 balls to take his side home",
+      "source": "The Hindu Sport, 2026-12-06",
+      "url": "https://www.thehindu.com/sport/cricket/smat-2026-safvan-and-rasikh-do-the-star-turn-as-baroda-ends-title-drought-in-style/article71784630.ece"
+    },
+    {
+      "category": "Telangana",
+      "icon": "📰",
+      "title": "St. Andrew’s Orthodox Valiyapally in Secunderabad celebrates Platinum Jubilee with Holy Trimass",
+      "text": "Platinum Jubilee celebrations of St. Andrew’s Orthodox Valiyapally in Secunderabad celebrate 75 years, Holy Trimass, and Syrian Christian contributions to India’s freedom.",
+      "source": "The Hindu Telangana, 2026-12-06",
+      "url": "https://www.thehindu.com/news/national/telangana/st-andrews-orthodox-valiyapally-in-secunderabad-celebrates-platinum-jubilee-with-holy-trimass/article71783614.ece"
+    },
+    {
+      "category": "Economy",
+      "icon": "💹",
+      "title": "Indian Oil approves projects worth ₹16,649 crore for green ammonia, petrochemicals",
+      "text": "The green ammonia project would be the first of its kind being built by an oil-marketing company.",
+      "source": "The Hindu Business, 2026-12-06",
+      "url": "https://www.thehindu.com/business/Industry/indian-oil-approves-projects-worth-16649-crore-for-green-ammonia-petrochemicals/article71783573.ece"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What percentage was reported in the story “‘India has all the ingredients to become a global Sustainable Aviation Fuel player’: Julie Kitcher”?",
+      "a": "60%"
+    },
+    {
+      "q": "According to the report “Girl arrested for siphoning off ₹80.79 lakh from mother’s account; two others held”, what monetary figure was mentioned?",
+      "a": "₹80.79 lakh"
+    },
+    {
+      "q": "What score did Andhra make in the reported match?",
+      "a": "67 runs off 36 balls"
+    },
+    {
+      "q": "How many years were mentioned in the story “St. Andrew’s Orthodox Valiyapally in Secunderabad celebrates Platinum Jubilee with Holy Trimass”?",
+      "a": "75 years"
+    },
+    {
+      "q": "According to the report “Indian Oil approves projects worth ₹16,649 crore for green ammonia, petrochemicals”, what monetary figure was mentioned?",
+      "a": "₹16,649 crore"
+    }
+  ]
+}
