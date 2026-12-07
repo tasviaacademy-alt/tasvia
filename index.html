@@ -814,12 +814,14 @@ function subscribe(){
       setSync("Connection lost · "+name);
     }
   };
-  const coll=(name,key,q)=>unsubs.push((q||db.collection(name)).onSnapshot({includeMetadataChanges:true},s=>{const o={};s.docs.forEach(d=>o[d.id]=d.data());const old=S[key];S[key]=o;if(!s.metadata||!s.metadata.hasPendingWrites)diffAlert(key,old||{},o);if(s.metadata&&!s.metadata.fromCache){seenFirst[key]=true;setSync("Live · connected")}else if(!navigator.onLine){setSync("Offline · waiting to reconnect")}scheduleRender();if((!s.metadata||!s.metadata.fromCache)&&(key==="students"||key==="fees"||key==="tests"||key==="att"||key==="diary"))schedulePV(true)},e=>onErr(name,e)));
+  const coll=(name,key,q)=>unsubs.push((q||db.collection(name)).onSnapshot({includeMetadataChanges:true},s=>{const o={};s.docs.forEach(d=>o[d.id]=d.data());const old=S[key];S[key]=o;if(!s.metadata||!s.metadata.hasPendingWrites)diffAlert(key,old||{},o);if(s.metadata&&!s.metadata.fromCache){seenFirst[key]=true;setSync("Live · connected")}else if(!navigator.onLine){setSync("Offline · waiting to reconnect")}scheduleRender();if((!s.metadata||!s.metadata.fromCache)&&(key==="students"||key==="fees"||key==="tests"||key==="att"||key==="diary"||key==="courseFees"||key==="courseAttendance"))schedulePV(true)},e=>onErr(name,e)));
   const admin=isAdmin();
   coll("students","students");
   // Legacy student-ID migration is intentionally NOT automatic. It is a maintenance operation and must never run in the background while staff are recording payments.
   // Fee data is required for parent-view synchronization on every authorized staff device, not only admin devices.
   coll("fees","fees");
+  coll("courseFees","courseFees");
+  coll("courseAttendance","courseAttendance",db.collection("courseAttendance").orderBy("date","desc").limit(3000));
   {const y=+acYear(today()).from.slice(0,4)-1;coll("tests","tests",db.collection("tests").where("date",">=",y+"-06-01"))}
   coll("attendance","att",db.collection("attendance").orderBy("date","desc").limit(400));
   unsubs.push(db.doc("info/centre").onSnapshot({includeMetadataChanges:true},d=>{S.info=d.exists?d.data():null;if(d.metadata&&!d.metadata.fromCache)setSync("Live · connected");else if(!navigator.onLine)setSync("Offline · waiting to reconnect");scheduleRender()},e=>onErr("info/centre",e)));
@@ -1889,7 +1891,7 @@ function vFees(){
   const cyclePayments=Object.keys(S.fees).flatMap(sid=>payList(sid).filter(p=>paymentFeeMonth(p)===m).map(p=>({sid,p})));
   const todayCollected=cyclePayments.filter(x=>x.p.date===today()).reduce((n,x)=>n+(Number(x.p.amount)||0),0);
   const modeTotals=cyclePayments.reduce((o,x)=>{const k=String(x.p.mode||"Other");o[k]=(o[k]||0)+(Number(x.p.amount)||0);return o;},{});
-  let h=`<div class="hd"><div><h2>Fees</h2><div class="sub">${monthName(m)}</div></div><input type="month" id="feeMonth" value="${m}" aria-label="Month"></div>`;
+  let h=`<div class="hd"><div><h2>Fees</h2><div class="sub">${monthName(m)}</div></div><div class="row"><button class="btn sm ghost" data-act="courseReport">Course report</button><input type="month" id="feeMonth" value="${m}" aria-label="Month"></div></div>`;
   if(!Object.keys(S.students).length)return h+noStudents();
   const due=list.filter(s=>["due","part"].includes(feeStatus(s,m).k)),paid=list.filter(s=>feeStatus(s,m).k==="paid"),upcoming=list.filter(s=>feeStatus(s,m).k==="upcoming");
   h+=`<div class="board"><div class="pp"><b style="font-size:1.5rem">${rs(col)}</b><small>Collected</small></div><div class="aa"><b style="font-size:1.5rem">${rs(Math.max(exp-col,0))}</b><small>Pending</small></div><div><b>${due.length}</b><small>Students due</small></div></div><div class="card"><div class="row" style="justify-content:space-between"><div><div class="sub">Payments tagged to ${monthName(m)}</div><h3 style="margin:2px 0">${cyclePayments.length} transaction${cyclePayments.length===1?"":"s"}</h3></div><div style="text-align:right"><div class="sub">Collected today</div><b>${rs(todayCollected)}</b></div></div><div class="sub" style="margin-top:8px">${Object.keys(modeTotals).length?Object.entries(modeTotals).map(([k,v])=>`${esc(k)}: ${rs(v)}`).join(" · "):"No payments recorded for this fee cycle yet."}</div><div class="acts"><button class="btn sm ghost" data-act="export" data-k="payments">Export full fee ledger (CSV)</button></div></div>`+classChips("cls")+batchChips();
@@ -1947,6 +1949,39 @@ function studentCourses(s){
   const raw=Array.isArray(s&&s.courses)?s.courses:(s&&s.course?[s.course]:[]);
   return [...new Set(raw.map(x=>String(x||"").trim()).filter(x=>STUDENT_COURSES.includes(x)))];
 }
+
+function courseKey(course){return String(course||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
+function courseAttendanceRows(sid,course){
+  const key=courseKey(course);
+  return Object.values(S.courseAttendance||{}).filter(x=>x&&x.studentId===sid&&x.courseKey===key&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x.date||"")).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+}
+function courseFeeRecord(sid,course){
+  const row=(S.courseFees||{})[sid]||{},c=(row.courses||{})[courseKey(course)]||{};
+  return {monthlyFee:Math.max(0,Number(c.monthlyFee)||0),payments:Object.values(c.payments||{}).filter(Boolean),name:c.name||course};
+}
+function courseReportSheet(){
+  const month=UI.feeMonth||today().slice(0,7),rows=STUDENT_COURSES.map(course=>{
+    let enrolled=0,present=0,absent=0,expected=0,collected=0;
+    Object.entries(S.students||{}).forEach(([sid,st])=>{
+      if(!active(st)||!studentCourses(st).includes(course))return;
+      enrolled++;
+      const fee=courseFeeRecord(sid,course);
+      expected+=fee.monthlyFee;
+      collected+=fee.payments.filter(p=>String(p.month||"")===month).reduce((n,p)=>n+Math.max(0,Number(p.amount)||0),0);
+      courseAttendanceRows(sid,course).filter(x=>String(x.date).startsWith(month)).forEach(x=>{if(x.status==="P")present++;if(x.status==="A")absent++;});
+    });
+    return {course,enrolled,present,absent,expected,collected};
+  }).filter(x=>x.enrolled);
+  openSheet("Course-wise report",'<p class="sub">Course attendance and fee totals · '+esc(month)+'</p>'+(rows.length?rows.map(x=>'<div class="card"><h3>'+esc(x.course)+'</h3><div class="kv"><dt>Enrolled students</dt><dd>'+x.enrolled+'</dd><dt>Attendance</dt><dd>'+x.present+' present · '+x.absent+' absent</dd><dt>Expected course fees</dt><dd>'+rs(x.expected)+'</dd><dt>Collected</dt><dd>'+rs(x.collected)+'</dd><dt>Pending</dt><dd>'+rs(Math.max(0,x.expected-x.collected))+'</dd></div></div>').join(""):'<div class="empty">No course enrolments found.</div>'));
+}
+function courseAttendanceForm(sid,course){
+  const day=UI.date||today(),key=courseKey(course),existing=(S.courseAttendance||{})[day+"__"+sid+"__"+key]||{};
+  openSheet("Course attendance",'<p class="sub">'+esc(S.students[sid]?.name||"Student")+' · '+esc(course)+'</p><form id="fCourseAttendance" data-id="'+esc(sid)+'" data-course="'+esc(course)+'"><label class="f">Date<input name="date" type="date" required max="'+today()+'" value="'+esc(day)+'"></label><label class="f">Attendance<select name="status" required><option value="">Select status</option><option value="P" '+(existing.status==="P"?"selected":"")+'>Present</option><option value="A" '+(existing.status==="A"?"selected":"")+'>Absent</option></select></label><div class="acts"><button class="btn gold" type="submit">Save attendance</button></div></form>');
+}
+function courseFeeForm(sid,course){
+  const fee=courseFeeRecord(sid,course),month=UI.feeMonth||today().slice(0,7);
+  openSheet("Course fee",'<p class="sub">'+esc(S.students[sid]?.name||"Student")+' · '+esc(course)+'</p><form id="fCourseFee" data-id="'+esc(sid)+'" data-course="'+esc(course)+'"><label class="f">Monthly fee for this course (₹)<input name="monthlyFee" type="number" min="0" step="0.01" required value="'+esc(fee.monthlyFee)+'"></label><div class="sub" style="margin:8px 0">Optional: record a payment now.</div><div class="two"><label class="f">Payment amount (₹)<input name="amount" type="number" min="0" step="0.01" value=""></label><label class="f">Fee month<input name="month" type="month" value="'+esc(month)+'"></label></div><div class="two"><label class="f">Paid on<input name="date" type="date" value="'+today()+'"></label><label class="f">Mode<select name="mode"><option>Cash</option><option>UPI</option><option>Bank transfer</option><option>Cheque</option></select></label></div><div class="acts"><button class="btn gold" type="submit">Save course fee</button></div></form>');
+}
 function tasviaStudentId(joined){
   const raw=String(joined||today()), y=/^\d{4}/.test(raw)?raw.slice(2,4):String(new Date().getFullYear()).slice(2,4);
   const nums=Object.keys(S.students||{}).map(k=>String(k)).filter(k=>/^TAS-\d{2}-\d{4}$/.test(k)&&k.slice(4,6)===y).map(k=>Number(k.slice(7))).filter(Number.isFinite);
@@ -1981,11 +2016,14 @@ function studentForm(id){
 }
 function studentSheet(id){
   const s={id,...S.students[id]},m=today().slice(0,7),st=attStats(id,m),pays=payList(id).sort((a,b)=>b.date.localeCompare(a.date));
+
+  const courseCardHtml='<div class="card"><h3>Course-wise attendance &amp; fees</h3><p class="sub">Separate records for each enrolled programme. Existing student-level attendance and fee history are preserved.</p>'+studentCourses(s).map(function(course){const ar=courseAttendanceRows(id,course),fr=courseFeeRecord(id,course),cm=today().slice(0,7),mr=ar.filter(function(x){return String(x.date).startsWith(cm)}),p=mr.filter(function(x){return x.status==="P"}).length,a=mr.filter(function(x){return x.status==="A"}).length;return '<div style="padding:10px 0;border-top:1px solid var(--line)"><b>'+esc(course)+'</b><div class="sub">'+p+' present · '+a+' absent this month · '+rs(fr.monthlyFee)+'/month</div><div class="acts"><button class="btn sm gold" data-act="courseAttendance" data-id="'+esc(id)+'" data-course="'+esc(course)+'">Mark attendance</button><button class="btn sm ghost" data-act="courseFee" data-id="'+esc(id)+'" data-course="'+esc(course)+'">Manage course fee</button></div></div>';}).join('')+'</div>';
   const tests=Object.values(S.tests).filter(t=>t.marks&&t.marks[id]!=null&&t.marks[id]!=="").sort((a,b)=>b.date.localeCompare(a.date));
   const txt=reportText(s);
   if(!(id in photoCache))getPhoto(id).then(p=>{const el=document.getElementById("av-"+id);if(el&&p){el.innerHTML=avatarHTML(id,s.name);const b=document.getElementById("avb-"+id);if(b)b.textContent="Change photo";const rm=document.getElementById("avr-"+id);if(rm)rm.hidden=false}});
   openSheet(esc(s.name),`<div class="pp"><div class="av" id="av-${id}">${avatarHTML(id,s.name)}</div><div><p class="sub" style="margin:0 0 8px">${clsLabel(s.cls)}${s.batch?" · "+esc(s.batch)+" batch":""} · ${esc(s.board)}${s.joined?" · joined "+nice(s.joined):""}${active(s)?"":" · <b>left the centre</b>"}</p><div class="acts" style="margin:0"><button class="btn sm gold" id="avb-${id}" data-act="photo" data-id="${id}">${photoCache[id]?"Change photo":"Add photo"}</button>${photoCache[id]?`<button class="btn sm ghost" data-act="viewPhoto" data-id="${id}">View photo</button>`:""}<button class="btn sm danger" id="avr-${id}" data-act="delPhoto" data-id="${id}" ${photoCache[id]?"":"hidden"}>Remove</button></div></div></div>
   <div class="card"><dl class="kv"><dt>Student ID</dt><dd><b>${esc(id)}</b></dd><dt>Enrolled courses</dt><dd>${studentCourses(s).length?studentCourses(s).map(c=>'<span class="chip">'+esc(c)+'</span>').join(" "):"Not assigned"}</dd><dt>Parent</dt><dd>${esc(s.parent||"–")}</dd><dt>Phone</dt><dd>${s.phone?`<a href="tel:${esc(s.phone)}">${esc(s.phone)}</a>`:"–"}</dd>${isAdmin()?`<dt>Monthly fee</dt><dd>${s.fee?rs(s.fee):"–"}</dd>`:""}<dt>This month</dt><dd>${st.t?`${st.p}/${st.t} days present (${st.pct}%)`:"Not marked yet"}</dd><dt>Overall</dt><dd>${(o=>o.t?`${o.p}/${o.t} days (${o.pct}%)`:"–")(attStats(id,""))}</dd></dl>${s.notes?`<p class="sub" style="margin:10px 0 0">${esc(s.notes)}</p>`:""}</div>
+  ${courseCardHtml}
   <div class="card"><h3>Homework</h3><p class="sub" style="margin:0 0 8px">This is the student’s official homework record. Parent Portal reads from this profile record.</p><div class="notice" style="margin:0 0 10px"><b>${nice(UI.date)}</b><br>${homeworkEntry(s,UI.date).hw?esc(homeworkEntry(s,UI.date).hw):"No homework saved for this date."}${homeworkEntry(s,UI.date).note?`<br><span class="sub">${esc(homeworkEntry(s,UI.date).note)}</span>`:""}</div><div class="acts"><button class="btn sm gold" data-act="profileHw" data-id="${id}">${homeworkEntry(s,UI.date).hw?"Edit homework":"Add homework"}</button></div></div>\n  <div class="card"><h3>Test results</h3>${tests.length?`<table class="t"><tr><th>Test</th><th>Marks</th><th>Grade</th></tr>${tests.map(t=>{const pc=Math.round(t.marks[id]*100/t.max);return `<tr><td>${esc(t.subject)} – ${esc(t.name)}</td><td>${t.marks[id]}/${t.max}</td><td>${grade(pc)}</td></tr>`}).join("")}</table>`:`<p class="sub" style="margin:0">No marks entered yet.</p>`}</div>
   <div class="card"><h3>Fee payments &amp; receipts</h3>${pays.length?`<table class="t"><tr><th>For</th><th>Amount</th><th></th></tr>${pays.map(p=>`<tr><td>${monthName(p.month)}<br><span class="sub">${nice(p.date)} · ${esc(p.mode)}</span></td><td>${rs(p.amount)}</td><td style="white-space:nowrap"><a class="btn sm ghost" target="_blank" rel="noopener" href="${waLink(s.phone,receiptText(s,p))}">Receipt</a> <button class="btn sm danger" data-act="delPay" data-id="${id}" data-p="${esc(p.id)}" aria-label="Remove payment">×</button></td></tr>`).join("")}</table>`:`<p class="sub" style="margin:0">No payments recorded.</p>`}<div class="acts" style="margin-top:10px"><button class="btn sm gold" data-act="pay" data-id="${id}">Record payment</button></div></div>
   <div class="card"><h3>Send progress to parent</h3><pre class="msg">${esc(txt)}</pre><div class="acts"><a class="btn gold" target="_blank" rel="noopener" href="${waLink(s.phone,txt)}">Send on WhatsApp</a><button class="btn ghost" data-act="copyReport" data-id="${id}">Copy</button></div><p class="sub" style="margin:10px 0 0">Message language: ${LANGS[langOf(s)]}</p></div>
@@ -2482,6 +2520,9 @@ document.addEventListener("click",async e=>{
     case "editStudent":studentForm(id);break;
     case "openStudent":studentSheet(id);break;
     case "pay":payForm(id);break;
+    case "courseAttendance":courseAttendanceForm(id,b.dataset.course);break;
+    case "courseFee":courseFeeForm(id,b.dataset.course);break;
+    case "courseReport":courseReportSheet();break;
     case "addTest":testForm();break;
     case "openTest":testSheet(id);break;
     case "editInfo":infoForm();break;
@@ -2561,6 +2602,26 @@ document.addEventListener("submit",async e=>{
     const patch={status,staffNote:String(d.staffNote||"").trim(),updatedAt:Date.now()};
     try{await db.collection("assignments").doc(id).update(patch);S.assignments[id]=Object.assign({},a,patch);closeSheet();render();toast("Progress updated")}catch(err){console.error("Assignment update failed",err);toast(errMsg(err))}
   }
+
+  if(f.id==="fCourseAttendance"){
+    const sid=f.dataset.id,course=String(f.dataset.course||""),day=String(d.date||""),status=String(d.status||"");
+    if(!db||!S.students[sid]||!studentCourses(S.students[sid]).includes(course)||!/^\\d{4}-\\d{2}-\\d{2}$/.test(day)||!["P","A"].includes(status))return toast("Check course, date and attendance status.");
+    const docId=day+"__"+sid+"__"+courseKey(course),row={date:day,studentId:sid,course,courseKey:courseKey(course),status,updatedAt:Date.now(),updatedBy:String(window.currentUser?.email||"")};
+    try{await db.doc("courseAttendance/"+docId).set(row,{merge:true});S.courseAttendance=S.courseAttendance||{};S.courseAttendance[docId]=row;closeSheet();studentSheet(sid);schedulePV(true);toast("Course attendance saved.");}catch(err){console.error("Course attendance save failed",err);toast(errMsg(err));}
+  }
+  if(f.id==="fCourseFee"){
+    const sid=f.dataset.id,course=String(f.dataset.course||""),monthlyFee=Math.max(0,Number(d.monthlyFee)||0),amount=Math.max(0,Number(d.amount)||0);
+    if(!db||!S.students[sid]||!studentCourses(S.students[sid]).includes(course))return toast("Student or course not found.");
+    const key=courseKey(course),existing=courseFeeRecord(sid,course),payments=Object.fromEntries(existing.payments.map(p=>[p.id,p]));
+    if(amount>0){
+      if(!/^\\d{4}-\\d{2}$/.test(String(d.month||""))||!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(d.date||"")))return toast("Enter a valid payment month and date.");
+      const pid=uid("cpay");payments[pid]={id:pid,amount,month:String(d.month),date:String(d.date),mode:String(d.mode||"Cash"),createdAt:Date.now()};
+    }
+    const courseRecord={name:course,monthlyFee,payments};
+    const record={studentId:sid,courses:{[key]:courseRecord},updatedAt:Date.now()};
+    try{await db.doc("courseFees/"+sid).set(record,{merge:true});S.courseFees=S.courseFees||{};S.courseFees[sid]=Object.assign({},S.courseFees[sid]||{},record,{courses:Object.assign({},(S.courseFees[sid]||{}).courses||{},{[key]:courseRecord})});closeSheet();studentSheet(sid);schedulePV(true);toast("Course fee details saved.");}catch(err){console.error("Course fee save failed",err);toast(errMsg(err));}
+  }
+
   if(f.id==="fStudent"){
     const id=f.dataset.id||tasviaStudentId(d.joined);ownIds.add(id);const selectedCourses=Array.from(f.querySelectorAll('input[name="courses"]:checked')).map(x=>x.value).filter(x=>STUDENT_COURSES.includes(x));const s={name:d.name.trim().replace(/\s+/g," "),cls:d.cls,board:d.board,courses:selectedCourses,parent:d.parent.trim(),phone:d.phone.trim(),fee:Math.max(0,Number(d.fee)||0),joined:d.joined,batch:d.batch||"",lang:d.lang||"en",notes:d.notes.trim(),active:f.dataset.id?d.active==="on":true};
     if(!s.name)return toast("Enter the student's name");
