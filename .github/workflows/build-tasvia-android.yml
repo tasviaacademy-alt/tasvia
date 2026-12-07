@@ -38,6 +38,9 @@ jobs:
           })().catch(err => { console.error(err); process.exit(1); });
           NODE
 
+      - name: Convert generated project to native WebView + FCM app
+        run: node scripts/patch-native-android.js
+
       - name: Create Bubblewrap manifest checksum
         run: |
           sha1sum twa-manifest.json | awk '{printf "%s",$1}' > android-twa/manifest-checksum.txt
