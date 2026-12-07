@@ -18,6 +18,12 @@
     return /iphone|ipad|ipod/i.test(navigator.userAgent) ||
       (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   }
+  function permissionBlockedMessage() {
+    if (isIOS()) return "Enable notifications in iPhone Settings";
+    if (/android/i.test(navigator.userAgent))
+      return "Enable notifications: Android Settings > Apps > TASVIA Academy > Notifications";
+    return "Enable notifications in your browser settings";
+  }
   function isHomeScreenApp() {
     return window.navigator.standalone === true ||
       window.matchMedia("(display-mode: standalone)").matches ||
@@ -172,7 +178,7 @@
       var permission = Notification.permission;
       if (permission === "default") permission = await Notification.requestPermission();
       if (permission !== "granted") {
-        setStatus(permission === "denied" ? "Enable notifications in iPhone Settings" : "Tap to enable notifications", false);
+        setStatus(permission === "denied" ? permissionBlockedMessage() : "Tap to enable notifications", false);
         return;
       }
       var registration = await navigator.serviceWorker.getRegistration("./");
@@ -232,7 +238,7 @@
           if (saved) setStatus("✓ TASVIA Notifications Enabled", true);
         }).catch(function (e) { console.warn("TASVIA notification sync:", e); });
       } else if (Notification.permission === "denied") {
-        setStatus("Enable notifications in iPhone Settings", true);
+        setStatus(permissionBlockedMessage(), true);
       } else {
         setStatus("🔔 Enable TASVIA Notifications", false);
       }
