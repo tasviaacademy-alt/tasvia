@@ -5,6 +5,8 @@ import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Intent;
 import android.os.Build;
+import android.speech.tts.TextToSpeech;
+import android.speech.tts.Voice;
 
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
@@ -12,7 +14,9 @@ import androidx.core.app.NotificationManagerCompat;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
 
+import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class ParentMessagingService extends FirebaseMessagingService {
@@ -29,18 +33,63 @@ public class ParentMessagingService extends FirebaseMessagingService {
     public void onMessageReceived(RemoteMessage message) {
         super.onMessageReceived(message);
         Map<String, String> data = message.getData();
-        String title = message.getNotification() != null ? message.getNotification().getTitle() : data.get("title");
-        String body = message.getNotification() != null ? message.getNotification().getBody() : data.get("body");
-        if (title == null || title.isEmpty()) title = "TASVIA Academy";
-        if (body == null || body.isEmpty()) body = "There is a new update in your Parent Portal.";
-
         String url = data.get("url");
         if (url == null || !url.startsWith("https://apk.tasviaacademy.com/parent.html")) {
             String code = data.get("code");
             url = "https://apk.tasviaacademy.com/parent.html" +
                     (code == null || code.isEmpty() ? "" : "?code=" + UriEncode.encode(code));
         }
-        showNotification(title, body, url);
+
+        // Keep the notification text brand-correct; use a separate phonetic string for speech.
+        showNotification("TASVIA ACADEMY", "A new message from TASVIA ACADEMY.", url);
+        speakNewMessage();
+    }
+
+    private void speakNewMessage() {
+        final TextToSpeech[] engine = new TextToSpeech[1];
+        engine[0] = new TextToSpeech(getApplicationContext(), status -> {
+            TextToSpeech tts = engine[0];
+            if (tts == null) return;
+            if (status != TextToSpeech.SUCCESS) {
+                tts.shutdown();
+                return;
+            }
+
+            Locale indiaEnglish = new Locale("en", "IN");
+            int languageResult = tts.setLanguage(indiaEnglish);
+            if (languageResult < TextToSpeech.LANG_AVAILABLE) {
+                tts.setLanguage(Locale.ENGLISH);
+            }
+
+            // Prefer an installed English-India voice whose name indicates a female voice.
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                Set<Voice> voices = tts.getVoices();
+                if (voices != null) {
+                    Voice preferred = null;
+                    Voice englishIndiaFallback = null;
+                    for (Voice voice : voices) {
+                        Locale locale = voice.getLocale();
+                        if (locale == null || !"en".equalsIgnoreCase(locale.getLanguage())) continue;
+                        if ("IN".equalsIgnoreCase(locale.getCountry())) {
+                            if (englishIndiaFallback == null) englishIndiaFallback = voice;
+                            String voiceName = voice.getName().toLowerCase(Locale.ROOT);
+                            if (voiceName.contains("female") || voiceName.contains("woman") || voiceName.contains("fem")) {
+                                preferred = voice;
+                                break;
+                            }
+                        }
+                    }
+                    Voice selected = preferred != null ? preferred : englishIndiaFallback;
+                    if (selected != null) tts.setVoice(selected);
+                }
+            }
+
+            tts.setSpeechRate(0.88f);
+            tts.setPitch(1.08f);
+            // Phonetic wording is spoken only; the visible notification retains TASVIA.
+            tts.speak("A new message from Taz vee ah Academy.", TextToSpeech.QUEUE_FLUSH, null, "tasvia-new-message");
+            tts.shutdown();
+        });
     }
 
     private void showNotification(String title, String body, String url) {
