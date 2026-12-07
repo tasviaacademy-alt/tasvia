@@ -149,7 +149,7 @@ async function main() {
     const notice = notificationFor(previous, current);
     if (notice) {
       const result = await sendToCode(code, notice);
-      if (result.sent || result.failed === 0) notifications++;
+      if (result.sent > 0 || result.webSent > 0) notifications++;
       console.info("Parent update notification", { code, section: notice.section, ...result });
     }
     await saveSnapshot("parent-" + code, trackedSnapshot(current));
@@ -174,7 +174,7 @@ async function main() {
               body: "The academy has posted a new notice. Open the Parent Portal to read it.",
               section: "announcements"
             });
-            if (result.sent || result.failed === 0) notifications++;
+            if (result.sent > 0 || result.webSent > 0) notifications++;
           }
         }
         await saveSnapshot("centre-notice", { notice: currentNotice });
