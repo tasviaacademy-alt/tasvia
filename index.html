@@ -1292,7 +1292,7 @@ function buildParentView(s){
   const hw=homeworkListForStudent(s);
   return {studentId:s.id,name:s.name,cls:s.cls,board:s.board||"",lang:langOf(s),year:ay.label,
     // Publish canonical profile fields so the parent portal can show the same joining date and monthly fee as the staff dashboard.
-    joined:String(s.joined||""),joiningDate:String(s.joined||""),fee:Math.max(0,Number(s.fee)||0),
+    joined:String(s.joined||""),joiningDate:String(s.joined||""),courses:studentCourses(s),fee:Math.max(0,Number(s.fee)||0),
     att,yr:{p:yr.p,a:yr.a},abs,attendanceDays,tests,fees,pays,hw,currentFee,pin:String(s.pin||""),
     centre:{name:i.name,phone:i.phone,notice:i.notice||"",timings:i.timings||"",address:i.address||"",upi:i.upi||DEFAULT_INFO.upi||""}};
 }
@@ -1430,7 +1430,7 @@ async function syncPV(){
         }catch(err){
           console.warn("parent view build failed",id,err);
           const i=info();
-          v={studentId:id,name:st.name||"Student",cls:st.cls||"",board:st.board||"",lang:langOf(st),year:acYear(today()).label,att:{},yr:{p:0,a:0},abs:[],attendanceDays:{},tests:[],fees:[],pays:[],hw:[],currentFee:null,pin:String(st.pin||pin||""),centre:{name:i.name,phone:i.phone,notice:i.notice||"",timings:i.timings||"",address:i.address||"",upi:i.upi||DEFAULT_INFO.upi||""}};
+          v={studentId:id,name:st.name||"Student",cls:st.cls||"",board:st.board||"",courses:studentCourses(st),lang:langOf(st),year:acYear(today()).label,att:{},yr:{p:0,a:0},abs:[],attendanceDays:{},tests:[],fees:[],pays:[],hw:[],currentFee:null,pin:String(st.pin||pin||""),centre:{name:i.name,phone:i.phone,notice:i.notice||"",timings:i.timings||"",address:i.address||"",upi:i.upi||DEFAULT_INFO.upi||""}};
         }
         // Publish payment records directly from the freshly-read authoritative fees/{studentId}
         // document. This avoids a stale in-memory fee listener/cache hiding staff-recorded
@@ -1485,6 +1485,7 @@ async function syncPV(){
             name:v.name||st.name||"Student",
             cls:v.cls||st.cls||"",
             board:v.board||st.board||"",
+            courses:Array.isArray(v.courses)?v.courses:studentCourses(st),
             lang:v.lang||langOf(st),
             year:v.year||acYear(today()).label,
             joined:String(v.joined||st.joined||""),
@@ -1941,6 +1942,11 @@ function printStudentID(id){
 }
 const opt=(v,cur,l)=>`<option value="${esc(v)}" ${v===cur?"selected":""}>${esc(l||v)}</option>`;
 // Meaningful TASVIA Student ID: TAS-YY-0001, where YY is the admission year and the last part is a unique sequence.
+const STUDENT_COURSES=["Regular Tuition","Sainik School Coaching","Navodaya Coaching","Abacus Training","Chess Training"];
+function studentCourses(s){
+  const raw=Array.isArray(s&&s.courses)?s.courses:(s&&s.course?[s.course]:[]);
+  return [...new Set(raw.map(x=>String(x||"").trim()).filter(x=>STUDENT_COURSES.includes(x)))];
+}
 function tasviaStudentId(joined){
   const raw=String(joined||today()), y=/^\d{4}/.test(raw)?raw.slice(2,4):String(new Date().getFullYear()).slice(2,4);
   const nums=Object.keys(S.students||{}).map(k=>String(k)).filter(k=>/^TAS-\d{2}-\d{4}$/.test(k)&&k.slice(4,6)===y).map(k=>Number(k.slice(7))).filter(Number.isFinite);
@@ -1951,8 +1957,16 @@ function tasviaStudentId(joined){
 
 function studentForm(id){
   const s=id?S.students[id]:{cls:"1",board:"State Board",joined:today()};
+  const selectedCourses=studentCourses(s);
   openSheet(id?"Edit student":"Add student",`<form id="fStudent" data-id="${id||""}">
   <label class="f">Student name<input name="name" required value="${esc(s.name)}"></label>
+  <fieldset class="f" style="border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0">
+    <legend style="padding:0 6px;font-weight:800;color:var(--ink)">Course / Programme Selection <span style="color:var(--a)">*</span></legend>
+    <p class="sub" style="margin:0 0 8px">Select every programme the student is enrolled in.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      ${STUDENT_COURSES.map(c=>`<label style="display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);font-size:14px"><input type="checkbox" name="courses" value="${esc(c)}" ${selectedCourses.includes(c)?"checked":""} style="width:auto;margin:0;flex:0 0 auto">${esc(c)}</label>`).join("")}
+    </div>
+  </fieldset>
   <div class="two"><label class="f">Class<select name="cls">${(s.cls&&!FORM_CLASSES.includes(s.cls)?[s.cls]:[]).concat(FORM_CLASSES).map(c=>opt(c,s.cls,clsLabel(c))).join("")}</select></label>
   <label class="f">Syllabus<select name="board">${opt("State Board",s.board)}${opt("CBSE",s.board)}</select></label></div>
   <div class="two"><label class="f">Parent name<input name="parent" value="${esc(s.parent)}"></label>
@@ -1971,7 +1985,7 @@ function studentSheet(id){
   const txt=reportText(s);
   if(!(id in photoCache))getPhoto(id).then(p=>{const el=document.getElementById("av-"+id);if(el&&p){el.innerHTML=avatarHTML(id,s.name);const b=document.getElementById("avb-"+id);if(b)b.textContent="Change photo";const rm=document.getElementById("avr-"+id);if(rm)rm.hidden=false}});
   openSheet(esc(s.name),`<div class="pp"><div class="av" id="av-${id}">${avatarHTML(id,s.name)}</div><div><p class="sub" style="margin:0 0 8px">${clsLabel(s.cls)}${s.batch?" · "+esc(s.batch)+" batch":""} · ${esc(s.board)}${s.joined?" · joined "+nice(s.joined):""}${active(s)?"":" · <b>left the centre</b>"}</p><div class="acts" style="margin:0"><button class="btn sm gold" id="avb-${id}" data-act="photo" data-id="${id}">${photoCache[id]?"Change photo":"Add photo"}</button>${photoCache[id]?`<button class="btn sm ghost" data-act="viewPhoto" data-id="${id}">View photo</button>`:""}<button class="btn sm danger" id="avr-${id}" data-act="delPhoto" data-id="${id}" ${photoCache[id]?"":"hidden"}>Remove</button></div></div></div>
-  <div class="card"><dl class="kv"><dt>Student ID</dt><dd><b>${esc(id)}</b></dd><dt>Parent</dt><dd>${esc(s.parent||"–")}</dd><dt>Phone</dt><dd>${s.phone?`<a href="tel:${esc(s.phone)}">${esc(s.phone)}</a>`:"–"}</dd>${isAdmin()?`<dt>Monthly fee</dt><dd>${s.fee?rs(s.fee):"–"}</dd>`:""}<dt>This month</dt><dd>${st.t?`${st.p}/${st.t} days present (${st.pct}%)`:"Not marked yet"}</dd><dt>Overall</dt><dd>${(o=>o.t?`${o.p}/${o.t} days (${o.pct}%)`:"–")(attStats(id,""))}</dd></dl>${s.notes?`<p class="sub" style="margin:10px 0 0">${esc(s.notes)}</p>`:""}</div>
+  <div class="card"><dl class="kv"><dt>Student ID</dt><dd><b>${esc(id)}</b></dd><dt>Enrolled courses</dt><dd>${studentCourses(s).length?studentCourses(s).map(c=>'<span class="chip">'+esc(c)+'</span>').join(" "):"Not assigned"}</dd><dt>Parent</dt><dd>${esc(s.parent||"–")}</dd><dt>Phone</dt><dd>${s.phone?`<a href="tel:${esc(s.phone)}">${esc(s.phone)}</a>`:"–"}</dd>${isAdmin()?`<dt>Monthly fee</dt><dd>${s.fee?rs(s.fee):"–"}</dd>`:""}<dt>This month</dt><dd>${st.t?`${st.p}/${st.t} days present (${st.pct}%)`:"Not marked yet"}</dd><dt>Overall</dt><dd>${(o=>o.t?`${o.p}/${o.t} days (${o.pct}%)`:"–")(attStats(id,""))}</dd></dl>${s.notes?`<p class="sub" style="margin:10px 0 0">${esc(s.notes)}</p>`:""}</div>
   <div class="card"><h3>Homework</h3><p class="sub" style="margin:0 0 8px">This is the student’s official homework record. Parent Portal reads from this profile record.</p><div class="notice" style="margin:0 0 10px"><b>${nice(UI.date)}</b><br>${homeworkEntry(s,UI.date).hw?esc(homeworkEntry(s,UI.date).hw):"No homework saved for this date."}${homeworkEntry(s,UI.date).note?`<br><span class="sub">${esc(homeworkEntry(s,UI.date).note)}</span>`:""}</div><div class="acts"><button class="btn sm gold" data-act="profileHw" data-id="${id}">${homeworkEntry(s,UI.date).hw?"Edit homework":"Add homework"}</button></div></div>\n  <div class="card"><h3>Test results</h3>${tests.length?`<table class="t"><tr><th>Test</th><th>Marks</th><th>Grade</th></tr>${tests.map(t=>{const pc=Math.round(t.marks[id]*100/t.max);return `<tr><td>${esc(t.subject)} – ${esc(t.name)}</td><td>${t.marks[id]}/${t.max}</td><td>${grade(pc)}</td></tr>`}).join("")}</table>`:`<p class="sub" style="margin:0">No marks entered yet.</p>`}</div>
   <div class="card"><h3>Fee payments &amp; receipts</h3>${pays.length?`<table class="t"><tr><th>For</th><th>Amount</th><th></th></tr>${pays.map(p=>`<tr><td>${monthName(p.month)}<br><span class="sub">${nice(p.date)} · ${esc(p.mode)}</span></td><td>${rs(p.amount)}</td><td style="white-space:nowrap"><a class="btn sm ghost" target="_blank" rel="noopener" href="${waLink(s.phone,receiptText(s,p))}">Receipt</a> <button class="btn sm danger" data-act="delPay" data-id="${id}" data-p="${esc(p.id)}" aria-label="Remove payment">×</button></td></tr>`).join("")}</table>`:`<p class="sub" style="margin:0">No payments recorded.</p>`}<div class="acts" style="margin-top:10px"><button class="btn sm gold" data-act="pay" data-id="${id}">Record payment</button></div></div>
   <div class="card"><h3>Send progress to parent</h3><pre class="msg">${esc(txt)}</pre><div class="acts"><a class="btn gold" target="_blank" rel="noopener" href="${waLink(s.phone,txt)}">Send on WhatsApp</a><button class="btn ghost" data-act="copyReport" data-id="${id}">Copy</button></div><p class="sub" style="margin:10px 0 0">Message language: ${LANGS[langOf(s)]}</p></div>
@@ -2548,8 +2562,9 @@ document.addEventListener("submit",async e=>{
     try{await db.collection("assignments").doc(id).update(patch);S.assignments[id]=Object.assign({},a,patch);closeSheet();render();toast("Progress updated")}catch(err){console.error("Assignment update failed",err);toast(errMsg(err))}
   }
   if(f.id==="fStudent"){
-    const id=f.dataset.id||tasviaStudentId(d.joined);ownIds.add(id);const s={name:d.name.trim().replace(/\s+/g," "),cls:d.cls,board:d.board,parent:d.parent.trim(),phone:d.phone.trim(),fee:Math.max(0,Number(d.fee)||0),joined:d.joined,batch:d.batch||"",lang:d.lang||"en",notes:d.notes.trim(),active:f.dataset.id?d.active==="on":true};
+    const id=f.dataset.id||tasviaStudentId(d.joined);ownIds.add(id);const selectedCourses=Array.from(f.querySelectorAll('input[name="courses"]:checked')).map(x=>x.value).filter(x=>STUDENT_COURSES.includes(x));const s={name:d.name.trim().replace(/\s+/g," "),cls:d.cls,board:d.board,courses:selectedCourses,parent:d.parent.trim(),phone:d.phone.trim(),fee:Math.max(0,Number(d.fee)||0),joined:d.joined,batch:d.batch||"",lang:d.lang||"en",notes:d.notes.trim(),active:f.dataset.id?d.active==="on":true};
     if(!s.name)return toast("Enter the student's name");
+    if(!s.courses.length)return toast("Select at least one course or programme");
     const digits=s.phone.replace(/\D/g,"");if(s.phone&&!(digits.length===10||(digits.length===12&&digits.startsWith("91"))))return toast("Enter a 10-digit mobile number");
     if(d.fee&&isNaN(Number(d.fee)))return toast("Fee must be a number");
     if(Object.entries(S.students).some(([k,x])=>k!==id&&x.name.toLowerCase()===s.name.toLowerCase()&&x.cls===s.cls&&!f.dataset.dup)){f.dataset.dup="1";return toast(`${s.name} is already in ${clsLabel(s.cls)}. Tap again to add anyway.`)}s.pcode=(S.students[id]||{}).pcode||newCode();S.students[id]=s;put("students/"+id,s);closeSheet();render();toast(f.dataset.id?"Changes saved":"Student added");
