@@ -209,13 +209,10 @@ service cloud.firestore {
         && resource.data.studentId is string
         && resource.data.studentId != ""
         && (
-          // Student-ID login mirror: the document ID itself is the linked student ID.
-          // This supports the Parent Portal's Student ID + PIN login even if a legacy
-          // student record was migrated and the old students/{id} lookup is stale.
-          resource.data.studentId == code
-          // Private random parent link: continue to require the authoritative student
-          // record to exist, so deleted/inactive links are not left readable.
-          || exists(/databases/$(database)/documents/students/$(resource.data.studentId))
+          // Only a private parent link whose student still exists is readable.
+          // Student-ID + PIN logins are verified by the parentLogin Cloud Function;
+          // never expose the PIN or parent summary through an unauthenticated GET.
+          exists(/databases/$(database)/documents/students/$(resource.data.studentId))
         );
       allow list: if false;
       allow create, update, delete: if staff();
