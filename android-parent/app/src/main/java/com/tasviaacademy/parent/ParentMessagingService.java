@@ -6,6 +6,7 @@ import android.app.PendingIntent;
 import android.content.Intent;
 import android.os.Build;
 import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
 import android.speech.tts.Voice;
 
 import androidx.core.app.NotificationCompat;
@@ -86,9 +87,14 @@ public class ParentMessagingService extends FirebaseMessagingService {
 
             tts.setSpeechRate(0.88f);
             tts.setPitch(1.08f);
+            tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+                @Override public void onStart(String utteranceId) { }
+                @Override public void onDone(String utteranceId) { tts.shutdown(); }
+                @Override public void onError(String utteranceId) { tts.shutdown(); }
+            });
             // Phonetic wording is spoken only; the visible notification retains TASVIA.
-            tts.speak("A new message from Taz vee ah Academy.", TextToSpeech.QUEUE_FLUSH, null, "tasvia-new-message");
-            tts.shutdown();
+            int speechResult = tts.speak("A new message from Taz vee ah Academy.", TextToSpeech.QUEUE_FLUSH, null, "tasvia-new-message");
+            if (speechResult == TextToSpeech.ERROR) tts.shutdown();
         });
     }
 
