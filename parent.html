@@ -1132,7 +1132,7 @@ document.addEventListener("DOMContentLoaded",function(){
   function authenticateParent(studentId,pin){
     var controller=window.AbortController?new AbortController():null;
     var timer=setTimeout(function(){try{if(controller)controller.abort();}catch(_){}},15000);
-    return fetch("/api/parent-login",{
+    return fetch("https://tasvia-app-two.vercel.app/api/parent-login",{
       method:"POST",
       mode:"cors",
       headers:{"Content-Type":"application/json"},
