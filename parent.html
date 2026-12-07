@@ -1130,11 +1130,15 @@ document.addEventListener("DOMContentLoaded",function(){
     return Promise.race([request,deadline]).finally(function(){if(timer)clearTimeout(timer);});
   }
   function authenticateParent(studentId,pin){
+    var controller=window.AbortController?new AbortController():null;
+    var timer=setTimeout(function(){try{if(controller)controller.abort();}catch(_){}},15000);
     return fetch("https://asia-south1-tasvia-academy.cloudfunctions.net/parentLogin",{
       method:"POST",
       mode:"cors",
       headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({studentId:valid(studentId),pin:String(pin||"").replace(/\D/g,"").slice(0,4)})
+      body:JSON.stringify({studentId:valid(studentId),pin:String(pin||"").replace(/\D/g,"").slice(0,4)}),
+      signal:controller?controller.signal:undefined,
+      cache:"no-store"
     }).then(function(response){
       return response.json().catch(function(){return {};}).then(function(payload){
         if(!response.ok){
@@ -1145,9 +1149,10 @@ document.addEventListener("DOMContentLoaded",function(){
         return {data:payload.data,parentCode:payload.parentCode||studentId};
       });
     }).catch(function(error){
+      if(error&&error.name==="AbortError")throw new Error("Parent login timed out after 15 seconds. Check your connection and tap Retry.");
       if(error&&error.name==="TypeError")throw new Error("Unable to connect to TASVIA Parent Login. Check your internet connection and try again.");
       throw error;
-    });
+    }).finally(function(){clearTimeout(timer);});
   }
   function esc(v){
     return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});
@@ -1849,25 +1854,30 @@ document.body.innerHTML=
     var settled=false;
     var watchdog=setTimeout(function(){
       if(settled)return;
-      var msg=document.getElementById("msg")||document.getElementById("studentLoginMsg");
+      settled=true;
+      window.__tasviaLoginInFlight="";
+      var msg=document.getElementById("studentLoginMsg")||document.getElementById("msg");
+      var mainRegion=document.getElementById("main");
+      if(mainRegion)mainRegion.setAttribute("aria-busy","false");
       if(msg){
-        msg.innerHTML="The parent link is taking too long to load. Check your internet connection, then tap Retry.";
+        msg.textContent="Parent login is taking too long. Check your internet connection and tap Retry.";
         var retry=document.getElementById("tasviaMagicRetry");
         if(!retry){
           retry=document.createElement("button");
-          retry.id="tasviaMagicRetry";retry.type="button";retry.textContent="Retry Parent Link";
-          retry.style.cssText="display:block;margin:14px auto;padding:11px 18px;border:0;border-radius:12px;background:#F2AC10;color:#102858;font-weight:700;cursor:pointer";
-          retry.onclick=function(){clearTimeout(watchdog);window.__tasviaLoginInFlight="";start(code,pin,fromDirectLink,false);};
+          retry.id="tasviaMagicRetry";retry.type="button";retry.textContent="Retry Parent Login";
+          retry.style.cssText="display:block;margin:12px auto;padding:11px 18px;border:0;border-radius:12px;background:#F2AC10;color:#102858;font-weight:700;cursor:pointer";
+          retry.onclick=function(){clearTimeout(watchdog);var old=document.getElementById("tasviaMagicRetry");if(old)old.remove();window.__tasviaLoginInFlight="";start(code,pin,fromDirectLink,false);};
           msg.appendChild(retry);
         }
       }
-    },20000);
+    },17000);
     function load(){
       attempt++;
       var loginRequest=fromDirectLink
         ?read(code).then(function(d){return {data:d,parentCode:code};})
         :authenticateParent(code,pin);
       loginRequest.then(function(result){
+        if(settled)return;
         var d=result&&result.data;
         var dashboardCode=valid(result&&result.parentCode||code);
         if(!d) throw new Error("Student record not found");
@@ -1884,6 +1894,7 @@ document.body.innerHTML=
         window.__tasviaLoginInFlight="";
         try{if(location.hostname==="apk.tasviaacademy.com"){history.replaceState(null,"",location.pathname+"?code="+encodeURIComponent(dashboardCode));}}catch(_){}
       }).catch(function(e){
+        if(settled)return;
         console.warn("TASVIA parent login attempt "+attempt,e);
         // Do not retry deterministic failures such as invalid PIN, missing records,
         // permission errors, or a timed-out config load. Show the actionable error.
