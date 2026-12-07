@@ -64,6 +64,15 @@ service cloud.firestore {
       allow read, write: if staff();
     }
 
+    // Course-specific records are additive and do not alter legacy student-level attendance or fees.
+    match /courseAttendance/{id} {
+      allow read, write: if staff();
+    }
+
+    match /courseFees/{id} {
+      allow read, write: if staff();
+    }
+
     match /tests/{id} {
       allow read, write: if staff();
     }
