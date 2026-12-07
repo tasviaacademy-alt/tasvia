@@ -1132,7 +1132,7 @@ document.addEventListener("DOMContentLoaded",function(){
   function authenticateParent(studentId,pin){
     var controller=window.AbortController?new AbortController():null;
     var timer=setTimeout(function(){try{if(controller)controller.abort();}catch(_){}},15000);
-    return fetch("https://asia-south1-tasvia-academy.cloudfunctions.net/parentLogin",{
+    return fetch("/api/parentLogin",{
       method:"POST",
       mode:"cors",
       headers:{"Content-Type":"application/json"},
