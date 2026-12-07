@@ -32,6 +32,90 @@ function stable(value) {
 function changed(before, after, keys) {
   return keys.some((key) => stable(before[key]) !== stable(after[key]));
 }
+
+function normalizePin(value) {
+  return String(value == null ? "" : value).replace(/\\D/g, "").slice(-4);
+}
+function makeParentCode() {
+  const alphabet = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  const bytes = require("node:crypto").randomBytes(16);
+  return Array.from(bytes, (b) => alphabet[b % alphabet.length]).join("");
+}
+
+// Student-ID + PIN login is verified on the server. Never expose the PIN or
+// the full parentView record before the PIN has been validated.
+exports.parentLogin = onRequest({ region: REGION, cors: true, maxInstances: 20 }, async (req, res) => {
+  if (req.method === "OPTIONS") return res.status(204).send("");
+  if (req.method !== "POST") return res.status(405).json({ error: "POST required" });
+  const studentId = String((req.body || {}).studentId || "").trim().toUpperCase();
+  const enteredPin = normalizePin((req.body || {}).pin);
+  if (!/^[A-Z0-9][A-Z0-9._-]{2,63}$/.test(studentId) || !/^\\d{4}$/.test(enteredPin)) {
+    return res.status(400).json({ error: "Enter a valid Student ID and 4-digit Parent PIN." });
+  }
+
+  const forwarded = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim();
+  const ip = forwarded || String(req.ip || "unknown");
+  const attemptRef = db.collection("_parentLoginAttempts").doc(hashToken(ip + "|" + studentId));
+  try {
+    const now = Date.now();
+    const gate = await db.runTransaction(async (tx) => {
+      const snap = await tx.get(attemptRef);
+      const row = snap.exists ? snap.data() : {};
+      const active = Number(row.expiresAt || 0) > now;
+      const attempts = active ? Number(row.attempts || 0) : 0;
+      if (attempts >= 8) return false;
+      tx.set(attemptRef, { attempts: attempts + 1, expiresAt: now + 15 * 60 * 1000 });
+      return true;
+    });
+    if (!gate) return res.status(429).json({ error: "Too many attempts. Please wait 15 minutes and try again." });
+
+    const studentRef = db.collection("students").doc(studentId);
+    const studentSnap = await studentRef.get();
+    if (!studentSnap.exists) return res.status(401).json({ error: "Student ID or Parent PIN is incorrect." });
+    const student = studentSnap.data() || {};
+    if (student.active === false) return res.status(403).json({ error: "Parent access is currently inactive. Please contact TASVIA Academy." });
+
+    const storedPin = normalizePin(student.pin != null ? student.pin : student.parentPin);
+    if (!/^\\d{4}$/.test(storedPin) || storedPin !== enteredPin) {
+      return res.status(401).json({ error: "Student ID or Parent PIN is incorrect." });
+    }
+
+    let parentCode = String(student.pcode || "").trim().toUpperCase();
+    let parentSnap = null;
+    if (validCode(parentCode)) {
+      parentSnap = await db.collection("parentView").doc(parentCode).get();
+    }
+    // Repair a missing private parent-view document from the staff-maintained
+    // Student-ID mirror, then attach a secure random parent code to the student.
+    if (!parentSnap || !parentSnap.exists) {
+      const mirrorSnap = await db.collection("parentView").doc(studentId).get();
+      if (!mirrorSnap.exists) {
+        return res.status(503).json({ error: "Your parent dashboard is not yet synchronized. Please ask TASVIA staff to refresh this student's Parent Portal record." });
+      }
+      if (!validCode(parentCode)) parentCode = makeParentCode();
+      const mirror = mirrorSnap.data() || {};
+      const repaired = Object.assign({}, mirror, { studentId, loginId: studentId, updated: Date.now() });
+      delete repaired.pin;
+      delete repaired.parentPin;
+      await db.collection("parentView").doc(parentCode).set(repaired, { merge: true });
+      await studentRef.set({ pcode: parentCode }, { merge: true });
+      parentSnap = await db.collection("parentView").doc(parentCode).get();
+    }
+
+    const data = parentSnap.data() || {};
+    if (String(data.studentId || "") !== studentId) {
+      return res.status(503).json({ error: "Parent record does not match this student. Please contact TASVIA Academy." });
+    }
+    delete data.pin;
+    delete data.parentPin;
+    await attemptRef.delete().catch(() => {});
+    return res.status(200).json({ ok: true, parentCode, data });
+  } catch (error) {
+    console.error("Parent login failed", { studentId, message: error && error.message });
+    return res.status(500).json({ error: "Parent login service is temporarily unavailable. Please try again." });
+  }
+});
+
 function notificationFor(before, after) {
   // These names match the fields published by the existing staff portal's buildParentView().
   if (changed(before, after, ["att", "attendanceDays", "yr", "abs"])) {
