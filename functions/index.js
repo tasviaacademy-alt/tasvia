@@ -49,7 +49,7 @@ exports.parentLogin = onRequest({ region: REGION, cors: true, maxInstances: 20 }
   if (req.method !== "POST") return res.status(405).json({ error: "POST required" });
   const studentId = String((req.body || {}).studentId || "").trim().toUpperCase();
   const enteredPin = normalizePin((req.body || {}).pin);
-  if (!/^[A-Z0-9][A-Z0-9._-]{2,63}$/.test(studentId) || !/^\\d{4}$/.test(enteredPin)) {
+  if (!/^[A-Z0-9][A-Z0-9._-]{2,63}$/.test(studentId) || !/^\d{4}$/.test(enteredPin)) {
     return res.status(400).json({ error: "Enter a valid Student ID and 4-digit Parent PIN." });
   }
 
@@ -76,7 +76,7 @@ exports.parentLogin = onRequest({ region: REGION, cors: true, maxInstances: 20 }
     if (student.active === false) return res.status(403).json({ error: "Parent access is currently inactive. Please contact TASVIA Academy." });
 
     const storedPin = normalizePin(student.pin != null ? student.pin : student.parentPin);
-    if (!/^\\d{4}$/.test(storedPin) || storedPin !== enteredPin) {
+    if (!/^\d{4}$/.test(storedPin) || storedPin !== enteredPin) {
       return res.status(401).json({ error: "Student ID or Parent PIN is incorrect." });
     }
 
