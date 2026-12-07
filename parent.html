@@ -1844,7 +1844,7 @@ document.body.innerHTML=
     if(window.__tasviaLoginInFlight===code)return true;
     window.__tasviaLoginInFlight=code;
     if(!silentRefresh)showLoading(code);
-    try{localStorage.setItem("tasvia-parent-code",code);sessionStorage.setItem("tasvia-parent-code",code)}catch(_){}
+    if(fromDirectLink){try{localStorage.setItem("tasvia-parent-code",code);sessionStorage.setItem("tasvia-parent-code",code)}catch(_){}}
     var attempt=0;
     var settled=false;
     var watchdog=setTimeout(function(){
