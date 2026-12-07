@@ -1134,7 +1134,7 @@ document.addEventListener("DOMContentLoaded",function(){
       method:"POST",
       mode:"cors",
       headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({studentId:valid(studentId),pin:String(pin||"").replace(/\\D/g,"").slice(0,4)})
+      body:JSON.stringify({studentId:valid(studentId),pin:String(pin||"").replace(/\D/g,"").slice(0,4)})
     }).then(function(response){
       return response.json().catch(function(){return {};}).then(function(payload){
         if(!response.ok){
