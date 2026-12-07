@@ -19,16 +19,16 @@ fs.copyFileSync("android-native/ParentMessagingService.java", path.join(javaDir,
 fs.copyFileSync("android-native/google-services.json", path.join(appDir, "google-services.json"));
 
 let appGradle = fs.readFileSync(appGradlePath, "utf8");
-appGradle = mustReplace(appGradle, "plugins {\\n    id 'com.android.application'\\n}",
-  "plugins {\\n    id 'com.android.application'\\n    id 'com.google.gms.google-services'\\n}", "app Gradle plugins");
+appGradle = mustReplace(appGradle, "plugins {\n    id 'com.android.application'\n}",
+  "plugins {\n    id 'com.android.application'\n    id 'com.google.gms.google-services'\n}", "app Gradle plugins");
 appGradle = mustReplace(appGradle, "dependencies {",
-  "dependencies {\\n    implementation platform('com.google.firebase:firebase-bom:33.7.0')\\n    implementation 'com.google.firebase:firebase-messaging'\\n    implementation 'androidx.core:core:1.15.0'",
+  "dependencies {\n    implementation platform('com.google.firebase:firebase-bom:33.7.0')\n    implementation 'com.google.firebase:firebase-messaging'\n    implementation 'androidx.core:core:1.15.0'",
   "app Gradle dependencies");
 fs.writeFileSync(appGradlePath, appGradle);
 
 let rootGradle = fs.readFileSync(rootGradlePath, "utf8");
 rootGradle = mustReplace(rootGradle, "dependencies {",
-  "dependencies {\\n        classpath 'com.google.gms:google-services:4.4.2'",
+  "dependencies {\n        classpath 'com.google.gms:google-services:4.4.2'",
   "root Gradle Google Services classpath");
 fs.writeFileSync(rootGradlePath, rootGradle);
 
@@ -37,9 +37,9 @@ manifest = mustReplace(manifest, '<manifest xmlns:android="http://schemas.androi
   '<manifest xmlns:android="http://schemas.android.com/apk/res/android"', "manifest root");
 if (!manifest.includes('android:name="LauncherActivity"')) throw new Error("Bubblewrap LauncherActivity entry not found");
 manifest = manifest.replace('android:name="LauncherActivity"', 'android:name=".MainActivity"');
-manifest = manifest.replace('<application\\n', '<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\\n\\n    <application\\n');
+manifest = manifest.replace('<application\n', '<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n\n    <application\n');
 manifest = manifest.replace('        <activity android:name="com.google.androidbrowserhelper.trusted.FocusActivity" />',
-  '        <service android:name=".ParentMessagingService" android:exported="false">\\n            <intent-filter><action android:name="com.google.firebase.MESSAGING_EVENT" /></intent-filter>\\n        </service>\\n\\n        <activity android:name="com.google.androidbrowserhelper.trusted.FocusActivity" />');
+  '        <service android:name=".ParentMessagingService" android:exported="false">\n            <intent-filter><action android:name="com.google.firebase.MESSAGING_EVENT" /></intent-filter>\n        </service>\n\n        <activity android:name="com.google.androidbrowserhelper.trusted.FocusActivity" />');
 fs.writeFileSync(manifestPath, manifest);
 
 console.log("Applied TASVIA native WebView + Firebase Messaging integration.");
