@@ -1098,15 +1098,24 @@ document.addEventListener("DOMContentLoaded",function(){
   }
   function read(code){
     var controller=window.AbortController?new AbortController():null;
-    var timer=controller?setTimeout(function(){try{controller.abort()}catch(_){}},20000):null;
-    return ensureParentFirebaseConfig().then(function(config){
+    var timer=null;
+    // Apply one deadline to the entire operation, including loading firebase-config.js.
+    // Previously the abort timer covered only fetch(); a stalled config script could
+    // leave the login permanently showing "Opening Parent Portal…".
+    var deadline=new Promise(function(_,reject){
+      timer=setTimeout(function(){
+        try{if(controller)controller.abort()}catch(_){}
+        reject(new Error("Parent portal connection timed out while loading academy data. Check your internet connection and tap Retry."));
+      },15000);
+    });
+    var request=ensureParentFirebaseConfig().then(function(config){
+      if(!config||!config.apiKey)throw new Error("Parent Portal configuration is unavailable. Please reload and try again.");
       var endpoint=FIRESTORE_ROOT+encodeURIComponent(code)+"?key="+encodeURIComponent(config.apiKey);
       return fetch(endpoint,{
         cache:"no-store",mode:"cors",credentials:"omit",
         signal:controller?controller.signal:undefined
       });
     }).then(function(r){
-      if(timer)clearTimeout(timer);
       if(r.status===404) return null;
       if(r.status===403) throw new Error("Parent link access denied by Firestore. Please ask TASVIA staff to check this student's existing parent link.");
       if(!r.ok) throw new Error("Parent portal server error (HTTP "+r.status+").");
@@ -1115,10 +1124,10 @@ document.addEventListener("DOMContentLoaded",function(){
       if(!d) return null;
       var o={};Object.keys(d.fields||{}).forEach(function(k){o[k]=value(d.fields[k]);});return o;
     }).catch(function(e){
-      if(timer)clearTimeout(timer);
       if(e&&e.name==="AbortError") throw new Error("Parent portal connection timed out. Please try again.");
       throw e;
     });
+    return Promise.race([request,deadline]).finally(function(){if(timer)clearTimeout(timer);});
   }
   function esc(v){
     return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});
@@ -1856,7 +1865,9 @@ document.body.innerHTML=
         try{if(location.hostname==="apk.tasviaacademy.com"){history.replaceState(null,"",location.pathname+"?code="+encodeURIComponent(code));}}catch(_){}
       }).catch(function(e){
         console.warn("TASVIA parent login attempt "+attempt,e);
-        if(attempt<4 && navigator.onLine!==false){
+        // Do not retry deterministic failures such as invalid PIN, missing records,
+        // permission errors, or a timed-out config load. Show the actionable error.
+        if(attempt<4 && navigator.onLine!==false && !/Invalid PIN|Student record not found|access denied|HTTP 403|configuration is unavailable|timed out/i.test(String(e&&e.message||""))){
           setTimeout(load,Math.min(1500*attempt,4500));
           return;
         }
