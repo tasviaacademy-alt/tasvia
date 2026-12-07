@@ -47,7 +47,7 @@ jobs:
         run: node --check scripts/parent-push-poller.js
       - name: Poll Firestore and send FCM and Web Push notifications
         env:
-          VAPID_PUBLIC_KEY: BF1GgT1HsC0xnHD9VO8cE81B5oSFwvBup1blHGsuX0SmFUCCzNV4y5CYjO7aIRJ8WHcB8JkAd_CIb5TZMSMyPEI
+          VAPID_PUBLIC_KEY: BI7WbYq1U9adSN-80TNZc483PnuR-HkLXD5Q0H02Z_hlkhA_y76FymiLiKtmPQxL2Uw2lYNZq7VOWXCezys2m70
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
         run: node scripts/parent-push-poller.js
       - name: Clean credentials
