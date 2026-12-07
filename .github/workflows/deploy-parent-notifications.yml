@@ -8,8 +8,8 @@ on:
       - 'scripts/parent-push-poller.js'
       - '.github/workflows/deploy-parent-notifications.yml'
   schedule:
-    # GitHub scheduled workflows run in UTC. Poll every fifteen minutes to limit free-tier usage.
-    - cron: "*/15 * * * *"
+    # GitHub scheduled workflows run in UTC. Poll every five minutes for timely parent updates.
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
