@@ -96,12 +96,11 @@ async function sendToCode(code, notice) {
       const link = PARENT_URL + "?code=" + encodeURIComponent(code);
       const result = await messaging.sendEachForMulticast({
         tokens,
-        notification: { title: "TASVIA ACADEMY", body: "You have a new message from TASVIA Academy." },
+        // Data-only high-priority FCM is required so Android invokes
+        // ParentMessagingService while the app is backgrounded or swiped away.
+        // The native service then creates the visible notification and speaks it.
         data: { code, section: notice.section, url: link },
-        android: {
-          priority: "high",
-          notification: { channelId: "tasvia_parent_updates", sound: "default" }
-        }
+        android: { priority: "high" }
       });
       sent += result.successCount;
       failed += result.failureCount;
