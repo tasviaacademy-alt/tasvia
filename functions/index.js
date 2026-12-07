@@ -34,7 +34,7 @@ function changed(before, after, keys) {
 }
 
 function normalizePin(value) {
-  return String(value == null ? "" : value).replace(/\\D/g, "").slice(-4);
+  return String(value == null ? "" : value).replace(/\D/g, "").slice(-4);
 }
 function makeParentCode() {
   const alphabet = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
