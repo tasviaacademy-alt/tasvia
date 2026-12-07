@@ -1979,7 +1979,12 @@ function courseReportSheet(){
     });
     return {course,enrolled,present,absent,expected,collected};
   }).filter(x=>x.enrolled);
-  openSheet("Course-wise report",'<p class="sub">Course attendance and fee totals · '+esc(month)+'</p>'+(rows.length?rows.map(x=>'<div class="card"><h3>'+esc(x.course)+'</h3><div class="kv"><dt>Enrolled students</dt><dd>'+x.enrolled+'</dd><dt>Attendance</dt><dd>'+x.present+' present · '+x.absent+' absent</dd><dt>Expected course fees</dt><dd>'+rs(x.expected)+'</dd><dt>Collected</dt><dd>'+rs(x.collected)+'</dd><dt>Pending</dt><dd>'+rs(Math.max(0,x.expected-x.collected))+'</dd></div></div>').join(""):'<div class="empty">No course enrolments found.</div>'));
+  openSheet("Course-wise report",'<p class="sub">Course attendance and fee totals · '+esc(month)+'</p>'+(rows.length?rows.map(x=>'<div class="card"><h3>'+esc(x.course)+'</h3><div class="kv"><dt>Enrolled students</dt><dd>'+x.enrolled+'</dd><dt>Attendance</dt><dd>'+x.present+' present · '+x.absent+' absent</dd><dt>Expected course fees</dt><dd>'+rs(x.expected)+'</dd><dt>Collected</dt><dd>'+rs(x.collected)+'</dd><dt>Pending</dt><dd>'+rs(Math.max(0,x.expected-x.collected))+'</dd></div><div class="acts"><button class="btn sm gold" data-act="courseAttendanceBulk" data-course="'+esc(x.course)+'">Mark attendance</button></div></div>').join(""):'<div class="empty">No course enrolments found.</div>'));
+}
+function courseAttendanceBulkForm(course){
+  const day=UI.date||today(),list=studentsOf("all").filter(st=>active(st)&&studentCourses(st).includes(course));
+  const rows=list.map(st=>{const id=day+"__"+st.id+"__"+courseKey(course),v=(S.courseAttendance||{})[id]?.status||"";return '<div class="item"><div class="grow"><div class="nm">'+esc(st.name)+'</div><div class="mt">'+esc(st.id)+' · '+clsLabel(st.cls)+'</div></div><select name="mark_'+esc(st.id)+'" aria-label="Attendance for '+esc(st.name)+'" style="border:1px solid var(--line);border-radius:9px;padding:8px;background:var(--card)"><option value="">Not marked</option><option value="P" '+(v==="P"?"selected":"")+'>Present</option><option value="A" '+(v==="A"?"selected":"")+'>Absent</option></select></div>';}).join("");
+  openSheet("Course attendance · "+esc(course),'<p class="sub">'+list.length+' enrolled students</p><form id="fCourseAttendanceBulk" data-course="'+esc(course)+'"><label class="f">Attendance date<input name="date" type="date" required max="'+today()+'" value="'+esc(day)+'"></label><div class="list">'+(rows||'<div class="empty">No active students are enrolled in this course.</div>')+'</div><div class="acts"><button class="btn gold" type="submit" '+(list.length?"":"disabled")+'>Save course attendance</button></div></form>');
 }
 function courseAttendanceForm(sid,course){
   const day=UI.date||today(),key=courseKey(course),existing=(S.courseAttendance||{})[day+"__"+sid+"__"+key]||{};
@@ -2533,6 +2538,7 @@ document.addEventListener("click",async e=>{
     case "editStudent":studentForm(id);break;
     case "openStudent":studentSheet(id);break;
     case "pay":payForm(id);break;
+    case "courseAttendanceBulk":courseAttendanceBulkForm(b.dataset.course);break;
     case "courseAttendance":courseAttendanceForm(id,b.dataset.course);break;
     case "courseFee":courseFeeForm(id,b.dataset.course);break;
     case "courseReport":courseReportSheet();break;
@@ -2616,6 +2622,16 @@ document.addEventListener("submit",async e=>{
     try{await db.collection("assignments").doc(id).update(patch);S.assignments[id]=Object.assign({},a,patch);closeSheet();render();toast("Progress updated")}catch(err){console.error("Assignment update failed",err);toast(errMsg(err))}
   }
 
+  if(f.id==="fCourseAttendanceBulk"){
+    const course=String(f.dataset.course||""),day=String(d.date||""),key=courseKey(course),list=studentsOf("all").filter(st=>active(st)&&studentCourses(st).includes(course));
+    if(!db||!STUDENT_COURSES.includes(course)||!/^\\d{4}-\\d{2}-\\d{2}$/.test(day))return toast("Check the course and attendance date.");
+    try{
+      const rows=[];
+      list.forEach(st=>{const status=String(d["mark_"+st.id]||"");if(!["P","A"].includes(status))return;const docId=day+"__"+st.id+"__"+key;rows.push({id:docId,row:{date:day,studentId:st.id,course,courseKey:key,status,updatedAt:Date.now(),updatedBy:String(window.currentUser?.email||"")}});});
+      for(let i=0;i<rows.length;i+=400){const batch=db.batch();rows.slice(i,i+400).forEach(x=>batch.set(db.doc("courseAttendance/"+x.id),x.row,{merge:true}));await batch.commit();}
+      S.courseAttendance=S.courseAttendance||{};rows.forEach(x=>S.courseAttendance[x.id]=x.row);closeSheet();schedulePV(true);courseReportSheet();toast("Saved course attendance for "+rows.length+" students.");
+    }catch(err){console.error("Bulk course attendance save failed",err);toast(errMsg(err));}
+  }
   if(f.id==="fCourseAttendance"){
     const sid=f.dataset.id,course=String(f.dataset.course||""),day=String(d.date||""),status=String(d.status||"");
     if(!db||!S.students[sid]||!studentCourses(S.students[sid]).includes(course)||!/^\d{4}-\d{2}-\d{2}$/.test(day)||!["P","A"].includes(status))return toast("Check course, date and attendance status.");
