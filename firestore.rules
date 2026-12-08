@@ -205,15 +205,14 @@ service cloud.firestore {
       // A parent magic link works only while its linked student record exists.
       // The parent portal reads this document without Firebase Auth, so this
       // rule must revoke access immediately when the student is deleted.
-      allow get: if resource != null
+      allow get: if staff() || (
+        resource != null
         && resource.data.studentId is string
         && resource.data.studentId != ""
-        && (
-          // Only a private parent link whose student still exists is readable. Student-ID login uses server verification.
-          // Student-ID + PIN logins are verified by the parentLogin Cloud Function;
-          // never expose the PIN or parent summary through an unauthenticated GET.
-          exists(/databases/$(database)/documents/students/$(resource.data.studentId))
-        );
+        // The Student-ID mirror is staff/API-only; parents must use the random private parent code.
+        && code != resource.data.studentId
+        && exists(/databases/$(database)/documents/students/$(resource.data.studentId))
+      );
       allow list: if false;
       allow create, update, delete: if staff();
     }
