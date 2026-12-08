@@ -1,66 +1,66 @@
 {
   "schemaVersion": 3,
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "title": "Daily General Knowledge",
   "questions": [
     {
-      "id": "static-telangana-formation",
-      "category": "Telangana GK",
-      "q": "On which date was Telangana formed as a state?",
-      "a": "2 June 2014.",
+      "id": "static-science-gravity",
+      "category": "Science",
+      "q": "Which force pulls objects towards Earth?",
+      "a": "Gravity.",
       "options": [
-        "1 November 1956.",
-        "15 August 1947.",
-        "26 January 1950.",
-        "2 June 2014."
+        "Magnetism.",
+        "Friction.",
+        "Buoyancy.",
+        "Gravity."
       ]
     },
     {
-      "id": "static-world-equator",
-      "category": "World Geography",
-      "q": "What is the imaginary line that divides Earth into the Northern and Southern Hemispheres?",
-      "a": "The Equator.",
+      "id": "static-dandi-march",
+      "category": "Indian History",
+      "q": "Who led the Dandi March in 1930?",
+      "a": "Mahatma Gandhi.",
       "options": [
-        "The Equator.",
-        "The Prime Meridian.",
-        "The Arctic Circle.",
-        "The Tropic of Cancer."
+        "Jawaharlal Nehru.",
+        "Mahatma Gandhi.",
+        "Sardar Vallabhbhai Patel.",
+        "Subhas Chandra Bose."
       ]
     },
     {
-      "id": "static-ashoka-chakra-spokes",
+      "id": "otq-brain-teasers-2310",
+      "category": "brain-teasers",
+      "q": "There is a branch with 10 birds on it. I shot 2 of them and then 1 more. How many birds are left on the branch?",
+      "a": "0",
+      "options": [
+        "0",
+        "1",
+        "3",
+        "2"
+      ]
+    },
+    {
+      "id": "static-india-national-song",
       "category": "National Symbols",
-      "q": "How many spokes are there in the Ashoka Chakra on India's national flag?",
-      "a": "24.",
+      "q": "Who wrote India's national song, Vande Mataram?",
+      "a": "Bankim Chandra Chattopadhyay.",
       "options": [
-        "18.",
-        "32.",
-        "12.",
-        "24."
+        "Mahatma Gandhi.",
+        "Rabindranath Tagore.",
+        "Bankim Chandra Chattopadhyay.",
+        "Sarojini Naidu."
       ]
     },
     {
-      "id": "static-gk-human-heart",
-      "category": "Human Body",
-      "q": "How many chambers does the human heart have?",
-      "a": "Four.",
+      "id": "static-india-parliament-lower-house",
+      "category": "Indian Polity",
+      "q": "Which is the lower house of the Parliament of India?",
+      "a": "Lok Sabha.",
       "options": [
-        "Four.",
-        "Three.",
-        "Five.",
-        "Two."
-      ]
-    },
-    {
-      "id": "static-maths-prime",
-      "category": "Mathematics",
-      "q": "What is the smallest prime number?",
-      "a": "2.",
-      "options": [
-        "5.",
-        "3.",
-        "2.",
-        "1."
+        "Supreme Court.",
+        "Rajya Sabha.",
+        "Vidhan Parishad.",
+        "Lok Sabha."
       ]
     }
   ]

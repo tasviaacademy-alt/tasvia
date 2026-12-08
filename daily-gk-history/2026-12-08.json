@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "date": "2026-12-08",
+  "title": "Daily General Knowledge",
+  "questions": [
+    {
+      "id": "static-science-gravity",
+      "category": "Science",
+      "q": "Which force pulls objects towards Earth?",
+      "a": "Gravity.",
+      "options": [
+        "Magnetism.",
+        "Friction.",
+        "Buoyancy.",
+        "Gravity."
+      ]
+    },
+    {
+      "id": "static-dandi-march",
+      "category": "Indian History",
+      "q": "Who led the Dandi March in 1930?",
+      "a": "Mahatma Gandhi.",
+      "options": [
+        "Jawaharlal Nehru.",
+        "Mahatma Gandhi.",
+        "Sardar Vallabhbhai Patel.",
+        "Subhas Chandra Bose."
+      ]
+    },
+    {
+      "id": "otq-brain-teasers-2310",
+      "category": "brain-teasers",
+      "q": "There is a branch with 10 birds on it. I shot 2 of them and then 1 more. How many birds are left on the branch?",
+      "a": "0",
+      "options": [
+        "0",
+        "1",
+        "3",
+        "2"
+      ]
+    },
+    {
+      "id": "static-india-national-song",
+      "category": "National Symbols",
+      "q": "Who wrote India's national song, Vande Mataram?",
+      "a": "Bankim Chandra Chattopadhyay.",
+      "options": [
+        "Mahatma Gandhi.",
+        "Rabindranath Tagore.",
+        "Bankim Chandra Chattopadhyay.",
+        "Sarojini Naidu."
+      ]
+    },
+    {
+      "id": "static-india-parliament-lower-house",
+      "category": "Indian Polity",
+      "q": "Which is the lower house of the Parliament of India?",
+      "a": "Lok Sabha.",
+      "options": [
+        "Supreme Court.",
+        "Rajya Sabha.",
+        "Vidhan Parishad.",
+        "Lok Sabha."
+      ]
+    }
+  ]
+}
