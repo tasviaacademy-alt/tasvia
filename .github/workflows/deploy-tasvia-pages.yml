@@ -30,11 +30,14 @@ jobs:
       - name: Upload complete portal site
         uses: actions/upload-pages-artifact@v5
         with:
+          name: tasvia-pages-production
           path: .
           include-hidden-files: true
 
       - name: Deploy production site
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: tasvia-pages-production
 
 # Fresh deployment run: avoid retrying a run with duplicate Pages artifacts.
