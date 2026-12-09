@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-09",
+  "month": "December 2026",
+  "title": "Daily Current Affairs",
+  "items": [
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "Centre working to ensure mine operated entirely by women, says Union Minister Kishan Reddy",
+      "text": "Centre plans a mine operated entirely by women within 2–3 years as Kishan Reddy highlights women’s night-shift work and leadership in mining.",
+      "source": "The Hindu National, 2026-12-09",
+      "url": "https://www.thehindu.com/news/national/centre-working-to-ensure-mine-operated-entirely-by-women-says-union-minister-kishan-reddy/article71790691.ece"
+    },
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "Controversial laws: Karnataka govt. weighs changes amid possible backlash from BJP",
+      "text": "The government is likely to cite the prevailing drought conditions to amend the legislation to enable farmers to sell their oxen or bullocks that are older than 13 years",
+      "source": "The Hindu National, 2026-12-09",
+      "url": "https://www.thehindu.com/news/national/karnataka/controversial-laws-karnataka-govt-weighs-changes-amid-possible-backlash-from-bjp/article71792367.ece"
+    },
+    {
+      "category": "Economy",
+      "icon": "💹",
+      "title": "Tata Steel to launch over ₹16,000 crore open offer for APL Apollo in January",
+      "text": "The company has fixed the offer price at ₹2,301.40 per share, representing a premium of around 47% over APL Apollo Tubes' current market price of ₹1,567 per share",
+      "source": "The Hindu Business, 2026-12-08",
+      "url": "https://www.thehindu.com/business/tata-steel-to-launch-over-16000-crore-open-offer-for-apl-apollo-in-january/article71792846.ece"
+    },
+    {
+      "category": "Economy",
+      "icon": "💹",
+      "title": "SpiceJet given ‘some time’ to reorganise operations amid cash crunch: Union Minister Naidu",
+      "text": "The budget airline, which has temporarily suspended scheduled flights till December 10, reported a consolidated loss of ₹692.77 crore and ₹1,809.97 crore for the quarter and year ended March 31, 2026, respectively",
+      "source": "The Hindu Business, 2026-12-08",
+      "url": "https://www.thehindu.com/business/spicejet-given-some-time-to-reorganise-operations-amid-cash-crunch-union-minister-naidu/article71792785.ece"
+    },
+    {
+      "category": "Telangana",
+      "icon": "📰",
+      "title": "Telangana attracts proposals worth ₹5.75 lakh crore in two days",
+      "text": "Chief Minister A. Revanth Reddy continued his series of meetings with industrialists and prospective investors",
+      "source": "The Hindu Telangana, 2026-12-08",
+      "url": "https://www.thehindu.com/news/national/telangana/telangana-attracts-287-lakh-crore-investment-proposals-from-53-companies-largest-share-from-data-centre-infra/article71790518.ece"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "How many years were mentioned in the story “Centre working to ensure mine operated entirely by women, says Union Minister Kishan Reddy”?",
+      "a": "3 years"
+    },
+    {
+      "q": "How many years were mentioned in the story “Controversial laws: Karnataka govt. weighs changes amid possible backlash from BJP”?",
+      "a": "13 years"
+    },
+    {
+      "q": "According to the report “Tata Steel to launch over ₹16,000 crore open offer for APL Apollo in January”, what amount was reported?",
+      "a": "16,000 crore"
+    },
+    {
+      "q": "According to the report “SpiceJet given ‘some time’ to reorganise operations amid cash crunch: Union Minister Naidu”, what monetary figure was mentioned?",
+      "a": "₹692.77 crore"
+    },
+    {
+      "q": "According to the report “Telangana attracts proposals worth ₹5.75 lakh crore in two days”, what monetary figure was mentioned?",
+      "a": "₹5.75 lakh crore"
+    }
+  ]
+}

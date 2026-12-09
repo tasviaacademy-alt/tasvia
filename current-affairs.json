@@ -1,69 +1,69 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "month": "December 2026",
   "title": "Daily Current Affairs",
   "items": [
     {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "Centre working to ensure mine operated entirely by women, says Union Minister Kishan Reddy",
+      "text": "Centre plans a mine operated entirely by women within 2–3 years as Kishan Reddy highlights women’s night-shift work and leadership in mining.",
+      "source": "The Hindu National, 2026-12-09",
+      "url": "https://www.thehindu.com/news/national/centre-working-to-ensure-mine-operated-entirely-by-women-says-union-minister-kishan-reddy/article71790691.ece"
+    },
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "Controversial laws: Karnataka govt. weighs changes amid possible backlash from BJP",
+      "text": "The government is likely to cite the prevailing drought conditions to amend the legislation to enable farmers to sell their oxen or bullocks that are older than 13 years",
+      "source": "The Hindu National, 2026-12-09",
+      "url": "https://www.thehindu.com/news/national/karnataka/controversial-laws-karnataka-govt-weighs-changes-amid-possible-backlash-from-bjp/article71792367.ece"
+    },
+    {
       "category": "Economy",
       "icon": "💹",
-      "title": "Sensex, Nifty rise for third straight day on firm Asian market cues, lower crude oil prices",
-      "text": "The 30-share BSE Sensex, which opened on a weak note, rebounded to gain 144.71 points, or 0.17%, to 84,622.84 in opening trade",
+      "title": "Tata Steel to launch over ₹16,000 crore open offer for APL Apollo in January",
+      "text": "The company has fixed the offer price at ₹2,301.40 per share, representing a premium of around 47% over APL Apollo Tubes' current market price of ₹1,567 per share",
       "source": "The Hindu Business, 2026-12-08",
-      "url": "https://www.thehindu.com/business/markets/sensex-nifty-rise-for-third-straight-day-on-firm-asian-market-cues-lower-crude-oil-prices/article71790135.ece"
+      "url": "https://www.thehindu.com/business/tata-steel-to-launch-over-16000-crore-open-offer-for-apl-apollo-in-january/article71792846.ece"
     },
     {
-      "category": "India",
-      "icon": "🇮🇳",
-      "title": "India-Canada trade deal uncertain days ahead of Modi visit, but signing ‘99%’ likely",
-      "text": "PM Modi is set to visit Canada on December 11-12; officials said negotiations are still under way, with a signing possible only once all issues have been settled",
-      "source": "The Hindu National, 2026-12-08",
-      "url": "https://www.thehindu.com/news/national/india-canada-trade-deal-uncertain-days-ahead-of-modi-visit-but-signing-99-likely/article71790063.ece"
+      "category": "Economy",
+      "icon": "💹",
+      "title": "SpiceJet given ‘some time’ to reorganise operations amid cash crunch: Union Minister Naidu",
+      "text": "The budget airline, which has temporarily suspended scheduled flights till December 10, reported a consolidated loss of ₹692.77 crore and ₹1,809.97 crore for the quarter and year ended March 31, 2026, respectively",
+      "source": "The Hindu Business, 2026-12-08",
+      "url": "https://www.thehindu.com/business/spicejet-given-some-time-to-reorganise-operations-amid-cash-crunch-union-minister-naidu/article71792785.ece"
     },
     {
-      "category": "India",
-      "icon": "🇮🇳",
-      "title": "WhatsApp ‘digital arrest’ scam: Fraudsters posing as CBI officials dupe Keralam doctor of ₹1.5 crore",
-      "text": "Scammers sent messages and made calls to the doctor’s WhatsApp number telling the complainant that a bank account had been opened in the person’s name in Mumbai and was being used for fraudulent activities. Callers claimed that a CBI officer would arrest the doctor in connection with the case",
-      "source": "The Hindu National, 2026-12-08",
-      "url": "https://www.thehindu.com/news/national/kerala/whatsapp-digital-arrest-scam-fraudsters-posing-as-cbi-officials-dupe-keralam-doctor-of-15-crore/article71790050.ece"
-    },
-    {
-      "category": "World",
-      "icon": "🌐",
-      "title": "Trump plans to use money from TikTok settlement to fund giant arch",
-      "text": "Two lawmakers had raised questions last week about a mysterious $345 million donation made to the agency responsible for managing America's national parks, which oversees the President's construction projects.",
-      "source": "The Hindu International, 2026-12-08",
-      "url": "https://www.thehindu.com/news/international/trump-plans-to-use-money-from-tiktok-settlement-to-fund-giant-arch/article71789057.ece"
-    },
-    {
-      "category": "World",
-      "icon": "🌐",
-      "title": "A 17-year-old indicted on murder charges over Chinese chef’s death by assault in NYC subway",
-      "text": "The accused youths were 17, 15 and 12 when the attack happened. Under state law, only the 17 year old can be tried in adult court",
-      "source": "The Hindu International, 2026-12-08",
-      "url": "https://www.thehindu.com/news/international/a-17-year-old-is-indicted-on-murder-charges-in-the-chinese-chefs-nyc-subway-beating-death/article71789600.ece"
+      "category": "Telangana",
+      "icon": "📰",
+      "title": "Telangana attracts proposals worth ₹5.75 lakh crore in two days",
+      "text": "Chief Minister A. Revanth Reddy continued his series of meetings with industrialists and prospective investors",
+      "source": "The Hindu Telangana, 2026-12-08",
+      "url": "https://www.thehindu.com/news/national/telangana/telangana-attracts-287-lakh-crore-investment-proposals-from-53-companies-largest-share-from-data-centre-infra/article71790518.ece"
     }
   ],
   "quiz": [
     {
-      "q": "What percentage was reported in the story “Sensex, Nifty rise for third straight day on firm Asian market cues, lower crude oil prices”?",
-      "a": "0.17%"
+      "q": "How many years were mentioned in the story “Centre working to ensure mine operated entirely by women, says Union Minister Kishan Reddy”?",
+      "a": "3 years"
     },
     {
-      "q": "What percentage was reported in the story “India-Canada trade deal uncertain days ahead of Modi visit, but signing ‘99%’ likely”?",
-      "a": "99%"
+      "q": "How many years were mentioned in the story “Controversial laws: Karnataka govt. weighs changes amid possible backlash from BJP”?",
+      "a": "13 years"
     },
     {
-      "q": "In which city or place did the reported event take place?",
-      "a": "Mumbai"
+      "q": "According to the report “Tata Steel to launch over ₹16,000 crore open offer for APL Apollo in January”, what amount was reported?",
+      "a": "16,000 crore"
     },
     {
-      "q": "According to the report “Trump plans to use money from TikTok settlement to fund giant arch”, what monetary figure was mentioned?",
-      "a": "$345 million"
+      "q": "According to the report “SpiceJet given ‘some time’ to reorganise operations amid cash crunch: Union Minister Naidu”, what monetary figure was mentioned?",
+      "a": "₹692.77 crore"
     },
     {
-      "q": "How many year were mentioned in the story “A 17-year-old indicted on murder charges over Chinese chef’s death by assault in NYC subway”?",
-      "a": "17 year"
+      "q": "According to the report “Telangana attracts proposals worth ₹5.75 lakh crore in two days”, what monetary figure was mentioned?",
+      "a": "₹5.75 lakh crore"
     }
   ]
 }
