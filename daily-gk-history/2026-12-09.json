@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "date": "2026-12-09",
+  "title": "Daily General Knowledge",
+  "questions": [
+    {
+      "id": "static-first-pm",
+      "category": "Indian History",
+      "q": "Who was the first Prime Minister of independent India?",
+      "a": "Jawaharlal Nehru.",
+      "options": [
+        "Dr. Rajendra Prasad.",
+        "Lal Bahadur Shastri.",
+        "Sardar Vallabhbhai Patel.",
+        "Jawaharlal Nehru."
+      ]
+    },
+    {
+      "id": "static-economics-currency",
+      "category": "Economics",
+      "q": "What is the currency of India?",
+      "a": "The Indian rupee.",
+      "options": [
+        "The Sri Lankan rupee.",
+        "The Nepalese rupee.",
+        "The Bangladeshi taka.",
+        "The Indian rupee."
+      ]
+    },
+    {
+      "id": "static-computer-keyboard",
+      "category": "Computer Basics",
+      "q": "Which device is commonly used to type text into a computer?",
+      "a": "Keyboard.",
+      "options": [
+        "Speaker.",
+        "Keyboard.",
+        "Monitor.",
+        "Printer."
+      ]
+    },
+    {
+      "id": "static-renewable-energy",
+      "category": "Environment",
+      "q": "Which energy source uses sunlight to generate electricity?",
+      "a": "Solar energy.",
+      "options": [
+        "Hydropower.",
+        "Geothermal energy.",
+        "Solar energy.",
+        "Wind energy."
+      ]
+    },
+    {
+      "id": "static-telangana-capital",
+      "category": "Indian Geography",
+      "q": "What is the capital of Telangana?",
+      "a": "Hyderabad.",
+      "options": [
+        "Karimnagar.",
+        "Nizamabad.",
+        "Hyderabad.",
+        "Warangal."
+      ]
+    }
+  ]
+}

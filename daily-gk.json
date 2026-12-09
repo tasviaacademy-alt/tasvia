@@ -1,66 +1,66 @@
 {
   "schemaVersion": 3,
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "title": "Daily General Knowledge",
   "questions": [
     {
-      "id": "static-science-gravity",
-      "category": "Science",
-      "q": "Which force pulls objects towards Earth?",
-      "a": "Gravity.",
-      "options": [
-        "Magnetism.",
-        "Friction.",
-        "Buoyancy.",
-        "Gravity."
-      ]
-    },
-    {
-      "id": "static-dandi-march",
+      "id": "static-first-pm",
       "category": "Indian History",
-      "q": "Who led the Dandi March in 1930?",
-      "a": "Mahatma Gandhi.",
+      "q": "Who was the first Prime Minister of independent India?",
+      "a": "Jawaharlal Nehru.",
       "options": [
-        "Jawaharlal Nehru.",
-        "Mahatma Gandhi.",
+        "Dr. Rajendra Prasad.",
+        "Lal Bahadur Shastri.",
         "Sardar Vallabhbhai Patel.",
-        "Subhas Chandra Bose."
+        "Jawaharlal Nehru."
       ]
     },
     {
-      "id": "otq-brain-teasers-2310",
-      "category": "brain-teasers",
-      "q": "There is a branch with 10 birds on it. I shot 2 of them and then 1 more. How many birds are left on the branch?",
-      "a": "0",
+      "id": "static-economics-currency",
+      "category": "Economics",
+      "q": "What is the currency of India?",
+      "a": "The Indian rupee.",
       "options": [
-        "0",
-        "1",
-        "3",
-        "2"
+        "The Sri Lankan rupee.",
+        "The Nepalese rupee.",
+        "The Bangladeshi taka.",
+        "The Indian rupee."
       ]
     },
     {
-      "id": "static-india-national-song",
-      "category": "National Symbols",
-      "q": "Who wrote India's national song, Vande Mataram?",
-      "a": "Bankim Chandra Chattopadhyay.",
+      "id": "static-computer-keyboard",
+      "category": "Computer Basics",
+      "q": "Which device is commonly used to type text into a computer?",
+      "a": "Keyboard.",
       "options": [
-        "Mahatma Gandhi.",
-        "Rabindranath Tagore.",
-        "Bankim Chandra Chattopadhyay.",
-        "Sarojini Naidu."
+        "Speaker.",
+        "Keyboard.",
+        "Monitor.",
+        "Printer."
       ]
     },
     {
-      "id": "static-india-parliament-lower-house",
-      "category": "Indian Polity",
-      "q": "Which is the lower house of the Parliament of India?",
-      "a": "Lok Sabha.",
+      "id": "static-renewable-energy",
+      "category": "Environment",
+      "q": "Which energy source uses sunlight to generate electricity?",
+      "a": "Solar energy.",
       "options": [
-        "Supreme Court.",
-        "Rajya Sabha.",
-        "Vidhan Parishad.",
-        "Lok Sabha."
+        "Hydropower.",
+        "Geothermal energy.",
+        "Solar energy.",
+        "Wind energy."
+      ]
+    },
+    {
+      "id": "static-telangana-capital",
+      "category": "Indian Geography",
+      "q": "What is the capital of Telangana?",
+      "a": "Hyderabad.",
+      "options": [
+        "Karimnagar.",
+        "Nizamabad.",
+        "Hyderabad.",
+        "Warangal."
       ]
     }
   ]
