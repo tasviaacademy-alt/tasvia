@@ -1,8 +1,15 @@
 {
-  "updatedAt": "2026-12-09T07:46:00.269383+00:00",
-  "updatedDateIST": "09 Dec 2026, 01:16 PM IST",
+  "updatedAt": "2026-12-10T11:22:41.176132+00:00",
+  "updatedDateIST": "10 Dec 2026, 04:52 PM IST",
   "feed": "Google News RSS; multiple Nizamabad and nearby-town queries",
   "items": [
+    {
+      "title": "NIZAMABAD - 10-12-2026 - Mana Telangana Epaper",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOa1piNGp1NU5PbUdHWHF0TjY5WnBsQndLcnFPbnpoTTVXd3Q2c1VSb0ROX29iU0NJNUZGOGRkVVhpVnl3TnA5ZkVIT0dTZmRPdnIzVDM0V3pwQzdsNG8xR3BtMkpLLTlXWjhSaFNoRGphNlFadnpGWGVpUFdqY2Nmb2lXdC0?oc=5",
+      "source": "Mana Telangana Epaper",
+      "publishedAt": "2026-12-09T18:52:36+00:00",
+      "publishedLabel": "10 Dec 2026, 12:22 AM IST"
+    },
     {
       "title": "WCD&SC Nizamabad Recruitment 2026: 19 Posts, Apply Offline - FreeJobAlert.Com",
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOc2VpSWNodGpHM2lDa24tbjJtTk1ZZWswbTlYRnYtYk1wYmNJNmJZUnItcDJtUXprUnVjLThDSEk1Z3hkZ01hTy1yWUpBZ214X21lMUZjVEExOVdCTmJSd0tNa1hCd09JQ0ttWmkxZC1UR2phelJaSW1hTldGMmZtZG03U1FrX19LNlpvRVQxbEMwT01PbGttVEt6cmhnWmFvNGNRVExTNA?oc=5",
@@ -16,13 +23,6 @@
       "source": "The Hans India",
       "publishedAt": "2026-12-08T23:23:14+00:00",
       "publishedLabel": "09 Dec 2026, 04:53 AM IST"
-    },
-    {
-      "title": "NIZAMABAD - 09-12-2026 - Mana Telangana Epaper",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBBR21IN3R0emNSTTl3UGprZ3NRbF9yLVUxakFEcnY4eGpSTGF1Sl9MdWtUa0dPbE0wVUwwWXZHdDBSMnpwcHVqbVlqRllVNzFtN3JFV0lB?oc=5",
-      "source": "Mana Telangana Epaper",
-      "publishedAt": "2026-12-08T18:52:36+00:00",
-      "publishedLabel": "09 Dec 2026, 12:22 AM IST"
     },
     {
       "title": "Nizamabad Rapid Response Team Set Up for Nipah Surveillance - urbanacres.in",
@@ -86,27 +86,6 @@
       "source": "Munsif News 24x7",
       "publishedAt": "2026-12-07T12:27:28+00:00",
       "publishedLabel": "07 Dec 2026, 05:57 PM IST"
-    },
-    {
-      "title": "Infant sales raise concern in Nizamabad’s Navipet - Hyderabad Mail",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOVmNEdmtDbDhFS2pLOHBORkppS0lqM1NyMEQ4a1FsRkx5YXlVNDVqMjJMSWxOM0d2VHI0NV9yNWJhZWdxdThYNFRiOXJpeXc4YUU2QnRqNjBUYl9uODFmYV9yOWlOSHdWWHZZVE9lU3NOMmtFUHdqQUphcFBIWlpwTQ?oc=5",
-      "source": "Hyderabad Mail",
-      "publishedAt": "2026-12-07T09:35:56+00:00",
-      "publishedLabel": "07 Dec 2026, 03:05 PM IST"
-    },
-    {
-      "title": "Delimitation Raises Hopes Of Additional Constituencies In Nizamabad District - Deccan Chronicle",
-      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPek9URWY4SUFzeHJQbXo2cDd4TG53TWRmbjVSRmlUZVYtZFpJcjgySzd3V29zaXp3OVREZGE1NmYzWk50dVhkbFpZVW4tMDRPQzNGM0JHZFR3ZEFFNDQ0ODlLV0N4QmZXQnM5VEhCamZyWFVlRWo3aGQtT0E3SkJWT0lvOUVmTkt1d3FrYkd2UkNJNWJ1X1pjMnVxOGdycFdoaGtuRUkxb2IxbV9mV2RqVTdjSTZpRHd1N2pfV1BYaFVuVDhFRTZ1d3N2NlFXNk52REZweUxlYjgzSU1FQkNv0gHfAUFVX3lxTE96T1RFZjhJQXN4clBtejZwN3hMbndNZGZuNVJGaVRlVi1kWklyODJLN3dXb3Npenc5VERkYTU2ZjNaTnR1WGRsWllVbi0wNE9DM0YzQkdkVHdkQUU0NDQ4OUtXQ3hCZldCczlUSEJqZnJYVWVFajdoZC1PQTdKQlZPSW85RWZOS3V3cWtiR3ZSQ0k1YnVfWmMydXE4Z3JwV2hoa25FSTFvYjFtX2ZXZGpVN2NJNmlEd3U3al9XUFhoVW5UOEVFNnV3c3Y2UVc2TnZERnB5TGViODNJTUVCQ28?oc=5",
-      "source": "Deccan Chronicle",
-      "publishedAt": "2026-12-06T17:14:23+00:00",
-      "publishedLabel": "06 Dec 2026, 10:44 PM IST"
-    },
-    {
-      "title": "Nizamabad Collector Directs Officials to Ensure Foolproof Arrangements for Khelo India Events - Munsif News 24x7",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE51VlVsbkgxVHdHekRuYzFhT2Y2ZjJFOXZ0NzV2ZnhuVGVJaVE2OE4xRE04VVhvLVRwTkJKU1N5MFZTcFBYLWZld2hCdmlXa0pURHdjOFB4Z3BvYl9UVFBMQk9FSllxMEJFcWFuSUM4bkJBS2UyTklQeHgxczE?oc=5",
-      "source": "Munsif News 24x7",
-      "publishedAt": "2026-12-06T11:21:01+00:00",
-      "publishedLabel": "06 Dec 2026, 04:51 PM IST"
     }
   ]
 }
