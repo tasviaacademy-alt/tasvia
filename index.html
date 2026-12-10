@@ -121,6 +121,14 @@ nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);bord
 nav .in{display:grid;grid-template-columns:repeat(5,1fr);max-width:760px;margin:0 auto}
 nav button{border:0;background:none;padding:10px 2px 12px;font-size:.8rem;font-weight:600;color:var(--muted);position:relative}
 nav button svg{display:block;margin:0 auto 2px;width:22px;height:22px}
+.dashboard-icon svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dashboard-tile{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.dashboard-tile:hover,.dashboard-tile:focus-visible{transform:translateY(-2px);border-color:rgba(217,164,65,.7);box-shadow:0 7px 18px rgba(11,36,85,.09)}
+.dashboard-tile:active{transform:scale(.985)}
+.dashboard-tile:hover .dashboard-icon{transform:translateY(-1px);box-shadow:inset 0 0 0 1px rgba(217,164,65,.45),0 5px 12px rgba(7,28,66,.2)}
+nav button svg,.menu .ic svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;transition:color .18s ease,transform .18s ease}
+nav button.on svg{transform:translateY(-1px)}
+@media(prefers-reduced-motion:reduce){.dashboard-tile,.dashboard-icon,nav button svg{transition:none!important}}
 nav button.on{color:var(--gold)!important}
 nav button.on::before{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--gold)}
 
@@ -337,7 +345,7 @@ input:focus,select:focus,textarea:focus{border-color:#9DAAC1!important;box-shado
 .dashboard-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .dashboard-tile{min-width:0;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:13px 12px;box-shadow:0 3px 12px rgba(20,32,51,.045);display:flex;flex-direction:column;align-items:flex-start;gap:5px;color:var(--ink);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
 .dashboard-tile:hover{transform:translateY(-2px);border-color:rgba(201,154,61,.7);box-shadow:0 9px 20px rgba(20,32,51,.09)}
-.dashboard-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#071C42,#10336E);color:#F1D28D;font-size:1.05rem;font-weight:800;box-shadow:inset 0 0 0 1px rgba(217,174,89,.22)}
+.dashboard-icon{width:38px;height:38px;flex:0 0 38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#071C42,#10336E);color:#F1D28D;box-shadow:inset 0 0 0 1px rgba(217,164,65,.28),0 3px 8px rgba(7,28,66,.12);transition:transform .18s ease,box-shadow .18s ease;font-weight:800;box-shadow:inset 0 0 0 1px rgba(217,174,89,.22)}
 .dashboard-tile strong{font-size:.83rem;line-height:1.2}
 .dashboard-tile small{color:var(--muted);font-size:.69rem;line-height:1.3}
 .attendance-section{margin-top:16px;margin-bottom:8px}
@@ -1651,15 +1659,15 @@ function vToday(){
   if(UI.seg==="students" && UI.dashboardHome){
     h+=`<section class="dashboard-section"><div class="dashboard-section-head"><div><h3>Quick access</h3><span>Open the most-used TASVIA modules instantly.</span></div></div>
       <div class="dashboard-tiles">
-        <button class="dashboard-tile" data-act="seg" data-k="students"><span class="dashboard-icon">✓</span><strong>Attendance</strong><small>Mark today's attendance</small></button>
-        <button class="dashboard-tile" data-act="tab" data-k="students"><span class="dashboard-icon">👨‍🎓</span><strong>Students</strong><small>Student list & profiles</small></button>
-        <button class="dashboard-tile" data-act="seg" data-k="homework"><span class="dashboard-icon">📚</span><strong>Homework</strong><small>Add & send homework</small></button>
-        <button class="dashboard-tile" data-act="tab" data-k="tests"><span class="dashboard-icon">📝</span><strong>Tests & Marks</strong><small>Tests, marks & reports</small></button>
-        ${admin?`<button class="dashboard-tile" data-act="tab" data-k="fees"><span class="dashboard-icon">₹</span><strong>Fees</strong><small>Payments & pending fees</small></button>
-        <button class="dashboard-tile" data-act="more" data-k="staff"><span class="dashboard-icon">👩‍🏫</span><strong>Staff</strong><small>Attendance & salaries</small></button>
-        <button class="dashboard-tile" data-act="more" data-k="money"><span class="dashboard-icon">📊</span><strong>Expenses</strong><small>Spending & profit</small></button>`:""}
-        <button class="dashboard-tile" data-act="more" data-k="parents"><span class="dashboard-icon">👪</span><strong>Parent Links</strong><small>Share private parent pages</small></button>
-        <button class="dashboard-tile" data-act="more" data-k="alerts"><span class="dashboard-icon">🔔</span><strong>Alerts</strong><small>Sounds & notifications</small></button>
+        <button class="dashboard-tile" data-act="seg" data-k="students"><span class="dashboard-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><strong>Attendance</strong><small>Mark today's attendance</small></button>
+        <button class="dashboard-tile" data-act="tab" data-k="students"><span class="dashboard-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20v-1.5a6 6 0 0 1 12 0V20M16 5.5l5 2.5-5 2.5-5-2.5 5-2.5ZM18 12v3"/></svg></span><strong>Students</strong><small>Student list & profiles</small></button>
+        <button class="dashboard-tile" data-act="seg" data-k="homework"><span class="dashboard-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5ZM4 5.5V21M8 7h8M8 11h8"/></svg></span><strong>Homework</strong><small>Add & send homework</small></button>
+        <button class="dashboard-tile" data-act="tab" data-k="tests"><span class="dashboard-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM15 3v5h4M9 13h6M9 17h6"/></svg></span><strong>Tests & Marks</strong><small>Tests, marks & reports</small></button>
+        ${admin?`<button class="dashboard-tile" data-act="tab" data-k="fees"><span class="dashboard-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4h12M6 8h12M8 4c5 0 7 2 7 5s-2 5-7 5l9 6"/></svg></span><strong>Fees</strong><small>Payments & pending fees</small></button>
+        <button class="dashboard-tile" data-act="more" data-k="staff"><span class="dashboard-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M17 8h4M19 6v4M17 14a4 4 0 0 1 4 4v2"/></svg></span><strong>Staff</strong><small>Attendance & salaries</small></button>
+        <button class="dashboard-tile" data-act="more" data-k="money"><span class="dashboard-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V11h4v9M10 20V4h4v16M16 20v-7h4v7M2 20h20"/></svg></span><strong>Expenses</strong><small>Spending & profit</small></button>`:""}
+        <button class="dashboard-tile" data-act="more" data-k="parents"><span class="dashboard-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 15a4 4 0 0 1 5 4v1"/></svg></span><strong>Parent Links</strong><small>Share private parent pages</small></button>
+        <button class="dashboard-tile" data-act="more" data-k="alerts"><span class="dashboard-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10 21h4"/></svg></span><strong>Alerts</strong><small>Sounds & notifications</small></button>
       </div>
     </section>`;
     h+=`<div class="dashboard-section attendance-section"><div class="dashboard-section-head"><div><h3>Today's attendance</h3><span>${nm?`${nm} student${nm===1?"":"s"} still need marking.`:"All students are marked for today."}</span></div></div></div>`;
