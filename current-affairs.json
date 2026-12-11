@@ -1,69 +1,69 @@
 {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "month": "December 2026",
   "title": "Daily Current Affairs",
   "items": [
     {
       "category": "Economy",
       "icon": "💹",
-      "title": "What is the Sagarmala scheme all about? | Explainer",
-      "text": "Sagarmala 1.0 has undertaken 845 projects, totalling ₹6.06 lakh crore; 315 projects worth ₹1.57 lakh crore have been completed, 210 are under implementation, and 320 are in planning stage",
-      "source": "The Hindu Business, 2026-12-10",
-      "url": "https://www.thehindu.com/news/national/what-is-the-sagarmala-scheme-all-about-explainer/article71798706.ece"
+      "title": "Tata Sons submits listing plan schedule to RBI, says will comply with directive in 180 days post AGM nod",
+      "text": "The company said the resolution of the board approving the implementation plan and its submission to RBI are subject to the outcome of the suit pending before the Bombay High Court, and approval of its shareholders in the Annual General Meeting (AGM)",
+      "source": "The Hindu Business, 2026-12-11",
+      "url": "https://www.thehindu.com/business/Industry/tata-sons-submits-listing-plan-schedule-to-rbisays-to-comply-with-directive-in-180-days-post-agm-nod/article71803409.ece"
     },
     {
       "category": "India",
       "icon": "🇮🇳",
-      "title": "Telangana High Court imposes ₹1 lakh costs on PIL petitioner",
-      "text": "Science For All The weekly newsletter from science writers takes the jargon out of science and puts the fun in!",
-      "source": "The Hindu National, 2026-12-10",
-      "url": "https://www.thehindu.com/news/national/telangana/telangana-high-court-imposes-1-lakh-costs-on-pil-petitioner/article71796483.ece"
+      "title": "Keralam High Court seeks State’s response to plea against closure of co-operative bank corruption case",
+      "text": "Petitioner alleges that the Muvattupuzha Special Court ignored 10 points identified for further investigation into the alleged ₹3.5-crore irregularity",
+      "source": "The Hindu National, 2026-12-11",
+      "url": "https://www.thehindu.com/news/national/kerala/keralam-high-court-seeks-states-response-to-plea-against-closure-of-co-operative-bank-corruption-case/article71802960.ece"
     },
     {
       "category": "India",
       "icon": "🇮🇳",
-      "title": "What is India’s fifth-generation fighter aircraft project, and what is its timeline? | Explained",
-      "text": "This is the first time a private-sector-led consortium has been selected to develop prototypes of an Indian fighter aircraft; prototypes must undergo 1,800 test flights within 7 years; production is slated to begin by 2035",
-      "source": "The Hindu National, 2026-12-10",
-      "url": "https://www.thehindu.com/news/national/what-is-indias-fifth-generation-fighter-aircraft-project-and-what-is-its-timeline-explained/article71794354.ece"
-    },
-    {
-      "category": "Economy",
-      "icon": "💹",
-      "title": "BSE suspends trading in shares of cash-strapped SpiceJet",
-      "text": "BSE suspends SpiceJet trading after filing delays amid a ₹1,843 crore FY26 loss and ongoing revival efforts.",
-      "source": "The Hindu Business, 2026-12-10",
-      "url": "https://www.thehindu.com/business/Industry/bse-suspends-trading-in-shares-of-cash-strapped-spicejet/article71798395.ece"
+      "title": "Keralam CM promises special recruitment drive to address SC/ST quota shortfall",
+      "text": "V.D. Satheesan announces ₹1,000-crore housing schemes and promises measures to eliminate landlessness and homelessness among SC and ST communities",
+      "source": "The Hindu National, 2026-12-11",
+      "url": "https://www.thehindu.com/news/national/kerala/kerala-cm-promises-special-recruitment-drive-to-address-scst-quota-shortfall/article71803038.ece"
     },
     {
       "category": "World",
       "icon": "🌐",
-      "title": "Bangladesh seeks new Ganga Water Treaty with guarantee clause from 1977 pact",
-      "text": "The 1977 pact provided a “guarantee to Bangladesh of 80% of its share for each 10-day period”; Bangladesh Water Minister says this is needed to prevent Dhaka’s deprivation of fair share; India finds guarantee clause demand “unfeasible and regressive”",
-      "source": "The Hindu International, 2026-12-10",
-      "url": "https://www.thehindu.com/news/international/bangladesh-proposes-new-ganges-water-pact-seeks-guarantee-clause-to-prevent-deprivation/article71795069.ece"
+      "title": "Maldives hit by cyclone for first time in 150 years",
+      "text": "Cyclone Kaani entered the archipelago after midnight, as President Mohamed Muizzu declared a national state of disaster and about 5,000 residents were evacuated",
+      "source": "The Hindu International, 2026-12-11",
+      "url": "https://www.thehindu.com/news/international/maldives-hit-by-cyclone-for-first-time-in-150-years/article71802911.ece"
+    },
+    {
+      "category": "World",
+      "icon": "🌐",
+      "title": "PM Modi four-nation tour LIVE: Modi visits Canada with a free trade deal in sight 2 years after diplomatic expulsions",
+      "text": "During the eight-day tour, the Prime Minister will attend the G20 Summit in the U.S., hold bilateral meetings with his counterparts in the Czech Republic and Canada, and meet the European Union leadership in Belgium",
+      "source": "The Hindu International, 2026-12-11",
+      "url": "https://www.thehindu.com/news/international/pm-nanrendra-modi-four-nation-tour-canada-mark-carney-czech-republic-prague-us-belgium-live-updates-december-11-2026/article71802979.ece"
     }
   ],
   "quiz": [
     {
-      "q": "According to the report “What is the Sagarmala scheme all about? | Explainer”, what monetary figure was mentioned?",
-      "a": "₹6.06 lakh crore"
+      "q": "How many days were mentioned in the story “Tata Sons submits listing plan schedule to RBI, says will comply with directive in 180 days post…”?",
+      "a": "180 days"
     },
     {
-      "q": "According to the report “Telangana High Court imposes ₹1 lakh costs on PIL petitioner”, what monetary figure was mentioned?",
-      "a": "₹1 lakh"
+      "q": "According to the report “Keralam High Court seeks State’s response to plea against closure of co-operative bank…”, what monetary figure was mentioned?",
+      "a": "₹3.5"
     },
     {
-      "q": "How many years were mentioned in the story “What is India’s fifth-generation fighter aircraft project, and what is its timeline? | Explained”?",
-      "a": "7 years"
+      "q": "According to the report “Keralam CM promises special recruitment drive to address SC/ST quota shortfall”, what monetary figure was mentioned?",
+      "a": "₹1,000"
     },
     {
-      "q": "According to the report “BSE suspends trading in shares of cash-strapped SpiceJet”, what monetary figure was mentioned?",
-      "a": "₹1,843 crore"
+      "q": "How many years were mentioned in the story “Maldives hit by cyclone for first time in 150 years”?",
+      "a": "150 years"
     },
     {
-      "q": "What percentage was reported in the story “Bangladesh seeks new Ganga Water Treaty with guarantee clause from 1977 pact”?",
-      "a": "80%"
+      "q": "How many years were mentioned in the story “PM Modi four-nation tour LIVE: Modi visits Canada with a free trade deal in sight 2 years after…”?",
+      "a": "2 years"
     }
   ]
 }
