@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "date": "2026-12-11",
+  "title": "Daily General Knowledge",
+  "questions": [
+    {
+      "id": "static-gk-computer-keyboard",
+      "category": "Computers",
+      "q": "Which device is mainly used to type text into a computer?",
+      "a": "Keyboard.",
+      "options": [
+        "Monitor.",
+        "Printer.",
+        "Speaker.",
+        "Keyboard."
+      ]
+    },
+    {
+      "id": "static-world-largest-continent",
+      "category": "World Geography",
+      "q": "Which is the largest continent by area?",
+      "a": "Asia.",
+      "options": [
+        "Africa.",
+        "Australia.",
+        "Europe.",
+        "Asia."
+      ]
+    },
+    {
+      "id": "static-first-president",
+      "category": "Indian History",
+      "q": "Who was the first President of India?",
+      "a": "Dr. Rajendra Prasad.",
+      "options": [
+        "Dr. Sarvepalli Radhakrishnan.",
+        "Dr. Rajendra Prasad.",
+        "V. V. Giri.",
+        "Dr. Zakir Husain."
+      ]
+    },
+    {
+      "id": "static-computer-cpu",
+      "category": "Computer Basics",
+      "q": "What does CPU stand for?",
+      "a": "Central Processing Unit.",
+      "options": [
+        "Random Access Memory.",
+        "Graphics Processing Unit.",
+        "Arithmetic Logic Unit.",
+        "Central Processing Unit."
+      ]
+    },
+    {
+      "id": "static-gk-closest-planet-sun",
+      "category": "Astronomy",
+      "q": "Which planet is closest to the Sun?",
+      "a": "Mercury.",
+      "options": [
+        "Venus.",
+        "Mercury.",
+        "Mars.",
+        "Earth."
+      ]
+    }
+  ]
+}
