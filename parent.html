@@ -1770,7 +1770,9 @@ document.body.innerHTML=
     var amount=(Number(p.a)||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
     var navy=[11,36,85],gold=[242,172,16],ink=[31,41,55],muted=[100,116,139],line=[218,225,234];
     doc.setProperties({title:"TASVIA Academy Fee Receipt - "+receipt,subject:"Recorded student fee payment",author:"TASVIA Academy"});
+    /* Keep the PDF on A4 paper, but scale the complete receipt to A5 (half-A4) and center it for easy cutting. */
     doc.setFillColor(248,250,253);doc.rect(0,0,210,297,"F");
+    doc.internal.write("q\\n0.70710678 0 0 0.70710678 87 123 cm\\n");
     doc.setFillColor(255,255,255);doc.roundedRect(12,12,186,273,3,3,"F");
     doc.setFillColor.apply(doc,navy);doc.roundedRect(12,12,186,43,3,3,"F");doc.rect(12,42,186,13,"F");
     doc.setDrawColor.apply(doc,gold);doc.setLineWidth(1.4);doc.line(12,55,198,55);
@@ -1822,6 +1824,7 @@ document.body.innerHTML=
     doc.setTextColor.apply(doc,navy);doc.setFont("helvetica","bold");doc.setFontSize(7.5);doc.text("OFFICIAL SEAL / STAMP",157,271,{align:"center"});
     doc.setTextColor.apply(doc,muted);doc.setFont("helvetica","normal");doc.setFontSize(7);
     doc.text("This computer-generated receipt confirms the payment recorded in the TASVIA Academy fee ledger.",105,293,{align:"center"});
+    doc.internal.write("Q\\n");
     return {doc:doc,name:receipt+".pdf"};
   }
   window.__tasviaDownloadReceipt=function(index){
