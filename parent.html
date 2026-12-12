@@ -1781,7 +1781,13 @@ document.body.innerHTML=
     try{
       var logo=document.getElementById("tasviaReceiptLogo");
       if(logo&&logo.complete&&logo.naturalWidth>0){
-        doc.addImage(logo,"PNG",17,20,23,21.4,undefined,"FAST");logoAdded=true;
+        var logoCanvas=document.createElement("canvas");
+        logoCanvas.width=logo.naturalWidth;logoCanvas.height=logo.naturalHeight;
+        var logoContext=logoCanvas.getContext("2d");
+        logoContext.drawImage(logo,0,0);
+        var logoPng=logoCanvas.toDataURL("image/png");
+        doc.addImage(logoPng,"PNG",17,20,23,21.4,undefined,"FAST");
+        logoAdded=true;
       }
     }catch(logoError){console.warn("TASVIA official receipt logo unavailable",logoError);}
     if(!logoAdded){doc.setTextColor.apply(doc,navy);doc.setFont("helvetica","bold");doc.setFontSize(15);doc.text("T",29,37,{align:"center"});}
