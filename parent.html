@@ -1763,6 +1763,21 @@ document.body.innerHTML=
   }catch(e){console.error("TASVIA parent section",e);alert("Unable to open this section. Please refresh and try again.");}
   return false;
 }
+  async function tasviaEnsureReceiptLogo(){
+    var img=document.getElementById("tasviaReceiptLogo");
+    if(!img)throw new Error("TASVIA receipt logo element missing");
+    if(!img.complete||!img.naturalWidth){
+      if(typeof img.decode==="function"){
+        await img.decode();
+      }else{
+        await new Promise(function(resolve,reject){
+          img.onload=resolve;img.onerror=function(){reject(new Error("TASVIA logo failed to load"));};
+        });
+      }
+    }
+    if(!img.naturalWidth)throw new Error("TASVIA receipt logo has no image data");
+    return img;
+  }
   function tasviaMakeReceiptDoc(p,doc){
     var data=window.__tasviaParentData||{};
     if(!doc)doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"});
@@ -1827,12 +1842,12 @@ document.body.innerHTML=
     doc.internal.write("Q\\n");
     return {doc:doc,name:receipt+".pdf"};
   }
-  window.__tasviaDownloadReceipt=function(index){
-    try{var data=window.__tasviaParentData||{},rows=Array.isArray(data.pays)?data.pays.filter(function(p){return p&&Number(p.a)>0&&p.d;}):[],p=rows[Number(index)];if(!p){alert("Payment receipt not found.");return;}if(!window.jspdf||!window.jspdf.jsPDF){alert("PDF generator is still loading. Please try again in a few seconds.");return;}var r=tasviaMakeReceiptDoc(p);r.doc.save(r.name);}
+  window.__tasviaDownloadReceipt=async function(index){
+    try{await tasviaEnsureReceiptLogo();var data=window.__tasviaParentData||{},rows=Array.isArray(data.pays)?data.pays.filter(function(p){return p&&Number(p.a)>0&&p.d;}):[],p=rows[Number(index)];if(!p){alert("Payment receipt not found.");return;}if(!window.jspdf||!window.jspdf.jsPDF){alert("PDF generator is still loading. Please try again in a few seconds.");return;}var r=tasviaMakeReceiptDoc(p);r.doc.save(r.name);}
     catch(e){console.error("Fee receipt PDF",e);alert("Unable to generate receipt. Please try again.");}
   };
-  window.__tasviaDownloadAllReceipts=function(){
-    try{var data=window.__tasviaParentData||{},rows=Array.isArray(data.pays)?data.pays.filter(function(p){return p&&Number(p.a)>0&&p.d;}):[];if(!rows.length){alert("No confirmed payment records are available.");return;}if(!window.jspdf||!window.jspdf.jsPDF){alert("PDF generator is still loading. Please try again in a few seconds.");return;}var r=tasviaMakeReceiptDoc(rows[0]),doc=r.doc;for(var i=1;i<rows.length;i++){doc.addPage();tasviaMakeReceiptDoc(rows[i],doc);}doc.save("TASVIA-Fee-Receipts.pdf");}
+  window.__tasviaDownloadAllReceipts=async function(){
+    try{await tasviaEnsureReceiptLogo();var data=window.__tasviaParentData||{},rows=Array.isArray(data.pays)?data.pays.filter(function(p){return p&&Number(p.a)>0&&p.d;}):[];if(!rows.length){alert("No confirmed payment records are available.");return;}if(!window.jspdf||!window.jspdf.jsPDF){alert("PDF generator is still loading. Please try again in a few seconds.");return;}var r=tasviaMakeReceiptDoc(rows[0]),doc=r.doc;for(var i=1;i<rows.length;i++){doc.addPage();tasviaMakeReceiptDoc(rows[i],doc);}doc.save("TASVIA-Fee-Receipts.pdf");}
     catch(e){console.error("All fee receipts PDF",e);alert("Unable to generate receipts. Please try again.");}
   };
   window.__tasviaSendFeedback=function(ev,form){
