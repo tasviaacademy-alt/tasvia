@@ -953,7 +953,7 @@ document.addEventListener("DOMContentLoaded",function(){
 </style>
 </head>
 <body>
-<header><div class="top"><div class="brand"><img class="hlogo" src="./icon-512.png" alt="">TASVIA <span>Academy</span></div><div class="langs" id="langs"></div></div><div class="kid" id="kid"></div></header>
+<img id="tasviaReceiptLogo" src="./tasvia-receipt-logo.png" alt="" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"><header><div class="top"><div class="brand"><img class="hlogo" src="./icon-512.png" alt="">TASVIA <span>Academy</span></div><div class="langs" id="langs"></div></div><div class="kid" id="kid"></div></header>
 <main id="main" aria-busy="true"><div class="center" id="msg" role="status" aria-live="polite">Loading Parent Portal…</div></main><div id="welcomeBackdrop" class="welcome-backdrop" role="dialog" aria-label="TASVIA Academy welcome">
   <div class="welcome-card">
     <div class="welcome-logo-wrap"><img class="welcome-logo" src="./icon-512.png" alt="TASVIA Academy"></div>
@@ -1776,20 +1776,14 @@ document.body.innerHTML=
     doc.setFillColor(255,255,255);doc.roundedRect(12,12,186,273,3,3,"F");
     doc.setFillColor.apply(doc,navy);doc.roundedRect(12,12,186,43,3,3,"F");doc.rect(12,42,186,13,"F");
     doc.setDrawColor.apply(doc,gold);doc.setLineWidth(1.4);doc.line(12,55,198,55);
-    doc.setFillColor(255,255,255);doc.circle(29,32,10,"F");
+    doc.setFillColor(255,255,255);doc.roundedRect(16.5,19.5,24,24,2,2,"F");
     var logoAdded=false;
     try{
-      var logoNodes=document.querySelectorAll(".hlogo,.welcome-logo"),logo=null;
-      for(var li=0;li<logoNodes.length;li++){
-        if(logoNodes[li]&&logoNodes[li].complete&&logoNodes[li].naturalWidth>0){logo=logoNodes[li];break;}
+      var logo=document.getElementById("tasviaReceiptLogo");
+      if(logo&&logo.complete&&logo.naturalWidth>0){
+        doc.addImage(logo,"PNG",17,20,23,21.4,undefined,"FAST");logoAdded=true;
       }
-      if(logo){
-        var canvas=document.createElement("canvas");canvas.width=logo.naturalWidth;canvas.height=logo.naturalHeight;
-        var ctx=canvas.getContext("2d");ctx.drawImage(logo,0,0);
-        var logoData=canvas.toDataURL("image/png");
-        doc.addImage(logoData,"PNG",19.5,22.5,19,19,undefined,"FAST");logoAdded=true;
-      }
-    }catch(logoError){console.warn("TASVIA receipt logo unavailable",logoError);}
+    }catch(logoError){console.warn("TASVIA official receipt logo unavailable",logoError);}
     if(!logoAdded){doc.setTextColor.apply(doc,navy);doc.setFont("helvetica","bold");doc.setFontSize(15);doc.text("T",29,37,{align:"center"});}
     doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(19);doc.text("TASVIA ACADEMY",45,28);
     doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.text("INSPIRE  |  LEARN  |  GROW  |  SUCCEED",45,35);
