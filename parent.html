@@ -1787,7 +1787,7 @@ document.body.innerHTML=
     doc.setFillColor.apply(doc,gold);doc.rect(8,37.5,194,1.2,"F");
     doc.setFillColor(255,255,255);doc.roundedRect(14,11.5,25,22,2,2,"F");
     if(!logoData)throw new Error("Official TASVIA logo data missing.");
-    doc.addImage(logoData,"PNG",15,12.5,23,20,"","FAST","SLOW");
+    doc.addImage(logoData,"PNG",15,14.8,23,15.33,undefined,"FAST");
     doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(17);doc.text("TASVIA ACADEMY",44,21);
     doc.setTextColor(246,197,87);doc.setFont("helvetica","normal");doc.setFontSize(7.7);doc.text("INSPIRE  |  LEARN  |  GROW  |  SUCCEED",44,26.2);
     doc.setTextColor(229,234,245);doc.setFontSize(7);doc.text("Gangastan Phase 2, Road No. 1, Srinivasa Nilayam, 2nd Floor, Nizamabad, Telangana",44,32);
@@ -1797,7 +1797,7 @@ document.body.innerHTML=
     doc.setFillColor(244,246,250);doc.roundedRect(14,42,182,13,2,2,"F");
     doc.setFillColor.apply(doc,gold);doc.rect(14,42,1.2,13,"F");
     function meta(label,value,x){doc.setTextColor.apply(doc,muted);doc.setFont("helvetica","bold");doc.setFontSize(6.5);doc.text(label,x,46.5);doc.setTextColor.apply(doc,navy);doc.setFontSize(9.2);doc.text(String(value||"—"),x,52);}
-    meta("RECEIPT NO.",19,19);meta("PAYMENT DATE",87,87);meta("FEE MONTH",142,142);
+    meta("RECEIPT NO.",receipt,19);meta("PAYMENT DATE",p.d||"—",87);meta("FEE MONTH",p.m||"—",142);
     /* Two-column student and payment information */
     function section(label,x,y,w){doc.setTextColor.apply(doc,navy);doc.setFont("helvetica","bold");doc.setFontSize(7.8);doc.text(label,x,y);doc.setDrawColor.apply(doc,line);doc.setLineWidth(.35);doc.line(x,y+2,w,y+2);doc.setDrawColor.apply(doc,gold);doc.setLineWidth(.8);doc.line(x,y+2,x+9,y+2);}
     function pair(label,value,x,y){doc.setTextColor.apply(doc,muted);doc.setFont("helvetica","normal");doc.setFontSize(7.4);doc.text(label,x,y);doc.setTextColor.apply(doc,ink);doc.setFont("helvetica","bold");doc.setFontSize(8.1);doc.text(doc.splitTextToSize(String(value||"—"),52),x+29,y);}
