@@ -1785,32 +1785,27 @@ document.body.innerHTML=
     doc.setFillColor(236,242,250);doc.roundedRect(18,91,174,20,2,2,"F");
     doc.setTextColor.apply(doc,muted);doc.setFont("helvetica","bold");doc.setFontSize(8);doc.text("RECEIPT NUMBER",24,99);doc.text("PAYMENT DATE",135,99);
     doc.setTextColor.apply(doc,navy);doc.setFontSize(10);doc.text(receipt,24,105);doc.text(String(p.d||"—"),135,105);
-    function sectionHeading(label,y){doc.setTextColor.apply(doc,navy);doc.setFont("helvetica","bold");doc.setFontSize(9);doc.text(label,18,y);doc.setDrawColor.apply(doc,line);doc.setLineWidth(.35);doc.line(18,y+3,192,y+3);}
+    function heading(label,y){doc.setTextColor.apply(doc,navy);doc.setFont("helvetica","bold");doc.setFontSize(9);doc.text(label,18,y);doc.setDrawColor.apply(doc,line);doc.setLineWidth(.35);doc.line(18,y+3,192,y+3);}
     function detail(label,value,y){
       doc.setTextColor.apply(doc,muted);doc.setFont("helvetica","normal");doc.setFontSize(9);doc.text(label,20,y);
-      doc.setTextColor.apply(doc,ink);doc.setFont("helvetica","bold");doc.setFontSize(9.5);
-      var lines=doc.splitTextToSize(String(value||"—"),104);doc.text(lines,82,y);return Math.max(10,lines.length*4.6);
+      doc.setTextColor.apply(doc,ink);doc.setFont("helvetica","bold");doc.setFontSize(9.5);doc.text(doc.splitTextToSize(String(value||"—"),104),82,y);
     }
-    sectionHeading("STUDENT DETAILS",124);
-    var y=134;y+=detail("Student Name",data.name||"Student",y)+3;y+=detail("Class / Section",data.cls||"—",y)+3;
-    sectionHeading("PAYMENT DETAILS",y+4);y+=14;
-    y+=detail("Fee Month",p.m||"Not specified",y)+3;
-    y+=detail("Payment Mode",p.mode||"Not specified",y)+3;
-    y+=detail("Transaction Reference",p.id||"Not recorded",y)+5;
-    doc.setFillColor(247,249,252);doc.setDrawColor.apply(doc,line);doc.roundedRect(18,y,174,30,2,2,"FD");
-    doc.setTextColor.apply(doc,muted);doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.text("TOTAL AMOUNT RECEIVED",25,y+10);
-    doc.setTextColor.apply(doc,navy);doc.setFont("helvetica","bold");doc.setFontSize(19);doc.text("INR "+amount,185,y+22,{align:"right"});
-    y+=43;
-    doc.setFillColor(232,246,237);doc.setDrawColor(183,220,194);doc.roundedRect(18,y,174,18,2,2,"FD");
-    doc.setTextColor(31,112,65);doc.setFont("helvetica","bold");doc.setFontSize(11);doc.text("PAID  -  PAYMENT SUCCESSFULLY RECORDED",105,y+11,{align:"center"});
-    y+=30;doc.setTextColor.apply(doc,muted);doc.setFont("helvetica","normal");doc.setFontSize(8.5);
-    doc.text("This receipt confirms that the above payment has been recorded in the TASVIA Academy fee ledger.",18,y,{maxWidth:174});
-    doc.text("Please keep this receipt for your records. For any correction, contact the Academy office.",18,y+7,{maxWidth:174});
-    doc.setDrawColor.apply(doc,line);doc.line(18,251,192,251);
-    doc.setTextColor.apply(doc,ink);doc.setFont("helvetica","bold");doc.setFontSize(9);doc.text("For TASVIA Academy",190,263,{align:"right"});
-    doc.setDrawColor.apply(doc,muted);doc.setLineWidth(.35);doc.line(145,274,190,274);
-    doc.setTextColor.apply(doc,muted);doc.setFont("helvetica","normal");doc.setFontSize(8);doc.text("Authorised Signature",167.5,280,{align:"center"});
-    doc.setTextColor.apply(doc,muted);doc.setFontSize(7.5);doc.text("Computer-generated receipt | No physical signature required",105,290,{align:"center"});
+    heading("STUDENT DETAILS",124);
+    detail("Student Name",data.name||"Student",134);
+    detail("Class / Section",data.cls||"—",147);
+    heading("PAYMENT DETAILS",166);
+    detail("Fee Month",p.m||"Not specified",176);
+    detail("Payment Mode",p.mode||"Not specified",189);
+    detail("Transaction Reference",p.id||"Not recorded",202);
+    doc.setFillColor(247,249,252);doc.setDrawColor.apply(doc,line);doc.roundedRect(18,214,174,30,2,2,"FD");
+    doc.setTextColor.apply(doc,muted);doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.text("TOTAL AMOUNT RECEIVED",25,226);
+    doc.setTextColor.apply(doc,navy);doc.setFont("helvetica","bold");doc.setFontSize(19);doc.text("INR "+amount,185,237,{align:"right"});
+    doc.setFillColor(232,246,237);doc.setDrawColor(183,220,194);doc.roundedRect(18,251,174,16,2,2,"FD");
+    doc.setTextColor(31,112,65);doc.setFont("helvetica","bold");doc.setFontSize(10.5);doc.text("PAID  -  PAYMENT SUCCESSFULLY RECORDED",105,261,{align:"center"});
+    doc.setTextColor.apply(doc,ink);doc.setFont("helvetica","bold");doc.setFontSize(9);doc.text("For TASVIA Academy",190,278,{align:"right"});
+    doc.setDrawColor.apply(doc,muted);doc.setLineWidth(.35);doc.line(145,282,190,282);
+    doc.setTextColor.apply(doc,muted);doc.setFont("helvetica","normal");doc.setFontSize(7.5);
+    doc.text("This computer-generated receipt confirms the payment recorded in the TASVIA Academy fee ledger.",105,291,{align:"center"});
     return {doc:doc,name:receipt+".pdf"};
   }
   window.__tasviaDownloadReceipt=function(index){
