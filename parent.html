@@ -1777,11 +1777,15 @@ document.body.innerHTML=
     doc.setFillColor(255,255,255);doc.circle(29,32,10,"F");
     var logoAdded=false;
     try{
-      var logo=document.querySelector(".welcome-logo,.hlogo");
-      if(logo&&logo.complete&&logo.naturalWidth){
+      var logoNodes=document.querySelectorAll(".hlogo,.welcome-logo"),logo=null;
+      for(var li=0;li<logoNodes.length;li++){
+        if(logoNodes[li]&&logoNodes[li].complete&&logoNodes[li].naturalWidth>0){logo=logoNodes[li];break;}
+      }
+      if(logo){
         var canvas=document.createElement("canvas");canvas.width=logo.naturalWidth;canvas.height=logo.naturalHeight;
         var ctx=canvas.getContext("2d");ctx.drawImage(logo,0,0);
-        doc.addImage(canvas.toDataURL("image/png"),"PNG",19.5,22.5,19,19,undefined,"FAST");logoAdded=true;
+        var logoData=canvas.toDataURL("image/png");
+        doc.addImage(logoData,"PNG",19.5,22.5,19,19,undefined,"FAST");logoAdded=true;
       }
     }catch(logoError){console.warn("TASVIA receipt logo unavailable",logoError);}
     if(!logoAdded){doc.setTextColor.apply(doc,navy);doc.setFont("helvetica","bold");doc.setFontSize(15);doc.text("T",29,37,{align:"center"});}
