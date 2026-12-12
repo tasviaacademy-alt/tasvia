@@ -1778,57 +1778,57 @@ document.body.innerHTML=
     if(!doc)doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"});
     var receipt="TAS-"+String(p.id||((window.__tasviaParentCode||"STUDENT")+"-"+p.m+"-"+p.d+"-"+p.a)).replace(/[^A-Za-z0-9]/g,"").toUpperCase().slice(-18);
     var amount=(Number(p.a)||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
-    var navy=[11,36,85],gold=[242,172,16],ink=[31,41,55],muted=[100,116,139],line=[218,225,234];
+    var navy=[17,36,84],gold=[229,174,54],ink=[35,43,59],muted=[105,113,128],line=[218,223,232],green=[38,116,75];
     doc.setProperties({title:"TASVIA Academy Fee Receipt - "+receipt,subject:"Recorded student fee payment",author:"TASVIA Academy"});
-    /* Keep the PDF on A4 paper, but scale the complete receipt to A5 (half-A4) and center it for easy cutting. */
-    doc.setFillColor(248,250,253);doc.rect(0,0,210,297,"F");
-    doc.internal.write("q\\n0.70710678 0 0 0.70710678 87 123 cm\\n");
-    doc.setFillColor(255,255,255);doc.roundedRect(12,12,186,273,3,3,"F");
-    doc.setFillColor.apply(doc,navy);doc.roundedRect(12,12,186,43,3,3,"F");doc.rect(12,42,186,13,"F");
-    doc.setDrawColor.apply(doc,gold);doc.setLineWidth(1.4);doc.line(12,55,198,55);
-    doc.setFillColor(255,255,255);doc.roundedRect(16.5,19.5,24,24,2,2,"F");
-    var logoAdded=false;
-    try{
-      if(logoData){
-        doc.addImage(logoData,"JPEG",17.5,24.0,22,15.2,undefined,"FAST");
-        logoAdded=true;
-      }
-    }catch(logoError){console.error("TASVIA official receipt logo embedding failed",logoError);throw logoError;}
-    if(!logoAdded)throw new Error("Official TASVIA logo data missing; receipt cancelled to avoid a text-only logo.");
-    doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(19);doc.text("TASVIA ACADEMY",45,28);
-    doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.text("INSPIRE  |  LEARN  |  GROW  |  SUCCEED",45,35);
-    doc.setTextColor.apply(doc,gold);doc.setFont("helvetica","bold");doc.setFontSize(11);doc.text("OFFICIAL FEE RECEIPT",185,47,{align:"right"});
-    doc.setTextColor.apply(doc,muted);doc.setFont("helvetica","normal");doc.setFontSize(8);
-    doc.text("Gangastan Phase 2, Road No. 1, Srinivasa Nilayam, 2nd Floor, Nizamabad, Telangana",105,63,{align:"center"});
-    doc.text("Phone: +91 78421 38739",105,68,{align:"center"});
-    doc.setTextColor.apply(doc,ink);doc.setFont("helvetica","bold");doc.setFontSize(14);doc.text("FEE PAYMENT RECEIPT",18,84);
-    doc.setFillColor(236,242,250);doc.roundedRect(18,91,174,20,2,2,"F");
-    doc.setTextColor.apply(doc,muted);doc.setFont("helvetica","bold");doc.setFontSize(8);doc.text("RECEIPT NUMBER",24,99);doc.text("PAYMENT DATE",135,99);
-    doc.setTextColor.apply(doc,navy);doc.setFontSize(10);doc.text(receipt,24,105);doc.text(String(p.d||"—"),135,105);
-    function heading(label,y){doc.setTextColor.apply(doc,navy);doc.setFont("helvetica","bold");doc.setFontSize(9);doc.text(label,18,y);doc.setDrawColor.apply(doc,line);doc.setLineWidth(.35);doc.line(18,y+3,192,y+3);}
-    function detail(label,value,y){
-      doc.setTextColor.apply(doc,muted);doc.setFont("helvetica","normal");doc.setFontSize(9);doc.text(label,20,y);
-      doc.setTextColor.apply(doc,ink);doc.setFont("helvetica","bold");doc.setFontSize(9.5);doc.text(doc.splitTextToSize(String(value||"—"),104),82,y);
-    }
-    heading("STUDENT DETAILS",124);
-    detail("Student Name",data.name||"Student",134);
-    detail("Class / Section",data.cls||"—",147);
-    heading("PAYMENT DETAILS",166);
-    detail("Fee Month",p.m||"Not specified",176);
-    detail("Payment Mode",p.mode||"Not specified",189);
-    detail("Transaction Reference",p.id||"Not recorded",202);
-    doc.setFillColor(247,249,252);doc.setDrawColor.apply(doc,line);doc.roundedRect(18,214,174,30,2,2,"FD");
-    doc.setTextColor.apply(doc,muted);doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.text("TOTAL AMOUNT RECEIVED",25,226);
-    doc.setTextColor.apply(doc,navy);doc.setFont("helvetica","bold");doc.setFontSize(19);doc.text("INR "+amount,185,237,{align:"right"});
-    doc.setFillColor(232,246,237);doc.setDrawColor(183,220,194);doc.roundedRect(18,248,174,14,2,2,"FD");
-    doc.setTextColor(31,112,65);doc.setFont("helvetica","bold");doc.setFontSize(9.5);doc.text("PAID  -  PAYMENT SUCCESSFULLY RECORDED",105,257,{align:"center"});
-    doc.setDrawColor.apply(doc,line);doc.setLineWidth(.45);doc.line(22,280,83,280);
-    doc.setTextColor.apply(doc,muted);doc.setFont("helvetica","normal");doc.setFontSize(7.5);doc.text("Authorised Signature",22,285);
-    doc.setDrawColor.apply(doc,gold);doc.setLineWidth(.65);doc.roundedRect(128,265,58,22,1.5,1.5,"S");
-    doc.setTextColor.apply(doc,navy);doc.setFont("helvetica","bold");doc.setFontSize(7.5);doc.text("OFFICIAL SEAL / STAMP",157,271,{align:"center"});
-    doc.setTextColor.apply(doc,muted);doc.setFont("helvetica","normal");doc.setFontSize(7);
-    doc.text("This computer-generated receipt confirms the payment recorded in the TASVIA Academy fee ledger.",105,293,{align:"center"});
-    doc.internal.write("Q\\n");
+    /* Premium half-A4 landscape receipt placed in the top half of A4 portrait. */
+    doc.setFillColor(255,255,255);doc.rect(0,0,210,148.5,"F");
+    doc.setDrawColor(224,228,235);doc.setLineWidth(.3);doc.roundedRect(8,7,194,133,3,3,"S");
+    doc.setFillColor.apply(doc,navy);doc.roundedRect(8,7,194,31,3,3,"F");doc.rect(8,30,194,8,"F");
+    doc.setFillColor.apply(doc,gold);doc.rect(8,37.5,194,1.2,"F");
+    doc.setFillColor(255,255,255);doc.roundedRect(14,11.5,25,22,2,2,"F");
+    if(!logoData)throw new Error("Official TASVIA logo data missing.");
+    doc.addImage(logoData,"PNG",15,12.5,23,20,"","FAST","SLOW");
+    doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(17);doc.text("TASVIA ACADEMY",44,21);
+    doc.setTextColor(246,197,87);doc.setFont("helvetica","normal");doc.setFontSize(7.7);doc.text("INSPIRE  |  LEARN  |  GROW  |  SUCCEED",44,26.2);
+    doc.setTextColor(229,234,245);doc.setFontSize(7);doc.text("Gangastan Phase 2, Road No. 1, Srinivasa Nilayam, 2nd Floor, Nizamabad, Telangana",44,32);
+    doc.setFillColor.apply(doc,gold);doc.roundedRect(158,12,38,8,4,4,"F");
+    doc.setTextColor.apply(doc,navy);doc.setFont("helvetica","bold");doc.setFontSize(8);doc.text("FEE RECEIPT",177,17.3,{align:"center"});
+    /* Receipt metadata strip */
+    doc.setFillColor(244,246,250);doc.roundedRect(14,42,182,13,2,2,"F");
+    doc.setFillColor.apply(doc,gold);doc.rect(14,42,1.2,13,"F");
+    function meta(label,value,x){doc.setTextColor.apply(doc,muted);doc.setFont("helvetica","bold");doc.setFontSize(6.5);doc.text(label,x,46.5);doc.setTextColor.apply(doc,navy);doc.setFontSize(9.2);doc.text(String(value||"—"),x,52);}
+    meta("RECEIPT NO.",19,19);meta("PAYMENT DATE",87,87);meta("FEE MONTH",142,142);
+    /* Two-column student and payment information */
+    function section(label,x,y,w){doc.setTextColor.apply(doc,navy);doc.setFont("helvetica","bold");doc.setFontSize(7.8);doc.text(label,x,y);doc.setDrawColor.apply(doc,line);doc.setLineWidth(.35);doc.line(x,y+2,w,y+2);doc.setDrawColor.apply(doc,gold);doc.setLineWidth(.8);doc.line(x,y+2,x+9,y+2);}
+    function pair(label,value,x,y){doc.setTextColor.apply(doc,muted);doc.setFont("helvetica","normal");doc.setFontSize(7.4);doc.text(label,x,y);doc.setTextColor.apply(doc,ink);doc.setFont("helvetica","bold");doc.setFontSize(8.1);doc.text(doc.splitTextToSize(String(value||"—"),52),x+29,y);}
+    section("STUDENT DETAILS",14,63,96);pair("Student Name",data.name||"Student",14,70);pair("Class / Section",data.cls||"—",14,77);
+    section("PAYMENT DETAILS",112,63,196);pair("Payment Mode",p.mode||"—",112,70);pair("Transaction Ref.",p.id||"—",112,77);
+    /* Fee line item */
+    doc.setFillColor.apply(doc,navy);doc.roundedRect(14,83,182,7,1.5,1.5,"F");
+    doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(7.1);doc.text("DESCRIPTION",18,87.7);doc.text("FEE MONTH",112,87.7);doc.text("AMOUNT (INR)",192,87.7,{align:"right"});
+    doc.setTextColor.apply(doc,ink);doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.text("Monthly Fee - "+String(data.cls||"Student"),18,97);
+    doc.text(String(p.m||"—"),112,97);doc.text(amount,192,97,{align:"right"});
+    doc.setDrawColor.apply(doc,line);doc.setLineWidth(.3);doc.line(14,100,196,100);
+    /* Paid confirmation and amount received */
+    doc.setDrawColor.apply(doc,green);doc.setTextColor.apply(doc,green);doc.setLineWidth(1);doc.roundedRect(19,105,32,12,2,2,"S");
+    doc.setFont("helvetica","bold");doc.setFontSize(12);doc.text("PAID",35,113,{align:"center",angle:-5});
+    doc.setFontSize(7.5);doc.text("Payment successfully recorded",57,109);
+    doc.setTextColor.apply(doc,muted);doc.setFont("helvetica","normal");doc.setFontSize(7);doc.text("Mode: "+String(p.mode||"—"),57,114);
+    doc.setFillColor.apply(doc,navy);doc.roundedRect(126,104,70,15,2,2,"F");
+    doc.setTextColor(225,231,244);doc.setFont("helvetica","bold");doc.setFontSize(7);doc.text("TOTAL RECEIVED",131,113);
+    doc.setTextColor.apply(doc,gold);doc.setFontSize(14);doc.text("INR "+amount,192,113,{align:"right"});
+    /* Manual signature and stamp space */
+    doc.setDrawColor(150,157,170);doc.setLineWidth(.35);doc.line(14,127,63,127);
+    doc.setTextColor.apply(doc,muted);doc.setFont("helvetica","normal");doc.setFontSize(6.8);doc.text("Authorised Signature",14,131);
+    doc.setDrawColor.apply(doc,gold);doc.setLineWidth(.65);doc.roundedRect(150,121,46,13,1.5,1.5,"S");
+    doc.setTextColor.apply(doc,navy);doc.setFont("helvetica","bold");doc.setFontSize(6.8);doc.text("OFFICIAL SEAL / STAMP",173,126.5,{align:"center"});
+    /* Bottom footer */
+    doc.setFillColor.apply(doc,navy);doc.rect(8,135,194,5,"F");
+    doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(6.8);doc.text("Phone: +91 78421 38739",14,138.4);
+    doc.setFont("helvetica","italic");doc.setFontSize(6.2);doc.text("Computer-generated receipt - recorded in the TASVIA Academy fee ledger",196,138.4,{align:"right"});
+    /* Cut guide at the A4 half-page boundary */
+    doc.setDrawColor(185,190,200);doc.setLineWidth(.25);doc.setLineDashPattern([1.2,1.2],0);doc.line(8,147,202,147);doc.setLineDashPattern([],0);
+    doc.setTextColor(145,150,160);doc.setFont("helvetica","normal");doc.setFontSize(5.5);doc.text("cut here",105,146,{align:"center"});
     return {doc:doc,name:receipt+".pdf"};
   }
   window.__tasviaDownloadReceipt=async function(index){
@@ -1836,7 +1836,7 @@ document.body.innerHTML=
     catch(e){console.error("Fee receipt PDF",e);alert("Unable to generate receipt. Please try again.");}
   };
   window.__tasviaDownloadAllReceipts=async function(){
-    try{await tasviaEnsureReceiptLogo();var data=window.__tasviaParentData||{},rows=Array.isArray(data.pays)?data.pays.filter(function(p){return p&&Number(p.a)>0&&p.d;}):[];if(!rows.length){alert("No confirmed payment records are available.");return;}if(!window.jspdf||!window.jspdf.jsPDF){alert("PDF generator is still loading. Please try again in a few seconds.");return;}var r=tasviaMakeReceiptDoc(rows[0],null,logoData),doc=r.doc;for(var i=1;i<rows.length;i++){doc.addPage();tasviaMakeReceiptDoc(rows[i],doc,logoData);}doc.save("TASVIA-Fee-Receipts.pdf");}
+    try{var logoData=await tasviaEnsureReceiptLogo();var data=window.__tasviaParentData||{},rows=Array.isArray(data.pays)?data.pays.filter(function(p){return p&&Number(p.a)>0&&p.d;}):[];if(!rows.length){alert("No confirmed payment records are available.");return;}if(!window.jspdf||!window.jspdf.jsPDF){alert("PDF generator is still loading. Please try again in a few seconds.");return;}var r=tasviaMakeReceiptDoc(rows[0],null,logoData),doc=r.doc;for(var i=1;i<rows.length;i++){doc.addPage();tasviaMakeReceiptDoc(rows[i],doc,logoData);}doc.save("TASVIA-Fee-Receipts.pdf");}
     catch(e){console.error("All fee receipts PDF",e);alert("Unable to generate receipts. Please try again.");}
   };
   window.__tasviaSendFeedback=function(ev,form){
