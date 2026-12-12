@@ -1783,7 +1783,7 @@ document.body.innerHTML=
     var logoAdded=false;
     try{
       if(logoData){
-        doc.addImage(logoData,"PNG",17,20,23,21.4,undefined,"FAST");
+        doc.addImage(logoData,"JPEG",17,20,23,21.4,undefined,"FAST");
         logoAdded=true;
       }
     }catch(logoError){console.error("TASVIA official receipt logo embedding failed",logoError);throw logoError;}
