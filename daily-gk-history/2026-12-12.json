@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "date": "2026-12-12",
+  "title": "Daily General Knowledge",
+  "questions": [
+    {
+      "id": "static-national-anthem",
+      "category": "Indian Culture",
+      "q": "Who wrote the Indian national anthem, Jana Gana Mana?",
+      "a": "Rabindranath Tagore.",
+      "options": [
+        "Sarojini Naidu.",
+        "Subhas Chandra Bose.",
+        "Rabindranath Tagore.",
+        "Bankim Chandra Chattopadhyay."
+      ]
+    },
+    {
+      "id": "static-gk-math-right-angle",
+      "category": "Mathematics",
+      "q": "How many degrees are in a right angle?",
+      "a": "90 degrees.",
+      "options": [
+        "360 degrees.",
+        "45 degrees.",
+        "180 degrees.",
+        "90 degrees."
+      ]
+    },
+    {
+      "id": "static-human-lungs",
+      "category": "Human Biology",
+      "q": "Which organs help humans breathe?",
+      "a": "The lungs.",
+      "options": [
+        "The lungs.",
+        "The kidneys.",
+        "The stomach.",
+        "The pancreas."
+      ]
+    },
+    {
+      "id": "static-gk-transpiration",
+      "category": "Plant Science",
+      "q": "What is the process called in which plants release water vapour mainly through their leaves?",
+      "a": "Transpiration.",
+      "options": [
+        "Transpiration.",
+        "Pollination.",
+        "Germination.",
+        "Fertilisation."
+      ]
+    },
+    {
+      "id": "static-india-largest-state",
+      "category": "Indian Geography",
+      "q": "Which is India's largest state by area?",
+      "a": "Rajasthan.",
+      "options": [
+        "Uttar Pradesh.",
+        "Maharashtra.",
+        "Madhya Pradesh.",
+        "Rajasthan."
+      ]
+    }
+  ]
+}

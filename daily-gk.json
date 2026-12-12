@@ -1,66 +1,66 @@
 {
   "schemaVersion": 3,
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "title": "Daily General Knowledge",
   "questions": [
     {
-      "id": "static-gk-computer-keyboard",
-      "category": "Computers",
-      "q": "Which device is mainly used to type text into a computer?",
-      "a": "Keyboard.",
+      "id": "static-national-anthem",
+      "category": "Indian Culture",
+      "q": "Who wrote the Indian national anthem, Jana Gana Mana?",
+      "a": "Rabindranath Tagore.",
       "options": [
-        "Monitor.",
-        "Printer.",
-        "Speaker.",
-        "Keyboard."
+        "Sarojini Naidu.",
+        "Subhas Chandra Bose.",
+        "Rabindranath Tagore.",
+        "Bankim Chandra Chattopadhyay."
       ]
     },
     {
-      "id": "static-world-largest-continent",
-      "category": "World Geography",
-      "q": "Which is the largest continent by area?",
-      "a": "Asia.",
+      "id": "static-gk-math-right-angle",
+      "category": "Mathematics",
+      "q": "How many degrees are in a right angle?",
+      "a": "90 degrees.",
       "options": [
-        "Africa.",
-        "Australia.",
-        "Europe.",
-        "Asia."
+        "360 degrees.",
+        "45 degrees.",
+        "180 degrees.",
+        "90 degrees."
       ]
     },
     {
-      "id": "static-first-president",
-      "category": "Indian History",
-      "q": "Who was the first President of India?",
-      "a": "Dr. Rajendra Prasad.",
+      "id": "static-human-lungs",
+      "category": "Human Biology",
+      "q": "Which organs help humans breathe?",
+      "a": "The lungs.",
       "options": [
-        "Dr. Sarvepalli Radhakrishnan.",
-        "Dr. Rajendra Prasad.",
-        "V. V. Giri.",
-        "Dr. Zakir Husain."
+        "The lungs.",
+        "The kidneys.",
+        "The stomach.",
+        "The pancreas."
       ]
     },
     {
-      "id": "static-computer-cpu",
-      "category": "Computer Basics",
-      "q": "What does CPU stand for?",
-      "a": "Central Processing Unit.",
+      "id": "static-gk-transpiration",
+      "category": "Plant Science",
+      "q": "What is the process called in which plants release water vapour mainly through their leaves?",
+      "a": "Transpiration.",
       "options": [
-        "Random Access Memory.",
-        "Graphics Processing Unit.",
-        "Arithmetic Logic Unit.",
-        "Central Processing Unit."
+        "Transpiration.",
+        "Pollination.",
+        "Germination.",
+        "Fertilisation."
       ]
     },
     {
-      "id": "static-gk-closest-planet-sun",
-      "category": "Astronomy",
-      "q": "Which planet is closest to the Sun?",
-      "a": "Mercury.",
+      "id": "static-india-largest-state",
+      "category": "Indian Geography",
+      "q": "Which is India's largest state by area?",
+      "a": "Rajasthan.",
       "options": [
-        "Venus.",
-        "Mercury.",
-        "Mars.",
-        "Earth."
+        "Uttar Pradesh.",
+        "Maharashtra.",
+        "Madhya Pradesh.",
+        "Rajasthan."
       ]
     }
   ]
