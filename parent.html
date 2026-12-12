@@ -1774,8 +1774,18 @@ document.body.innerHTML=
     doc.setFillColor(255,255,255);doc.roundedRect(12,12,186,273,3,3,"F");
     doc.setFillColor.apply(doc,navy);doc.roundedRect(12,12,186,43,3,3,"F");doc.rect(12,42,186,13,"F");
     doc.setDrawColor.apply(doc,gold);doc.setLineWidth(1.4);doc.line(12,55,198,55);
-    doc.setFillColor(255,255,255);doc.circle(29,32,10,"F");doc.setTextColor.apply(doc,navy);doc.setFont("helvetica","bold");doc.setFontSize(15);doc.text("T",29,37,{align:"center"});
-    doc.setTextColor(255,255,255);doc.setFontSize(19);doc.text("TASVIA ACADEMY",45,28);
+    doc.setFillColor(255,255,255);doc.circle(29,32,10,"F");
+    var logoAdded=false;
+    try{
+      var logo=document.querySelector(".welcome-logo,.hlogo");
+      if(logo&&logo.complete&&logo.naturalWidth){
+        var canvas=document.createElement("canvas");canvas.width=logo.naturalWidth;canvas.height=logo.naturalHeight;
+        var ctx=canvas.getContext("2d");ctx.drawImage(logo,0,0);
+        doc.addImage(canvas.toDataURL("image/png"),"PNG",19.5,22.5,19,19,undefined,"FAST");logoAdded=true;
+      }
+    }catch(logoError){console.warn("TASVIA receipt logo unavailable",logoError);}
+    if(!logoAdded){doc.setTextColor.apply(doc,navy);doc.setFont("helvetica","bold");doc.setFontSize(15);doc.text("T",29,37,{align:"center"});}
+    doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(19);doc.text("TASVIA ACADEMY",45,28);
     doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.text("INSPIRE  |  LEARN  |  GROW  |  SUCCEED",45,35);
     doc.setTextColor.apply(doc,gold);doc.setFont("helvetica","bold");doc.setFontSize(11);doc.text("OFFICIAL FEE RECEIPT",185,47,{align:"right"});
     doc.setTextColor.apply(doc,muted);doc.setFont("helvetica","normal");doc.setFontSize(8);
@@ -1800,12 +1810,14 @@ document.body.innerHTML=
     doc.setFillColor(247,249,252);doc.setDrawColor.apply(doc,line);doc.roundedRect(18,214,174,30,2,2,"FD");
     doc.setTextColor.apply(doc,muted);doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.text("TOTAL AMOUNT RECEIVED",25,226);
     doc.setTextColor.apply(doc,navy);doc.setFont("helvetica","bold");doc.setFontSize(19);doc.text("INR "+amount,185,237,{align:"right"});
-    doc.setFillColor(232,246,237);doc.setDrawColor(183,220,194);doc.roundedRect(18,251,174,16,2,2,"FD");
-    doc.setTextColor(31,112,65);doc.setFont("helvetica","bold");doc.setFontSize(10.5);doc.text("PAID  -  PAYMENT SUCCESSFULLY RECORDED",105,261,{align:"center"});
-    doc.setTextColor.apply(doc,ink);doc.setFont("helvetica","bold");doc.setFontSize(9);doc.text("For TASVIA Academy",190,278,{align:"right"});
-    doc.setDrawColor.apply(doc,muted);doc.setLineWidth(.35);doc.line(145,282,190,282);
-    doc.setTextColor.apply(doc,muted);doc.setFont("helvetica","normal");doc.setFontSize(7.5);
-    doc.text("This computer-generated receipt confirms the payment recorded in the TASVIA Academy fee ledger.",105,291,{align:"center"});
+    doc.setFillColor(232,246,237);doc.setDrawColor(183,220,194);doc.roundedRect(18,248,174,14,2,2,"FD");
+    doc.setTextColor(31,112,65);doc.setFont("helvetica","bold");doc.setFontSize(9.5);doc.text("PAID  -  PAYMENT SUCCESSFULLY RECORDED",105,257,{align:"center"});
+    doc.setDrawColor.apply(doc,line);doc.setLineWidth(.45);doc.line(22,280,83,280);
+    doc.setTextColor.apply(doc,muted);doc.setFont("helvetica","normal");doc.setFontSize(7.5);doc.text("Authorised Signature",22,285);
+    doc.setDrawColor.apply(doc,gold);doc.setLineWidth(.65);doc.roundedRect(128,265,58,22,1.5,1.5,"S");
+    doc.setTextColor.apply(doc,navy);doc.setFont("helvetica","bold");doc.setFontSize(7.5);doc.text("OFFICIAL SEAL / STAMP",157,271,{align:"center"});
+    doc.setTextColor.apply(doc,muted);doc.setFont("helvetica","normal");doc.setFontSize(7);
+    doc.text("This computer-generated receipt confirms the payment recorded in the TASVIA Academy fee ledger.",105,293,{align:"center"});
     return {doc:doc,name:receipt+".pdf"};
   }
   window.__tasviaDownloadReceipt=function(index){
