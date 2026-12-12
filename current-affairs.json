@@ -1,69 +1,69 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "month": "December 2026",
   "title": "Daily Current Affairs",
   "items": [
     {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "Not holding civic polls cost Bengaluru ₹1,756 crore in clean air funds",
+      "text": "Data shows that no funds were released between 2023 and 2026, while ₹547 crore was released between 2021 and 2023.",
+      "source": "The Hindu National, 2026-12-12",
+      "url": "https://www.thehindu.com/news/cities/bangalore/not-holding-civic-polls-cost-bengaluru-1756-crore-in-clean-air-funds/article71804214.ece"
+    },
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "Women own just 15.8% of food enterprises in India, says study",
+      "text": "Men own 97.5% of wholesale trade enterprises, while women’s share is just 2.5%. In retail trade, women account for 16.1% of enterprises and in food services, 12.9%. Their share in food manufacturing is 20.9%",
+      "source": "The Hindu National, 2026-12-12",
+      "url": "https://www.thehindu.com/business/Industry/women-own-just-158-of-food-enterprises-in-india-says-study/article71807166.ece"
+    },
+    {
+      "category": "World",
+      "icon": "🌐",
+      "title": "India, Kenya review defence cooperation, explore industrial partnerships",
+      "text": "The discussions were held during the 5th meeting of the India–Kenya Joint Defence Cooperation Committee (JDCC) in New Delhi on December 10-11, said Ministry of Defence",
+      "source": "The Hindu International, 2026-12-11",
+      "url": "https://www.thehindu.com/news/national/india-kenya-review-defence-cooperation-explore-industrial-partnerships/article71804877.ece"
+    },
+    {
       "category": "Economy",
       "icon": "💹",
-      "title": "Tata Sons submits listing plan schedule to RBI, says will comply with directive in 180 days post AGM nod",
-      "text": "The company said the resolution of the board approving the implementation plan and its submission to RBI are subject to the outcome of the suit pending before the Bombay High Court, and approval of its shareholders in the Annual General Meeting (AGM)",
+      "title": "Sun Pharma completes $11.75-bn Organon acquisition, creates a top 25 global pharma entity",
+      "text": "Sun Pharma completes $11.75B Organon acquisition, creating a top-25 global pharma company and extensive, integrated global operations.",
       "source": "The Hindu Business, 2026-12-11",
-      "url": "https://www.thehindu.com/business/Industry/tata-sons-submits-listing-plan-schedule-to-rbisays-to-comply-with-directive-in-180-days-post-agm-nod/article71803409.ece"
+      "url": "https://www.thehindu.com/business/sun-pharma-completes-1175-bn-organon-acquisition-creates-a-top-25-global-pharma-entity/article71805546.ece"
     },
     {
-      "category": "India",
-      "icon": "🇮🇳",
-      "title": "Keralam High Court seeks State’s response to plea against closure of co-operative bank corruption case",
-      "text": "Petitioner alleges that the Muvattupuzha Special Court ignored 10 points identified for further investigation into the alleged ₹3.5-crore irregularity",
-      "source": "The Hindu National, 2026-12-11",
-      "url": "https://www.thehindu.com/news/national/kerala/keralam-high-court-seeks-states-response-to-plea-against-closure-of-co-operative-bank-corruption-case/article71802960.ece"
-    },
-    {
-      "category": "India",
-      "icon": "🇮🇳",
-      "title": "Keralam CM promises special recruitment drive to address SC/ST quota shortfall",
-      "text": "V.D. Satheesan announces ₹1,000-crore housing schemes and promises measures to eliminate landlessness and homelessness among SC and ST communities",
-      "source": "The Hindu National, 2026-12-11",
-      "url": "https://www.thehindu.com/news/national/kerala/kerala-cm-promises-special-recruitment-drive-to-address-scst-quota-shortfall/article71803038.ece"
-    },
-    {
-      "category": "World",
-      "icon": "🌐",
-      "title": "Maldives hit by cyclone for first time in 150 years",
-      "text": "Cyclone Kaani entered the archipelago after midnight, as President Mohamed Muizzu declared a national state of disaster and about 5,000 residents were evacuated",
-      "source": "The Hindu International, 2026-12-11",
-      "url": "https://www.thehindu.com/news/international/maldives-hit-by-cyclone-for-first-time-in-150-years/article71802911.ece"
-    },
-    {
-      "category": "World",
-      "icon": "🌐",
-      "title": "PM Modi four-nation tour LIVE: Modi visits Canada with a free trade deal in sight 2 years after diplomatic expulsions",
-      "text": "During the eight-day tour, the Prime Minister will attend the G20 Summit in the U.S., hold bilateral meetings with his counterparts in the Czech Republic and Canada, and meet the European Union leadership in Belgium",
-      "source": "The Hindu International, 2026-12-11",
-      "url": "https://www.thehindu.com/news/international/pm-nanrendra-modi-four-nation-tour-canada-mark-carney-czech-republic-prague-us-belgium-live-updates-december-11-2026/article71802979.ece"
+      "category": "Economy",
+      "icon": "💹",
+      "title": "RBI tightens grip on NBFC ownership, puts Trust structures under scanner",
+      "text": "Under the draft RBI (NBFCs – Acquisition of Shareholding or Control) Amendment Directions, 2026, any holding of 25% or more will qualify as significant.",
+      "source": "The Hindu Business, 2026-12-11",
+      "url": "https://www.thehindu.com/business/rbi-tightens-grip-on-nbfc-ownership-puts-trust-structures-under-scanner/article71804979.ece"
     }
   ],
   "quiz": [
     {
-      "q": "How many days were mentioned in the story “Tata Sons submits listing plan schedule to RBI, says will comply with directive in 180 days post…”?",
-      "a": "180 days"
+      "q": "According to the report “Not holding civic polls cost Bengaluru ₹1,756 crore in clean air funds”, what monetary figure was mentioned?",
+      "a": "₹547 crore"
     },
     {
-      "q": "According to the report “Keralam High Court seeks State’s response to plea against closure of co-operative bank…”, what monetary figure was mentioned?",
-      "a": "₹3.5"
+      "q": "What percentage was reported in the story “Women own just 15.8% of food enterprises in India, says study”?",
+      "a": "15.8%"
     },
     {
-      "q": "According to the report “Keralam CM promises special recruitment drive to address SC/ST quota shortfall”, what monetary figure was mentioned?",
-      "a": "₹1,000"
+      "q": "In which city or place did the reported event take place?",
+      "a": "New Delhi"
     },
     {
-      "q": "How many years were mentioned in the story “Maldives hit by cyclone for first time in 150 years”?",
-      "a": "150 years"
+      "q": "According to the report “Sun Pharma completes $11.75-bn Organon acquisition, creates a top 25 global pharma entity”, what monetary figure was mentioned?",
+      "a": "$11.75"
     },
     {
-      "q": "How many years were mentioned in the story “PM Modi four-nation tour LIVE: Modi visits Canada with a free trade deal in sight 2 years after…”?",
-      "a": "2 years"
+      "q": "What percentage was reported in the story “RBI tightens grip on NBFC ownership, puts Trust structures under scanner”?",
+      "a": "25%"
     }
   ]
 }
