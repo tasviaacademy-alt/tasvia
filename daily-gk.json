@@ -1,66 +1,66 @@
 {
   "schemaVersion": 3,
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "title": "Daily General Knowledge",
   "questions": [
     {
-      "id": "static-national-anthem",
-      "category": "Indian Culture",
-      "q": "Who wrote the Indian national anthem, Jana Gana Mana?",
-      "a": "Rabindranath Tagore.",
+      "id": "static-earth-satellite",
+      "category": "Astronomy",
+      "q": "What is Earth's natural satellite?",
+      "a": "The Moon.",
       "options": [
-        "Sarojini Naidu.",
-        "Subhas Chandra Bose.",
-        "Rabindranath Tagore.",
-        "Bankim Chandra Chattopadhyay."
+        "The Moon.",
+        "The Sun.",
+        "Venus.",
+        "Mars."
       ]
     },
     {
-      "id": "static-gk-math-right-angle",
-      "category": "Mathematics",
-      "q": "How many degrees are in a right angle?",
-      "a": "90 degrees.",
+      "id": "static-gk-white-blood-cells",
+      "category": "Human Body",
+      "q": "Which blood cells help the body fight infections?",
+      "a": "White blood cells.",
       "options": [
-        "360 degrees.",
-        "45 degrees.",
-        "180 degrees.",
-        "90 degrees."
+        "White blood cells.",
+        "Red blood cells.",
+        "Nerve cells.",
+        "Platelets."
       ]
     },
     {
-      "id": "static-human-lungs",
-      "category": "Human Biology",
-      "q": "Which organs help humans breathe?",
-      "a": "The lungs.",
+      "id": "static-literature-ramayana",
+      "category": "Literature & Culture",
+      "q": "Who is traditionally credited with composing the Sanskrit Ramayana?",
+      "a": "Valmiki.",
       "options": [
-        "The lungs.",
-        "The kidneys.",
-        "The stomach.",
-        "The pancreas."
+        "Kalidasa.",
+        "Vyasa.",
+        "Valmiki.",
+        "Tulsidas."
       ]
     },
     {
-      "id": "static-gk-transpiration",
-      "category": "Plant Science",
-      "q": "What is the process called in which plants release water vapour mainly through their leaves?",
-      "a": "Transpiration.",
+      "id": "static-computer-www",
+      "category": "Computer Basics",
+      "q": "What does WWW stand for?",
+      "a": "World Wide Web.",
       "options": [
-        "Transpiration.",
-        "Pollination.",
-        "Germination.",
-        "Fertilisation."
+        "World Web Window.",
+        "Wide World Web.",
+        "World Wide Web.",
+        "Wireless World Web."
       ]
     },
     {
-      "id": "static-india-largest-state",
-      "category": "Indian Geography",
-      "q": "Which is India's largest state by area?",
-      "a": "Rajasthan.",
+      "id": "static-telangana-capital-city",
+      "category": "Telangana GK",
+      "q": "Which city is known as the capital of Telangana?",
+      "a": "Hyderabad.",
       "options": [
-        "Uttar Pradesh.",
-        "Maharashtra.",
-        "Madhya Pradesh.",
-        "Rajasthan."
+        "Nizamabad.",
+        "Warangal.",
+        "Khammam.",
+        "Hyderabad."
       ]
     }
   ]
