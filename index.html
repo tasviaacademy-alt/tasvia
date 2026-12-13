@@ -666,17 +666,17 @@ document.addEventListener('DOMContentLoaded',function(){
 <script src="firebase-config.js"></script>
 
 <script>
-/* Class order: Nursery → PP-1 → LKG → UKG → Class 1–10 → Intermediate (1st & 2nd year, by group). "Inter-1"/"Inter-2" kept for older records. */
+/* Current tuition admissions: Class 1–10 → Intermediate (1st & 2nd year, by group). Older student records remain stored in Firebase. */
 const GROUPS=["MPC","BiPC","CEC","MEC"];
-const CLASSES=["Nursery","PP-1","LKG","UKG","1","2","3","4","5","6","7","8","9","10",...GROUPS.map(g=>"Inter-1 "+g),"Inter-1",...GROUPS.map(g=>"Inter-2 "+g),"Inter-2"];
+const CLASSES=["1","2","3","4","5","6","7","8","9","10",...GROUPS.map(g=>"Inter-1 "+g),"Inter-1",...GROUPS.map(g=>"Inter-2 "+g),"Inter-2"];
 const FORM_CLASSES=CLASSES.filter(c=>c!=="Inter-1"&&c!=="Inter-2");
 const BATCHES=["Morning","Evening"];
 function interLabel(c,y1,y2){const m=/^Inter-(1|2)(?: (.+))?$/.exec(c);if(!m)return null;return (m[1]==="1"?y1:y2)+(m[2]?" · "+m[2]:"")}
 const clsLabel=c=>/^\d+$/.test(c)?"Class "+c:(interLabel(c,"Inter 1st Year","Inter 2nd Year")||c);
-const DEFAULT_INFO={name:"TASVIA Academy Tuition Centre",notice:"Admissions open for 2026–27. LKG to Intermediate, State Board and CBSE.",timings:"",
+const DEFAULT_INFO={name:"TASVIA Academy Tuition Centre",notice:"Admissions open for 2026–27. Class 1 to Intermediate, State Board and CBSE.",timings:"",
   phone:"78421 38739",email:"tasviaacademy@gmail.com",insta:"@tasviaacademy",
   address:"Srinivasa Nilayam, Road No. 1, Gangasthan Phase 2, Nizamabad, Telangana 503003",
-  subjects:"All subjects, LKG to Intermediate (State Board and CBSE)",
+  subjects:"All subjects, Class 1 to Intermediate (State Board and CBSE)",
   extra:"TASVIA Academy Competitive Coaching: Navodaya (JNVST) and Sainik School entrance.",upi:"badavathpremdas2@ybl"};
 
 let S={students:{},att:{},fees:{},paymentRecords:{},tests:{},info:null,teachers:{},tatt:{},salaries:{},expenses:{},diary:{},assignments:{},staffAccounts:{}};
