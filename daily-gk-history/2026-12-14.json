@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "date": "2026-12-14",
+  "title": "Daily General Knowledge",
+  "questions": [
+    {
+      "id": "static-telangana-river",
+      "category": "Telangana GK",
+      "q": "Which major river flows through Telangana and is one of India's longest rivers?",
+      "a": "Godavari.",
+      "options": [
+        "Narmada.",
+        "Godavari.",
+        "Beas.",
+        "Ravi."
+      ]
+    },
+    {
+      "id": "static-gk-solar-system-sun",
+      "category": "Science & Space",
+      "q": "Which star is at the centre of our solar system?",
+      "a": "The Sun.",
+      "options": [
+        "Sirius.",
+        "The Sun.",
+        "Alpha Centauri.",
+        "Polaris."
+      ]
+    },
+    {
+      "id": "static-national-flower",
+      "category": "National Symbols",
+      "q": "What is the national flower of India?",
+      "a": "The lotus.",
+      "options": [
+        "The rose.",
+        "The sunflower.",
+        "The lotus.",
+        "The jasmine."
+      ]
+    },
+    {
+      "id": "static-gk-konark-state",
+      "category": "Indian Geography & Heritage",
+      "q": "In which Indian state is the Sun Temple at Konark located?",
+      "a": "Odisha.",
+      "options": [
+        "Odisha.",
+        "Gujarat.",
+        "Kerala.",
+        "Rajasthan."
+      ]
+    },
+    {
+      "id": "static-gk-indian-parliament",
+      "category": "Indian Polity",
+      "q": "What is the lower house of India's Parliament called?",
+      "a": "Lok Sabha.",
+      "options": [
+        "Lok Sabha.",
+        "Rajya Sabha.",
+        "Vidhan Parishad.",
+        "Gram Sabha."
+      ]
+    }
+  ]
+}
