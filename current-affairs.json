@@ -1,69 +1,69 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "month": "December 2026",
   "title": "Daily Current Affairs",
   "items": [
     {
       "category": "India",
       "icon": "🇮🇳",
-      "title": "Fresh turn in Kochi ragging case as female students come out against victim, defend accused",
-      "text": "Around 20 students of Amrita School of Medicine turn up at Cheranalloor police station alleging that the complainant, a second-year MBBS student, in the ragging case had captured photos and videos of female students in an inappropriate manner",
-      "source": "The Hindu National, 2026-12-14",
-      "url": "https://www.thehindu.com/news/national/kerala/fresh-turn-in-kochi-ragging-case-as-female-students-come-out-against-victim-defend-accused/article71813066.ece"
+      "title": "Bengal mine explosion LIVE: Workers allege gross safety protocol violations by private operator",
+      "text": "Follow The Hindu's live updates on the rescue operations underway after over 50 workers were trapped in a mine explosion in West Bengal's Asansol, on December 15, 2026",
+      "source": "The Hindu National, 2026-12-15",
+      "url": "https://www.thehindu.com/news/national/west-bengal/west-bengal-asansol-coal-mine-explosion-workers-trapped-rescue-operations-live-updates-december-15-2026/article71816419.ece"
+    },
+    {
+      "category": "Economy",
+      "icon": "💹",
+      "title": "SWELECT, Caelux join hands to develop high-efficiency solar panels",
+      "text": "The companies are targeting commercial production by 2028, with the new modules expected to achieve efficiencies of up to 29%",
+      "source": "The Hindu Business, 2026-12-15",
+      "url": "https://www.thehindu.com/business/Industry/swelect-caelux-join-hands-to-develop-high-efficiency-solar-panels/article71818603.ece"
     },
     {
       "category": "India",
       "icon": "🇮🇳",
-      "title": "Asansol coal mine explosion: One dead, more than 40 workers trapped inside",
-      "text": "Chief Minister Suvendu Adhikari called the situation alarming. Rescue teams have been mobilised at the spot from different parts of India",
-      "source": "The Hindu National, 2026-12-14",
-      "url": "https://www.thehindu.com/news/national/west-bengal/asansol-coal-mine-explosion-rescue-operations-updates/article71812627.ece"
+      "title": "TTD earmarks 92% of darshan time for ordinary pilgrims during 10-day Vaikunta Dwara Darshan",
+      "text": "It aims to facilitate darshan for approximately 8.34 lakh devotees this year, against 7.83 lakh the previous year, through improved time management and scientifically assessed temple capacity",
+      "source": "The Hindu National, 2026-12-15",
+      "url": "https://www.thehindu.com/news/national/andhra-pradesh/ttd-earmarks-92-of-darshan-time-for-ordinary-pilgrims-during-10-day-vaikunta-dwara-darshan/article71818364.ece"
     },
     {
       "category": "World",
       "icon": "🌐",
-      "title": "Somali Airlines takes wing again, 35 years after ceasing operations",
-      "text": "According to the website for Somali Airlines, flights will go to the Somali cities of Bosaso and Garowe, and also to Nairobi, the capital of neighbouring Kenya",
-      "source": "The Hindu International, 2026-12-14",
-      "url": "https://www.thehindu.com/news/international/somali-airlines-takes-wing-again-35-years-after-ceasing-operations/article71813110.ece"
+      "title": "EU lawmakers push for broader weakening of emission targets for cars",
+      "text": "Under pressure from an industry facing fierce competition from China, the commission suggested last year that the envisaged 100% cut in tailpipe emissions by 2035 be lowered to 90%, opening the door to the continued sale of some polluting vehicles.",
+      "source": "The Hindu International, 2026-12-15",
+      "url": "https://www.thehindu.com/sci-tech/energy-and-environment/eu-lawmakers-push-for-broader-weakening-of-emission-targets-for-cars/article71818479.ece"
     },
     {
       "category": "Economy",
       "icon": "💹",
-      "title": "WPI inflation eases to 11.92% in November",
-      "text": "WPI inflation in November eases to 11.92% on lower food and fuel prices, with non-food pressures and sector details outlined.",
-      "source": "The Hindu Business, 2026-12-14",
-      "url": "https://www.thehindu.com/business/Economy/wpi-inflation-eases-to-1192-in-november/article71813090.ece"
-    },
-    {
-      "category": "Economy",
-      "icon": "💹",
-      "title": "Black Box bags $500 million Data Centre order",
-      "text": "Black Box secures over $500 million in a major US data centre project, boosting backlog toward $1.3–1.4 billion.",
-      "source": "The Hindu Business, 2026-12-14",
-      "url": "https://www.thehindu.com/business/Industry/black-box-bags-500-million-data-centre-order/article71813023.ece"
+      "title": "India must accord gold strategic mineral status to unlock mining potential: WGC",
+      "text": "India imports about 650-800 tonnes of gold annually, with its import bill touching an estimated $71.98 billion in FY26. Domestic mine production remains a meagre 1.6 tonnes annually, accounting for less than 1% of global exploration spending.",
+      "source": "The Hindu Business, 2026-12-15",
+      "url": "https://www.thehindu.com/business/markets/india-must-accord-gold-strategic-mineral-status-to-unlock-mining-potential-wgc/article71817940.ece"
     }
   ],
   "quiz": [
     {
-      "q": "How many students were mentioned in the story “Fresh turn in Kochi ragging case as female students come out against victim, defend accused”?",
-      "a": "20 students"
+      "q": "How many workers were mentioned in the story “Bengal mine explosion LIVE: Workers allege gross safety protocol violations by private operator”?",
+      "a": "50 workers"
     },
     {
-      "q": "How many workers were mentioned in the story “Asansol coal mine explosion: One dead, more than 40 workers trapped inside”?",
-      "a": "40 workers"
+      "q": "What percentage was reported in the story “SWELECT, Caelux join hands to develop high-efficiency solar panels”?",
+      "a": "29%"
     },
     {
-      "q": "How many years were mentioned in the story “Somali Airlines takes wing again, 35 years after ceasing operations”?",
-      "a": "35 years"
+      "q": "What percentage was reported in the story “TTD earmarks 92% of darshan time for ordinary pilgrims during 10-day Vaikunta Dwara Darshan”?",
+      "a": "92%"
     },
     {
-      "q": "What percentage was reported in the story “WPI inflation eases to 11.92% in November”?",
-      "a": "11.92%"
+      "q": "What percentage was reported in the story “EU lawmakers push for broader weakening of emission targets for cars”?",
+      "a": "100%"
     },
     {
-      "q": "According to the report “Black Box bags $500 million Data Centre order”, what monetary figure was mentioned?",
-      "a": "$500 million"
+      "q": "According to the report “India must accord gold strategic mineral status to unlock mining potential: WGC”, what monetary figure was mentioned?",
+      "a": "$71.98 billion"
     }
   ]
 }

@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-15",
+  "month": "December 2026",
+  "title": "Daily Current Affairs",
+  "items": [
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "Bengal mine explosion LIVE: Workers allege gross safety protocol violations by private operator",
+      "text": "Follow The Hindu's live updates on the rescue operations underway after over 50 workers were trapped in a mine explosion in West Bengal's Asansol, on December 15, 2026",
+      "source": "The Hindu National, 2026-12-15",
+      "url": "https://www.thehindu.com/news/national/west-bengal/west-bengal-asansol-coal-mine-explosion-workers-trapped-rescue-operations-live-updates-december-15-2026/article71816419.ece"
+    },
+    {
+      "category": "Economy",
+      "icon": "💹",
+      "title": "SWELECT, Caelux join hands to develop high-efficiency solar panels",
+      "text": "The companies are targeting commercial production by 2028, with the new modules expected to achieve efficiencies of up to 29%",
+      "source": "The Hindu Business, 2026-12-15",
+      "url": "https://www.thehindu.com/business/Industry/swelect-caelux-join-hands-to-develop-high-efficiency-solar-panels/article71818603.ece"
+    },
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "TTD earmarks 92% of darshan time for ordinary pilgrims during 10-day Vaikunta Dwara Darshan",
+      "text": "It aims to facilitate darshan for approximately 8.34 lakh devotees this year, against 7.83 lakh the previous year, through improved time management and scientifically assessed temple capacity",
+      "source": "The Hindu National, 2026-12-15",
+      "url": "https://www.thehindu.com/news/national/andhra-pradesh/ttd-earmarks-92-of-darshan-time-for-ordinary-pilgrims-during-10-day-vaikunta-dwara-darshan/article71818364.ece"
+    },
+    {
+      "category": "World",
+      "icon": "🌐",
+      "title": "EU lawmakers push for broader weakening of emission targets for cars",
+      "text": "Under pressure from an industry facing fierce competition from China, the commission suggested last year that the envisaged 100% cut in tailpipe emissions by 2035 be lowered to 90%, opening the door to the continued sale of some polluting vehicles.",
+      "source": "The Hindu International, 2026-12-15",
+      "url": "https://www.thehindu.com/sci-tech/energy-and-environment/eu-lawmakers-push-for-broader-weakening-of-emission-targets-for-cars/article71818479.ece"
+    },
+    {
+      "category": "Economy",
+      "icon": "💹",
+      "title": "India must accord gold strategic mineral status to unlock mining potential: WGC",
+      "text": "India imports about 650-800 tonnes of gold annually, with its import bill touching an estimated $71.98 billion in FY26. Domestic mine production remains a meagre 1.6 tonnes annually, accounting for less than 1% of global exploration spending.",
+      "source": "The Hindu Business, 2026-12-15",
+      "url": "https://www.thehindu.com/business/markets/india-must-accord-gold-strategic-mineral-status-to-unlock-mining-potential-wgc/article71817940.ece"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "How many workers were mentioned in the story “Bengal mine explosion LIVE: Workers allege gross safety protocol violations by private operator”?",
+      "a": "50 workers"
+    },
+    {
+      "q": "What percentage was reported in the story “SWELECT, Caelux join hands to develop high-efficiency solar panels”?",
+      "a": "29%"
+    },
+    {
+      "q": "What percentage was reported in the story “TTD earmarks 92% of darshan time for ordinary pilgrims during 10-day Vaikunta Dwara Darshan”?",
+      "a": "92%"
+    },
+    {
+      "q": "What percentage was reported in the story “EU lawmakers push for broader weakening of emission targets for cars”?",
+      "a": "100%"
+    },
+    {
+      "q": "According to the report “India must accord gold strategic mineral status to unlock mining potential: WGC”, what monetary figure was mentioned?",
+      "a": "$71.98 billion"
+    }
+  ]
+}
