@@ -2426,18 +2426,37 @@ async function exportCSV(kind){
 }
 
 async function buildFullBackup(){
-  let courseAttendance=S.courseAttendance||{},courseFees=S.courseFees||{};
+  // Dashboard listeners are intentionally lazy or limited for performance.
+  // Backups must read complete collections directly, never only the visible UI cache.
+  const collectionNames=[
+    "students","fees","paymentRecords","tests","attendance","diary",
+    "courseAttendance","courseFees","teachers","salaries","expenses",
+    "staffattendance","assignments","leaveApplications","gkBackup",
+    "Staff","investmentRecords","photos","parentView","homeworkCompletions"
+  ];
+  const collections={
+    students:S.students||{},fees:S.fees||{},paymentRecords:S.paymentRecords||{},
+    tests:S.tests||{},attendance:S.att||{},diary:S.diary||{},
+    courseAttendance:S.courseAttendance||{},courseFees:S.courseFees||{},
+    teachers:S.teachers||{},salaries:S.salaries||{},expenses:S.expenses||{},
+    staffattendance:S.tatt||{},assignments:S.assignments||{},
+    leaveApplications:S.leaveApplications||{},gkBackup:gkBackupRows||{}
+  };
+  let info=S.info?{centre:S.info}:{};
   if(db){
-    const snaps=await Promise.all([db.collection("courseAttendance").get(),db.collection("courseFees").get()]);
-    courseAttendance={};snaps[0].docs.forEach(d=>courseAttendance[d.id]=d.data()||{});
-    courseFees={};snaps[1].docs.forEach(d=>courseFees[d.id]=d.data()||{});
+    // Include all operational and parent-learning records. Push/device notification
+    // tokens are deliberately excluded because they are device credentials and
+    // should be re-registered by each device rather than restored from a backup.
+    const snapshots=await Promise.all(collectionNames.map(name=>db.collection(name).get()));
+    collectionNames.forEach((name,index)=>{
+      const rows={};
+      snapshots[index].docs.forEach(doc=>{rows[doc.id]=doc.data()||{};});
+      collections[name]=rows;
+    });
+    const centreSnapshot=await db.doc("info/centre").get();
+    info=centreSnapshot.exists?{centre:centreSnapshot.data()||{}}:{};
   }
-  return {version:2,createdAt:new Date().toISOString(),app:"TASVIA Academy",collections:{
-    students:S.students||{},fees:S.fees||{},paymentRecords:S.paymentRecords||{},tests:S.tests||{},attendance:S.att||{},diary:S.diary||{},
-    courseAttendance,courseFees,
-    teachers:S.teachers||{},salaries:S.salaries||{},expenses:S.expenses||{},staffattendance:S.tatt||{},assignments:S.assignments||{},leaveApplications:S.leaveApplications||{},
-    info:S.info?{centre:S.info}:{} ,gkBackup:gkBackupRows||{}
-  }};
+  return {version:2,createdAt:new Date().toISOString(),app:"TASVIA Academy",collections:{...collections,info}};
 }
 async function backupNow(){
   if(!isAdmin()){toast("Admin access required.");return}
@@ -2459,7 +2478,7 @@ function restoreBackupFile(){
       const data=JSON.parse(await f.text()),c=data&&data.collections;
       if(!c||data.app!=="TASVIA Academy")throw new Error("Invalid backup");      if(!confirm("Restore this TASVIA backup? Existing matching records will be overwritten. This cannot be undone."))return;
       if(!db)throw new Error("Database unavailable");
-      const maps={students:c.students,fees:c.fees,paymentRecords:c.paymentRecords,tests:c.tests,attendance:c.attendance,diary:c.diary,courseAttendance:c.courseAttendance,courseFees:c.courseFees,teachers:c.teachers,salaries:c.salaries,expenses:c.expenses,staffattendance:c.staffattendance,assignments:c.assignments,leaveApplications:c.leaveApplications,gkBackup:c.gkBackup};
+      const maps={students:c.students,fees:c.fees,paymentRecords:c.paymentRecords,tests:c.tests,attendance:c.attendance,diary:c.diary,courseAttendance:c.courseAttendance,courseFees:c.courseFees,teachers:c.teachers,salaries:c.salaries,expenses:c.expenses,staffattendance:c.staffattendance,assignments:c.assignments,leaveApplications:c.leaveApplications,gkBackup:c.gkBackup,Staff:c.Staff,investmentRecords:c.investmentRecords,photos:c.photos,parentView:c.parentView,homeworkCompletions:c.homeworkCompletions};
       for(const [col,docs] of Object.entries(maps)){
         if(!docs||typeof docs!=="object")continue;
         const entries=Array.isArray(docs)?docs.map(x=>[x.id,x]):Object.entries(docs);
