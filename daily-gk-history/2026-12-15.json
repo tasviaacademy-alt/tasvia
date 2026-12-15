@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "date": "2026-12-15",
+  "title": "Daily General Knowledge",
+  "questions": [
+    {
+      "id": "static-world-equator",
+      "category": "World Geography",
+      "q": "What is the imaginary line that divides Earth into the Northern and Southern Hemispheres?",
+      "a": "The Equator.",
+      "options": [
+        "The Prime Meridian.",
+        "The Equator.",
+        "The Tropic of Cancer.",
+        "The Arctic Circle."
+      ]
+    },
+    {
+      "id": "static-ozone",
+      "category": "Environment",
+      "q": "Which atmospheric layer helps protect Earth from much of the Sun's harmful ultraviolet radiation?",
+      "a": "The ozone layer.",
+      "options": [
+        "The troposphere.",
+        "The ozone layer.",
+        "The thermosphere.",
+        "The mesosphere."
+      ]
+    },
+    {
+      "id": "static-sports-olympics",
+      "category": "Sports",
+      "q": "How often are the Summer Olympic Games normally held?",
+      "a": "Every four years.",
+      "options": [
+        "Every three years.",
+        "Every five years.",
+        "Every two years.",
+        "Every four years."
+      ]
+    },
+    {
+      "id": "static-india-national-flag",
+      "category": "National Symbols",
+      "q": "How many colours are there in the Indian national flag, excluding the Ashoka Chakra?",
+      "a": "Three.",
+      "options": [
+        "Three.",
+        "Four.",
+        "Five.",
+        "Two."
+      ]
+    },
+    {
+      "id": "static-science-sun-star",
+      "category": "Science & Space",
+      "q": "What is the Sun?",
+      "a": "A star.",
+      "options": [
+        "A planet.",
+        "A moon.",
+        "A star.",
+        "A comet."
+      ]
+    }
+  ]
+}

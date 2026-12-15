@@ -1,66 +1,66 @@
 {
   "schemaVersion": 3,
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "title": "Daily General Knowledge",
   "questions": [
     {
-      "id": "static-telangana-river",
-      "category": "Telangana GK",
-      "q": "Which major river flows through Telangana and is one of India's longest rivers?",
-      "a": "Godavari.",
+      "id": "static-world-equator",
+      "category": "World Geography",
+      "q": "What is the imaginary line that divides Earth into the Northern and Southern Hemispheres?",
+      "a": "The Equator.",
       "options": [
-        "Narmada.",
-        "Godavari.",
-        "Beas.",
-        "Ravi."
+        "The Prime Meridian.",
+        "The Equator.",
+        "The Tropic of Cancer.",
+        "The Arctic Circle."
       ]
     },
     {
-      "id": "static-gk-solar-system-sun",
-      "category": "Science & Space",
-      "q": "Which star is at the centre of our solar system?",
-      "a": "The Sun.",
+      "id": "static-ozone",
+      "category": "Environment",
+      "q": "Which atmospheric layer helps protect Earth from much of the Sun's harmful ultraviolet radiation?",
+      "a": "The ozone layer.",
       "options": [
-        "Sirius.",
-        "The Sun.",
-        "Alpha Centauri.",
-        "Polaris."
+        "The troposphere.",
+        "The ozone layer.",
+        "The thermosphere.",
+        "The mesosphere."
       ]
     },
     {
-      "id": "static-national-flower",
+      "id": "static-sports-olympics",
+      "category": "Sports",
+      "q": "How often are the Summer Olympic Games normally held?",
+      "a": "Every four years.",
+      "options": [
+        "Every three years.",
+        "Every five years.",
+        "Every two years.",
+        "Every four years."
+      ]
+    },
+    {
+      "id": "static-india-national-flag",
       "category": "National Symbols",
-      "q": "What is the national flower of India?",
-      "a": "The lotus.",
+      "q": "How many colours are there in the Indian national flag, excluding the Ashoka Chakra?",
+      "a": "Three.",
       "options": [
-        "The rose.",
-        "The sunflower.",
-        "The lotus.",
-        "The jasmine."
+        "Three.",
+        "Four.",
+        "Five.",
+        "Two."
       ]
     },
     {
-      "id": "static-gk-konark-state",
-      "category": "Indian Geography & Heritage",
-      "q": "In which Indian state is the Sun Temple at Konark located?",
-      "a": "Odisha.",
+      "id": "static-science-sun-star",
+      "category": "Science & Space",
+      "q": "What is the Sun?",
+      "a": "A star.",
       "options": [
-        "Odisha.",
-        "Gujarat.",
-        "Kerala.",
-        "Rajasthan."
-      ]
-    },
-    {
-      "id": "static-gk-indian-parliament",
-      "category": "Indian Polity",
-      "q": "What is the lower house of India's Parliament called?",
-      "a": "Lok Sabha.",
-      "options": [
-        "Lok Sabha.",
-        "Rajya Sabha.",
-        "Vidhan Parishad.",
-        "Gram Sabha."
+        "A planet.",
+        "A moon.",
+        "A star.",
+        "A comet."
       ]
     }
   ]
