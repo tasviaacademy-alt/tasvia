@@ -2426,18 +2426,39 @@ async function exportCSV(kind){
 }
 
 async function buildFullBackup(){
-  let courseAttendance=S.courseAttendance||{},courseFees=S.courseFees||{};
+  // The dashboard intentionally loads some collections lazily or with recent-item
+  // limits. A backup must not depend on that partial UI state.
+  const collectionNames={
+    students:"students",fees:"fees",paymentRecords:"paymentRecords",tests:"tests",
+    attendance:"attendance",diary:"diary",courseAttendance:"courseAttendance",
+    courseFees:"courseFees",teachers:"teachers",salaries:"salaries",
+    expenses:"expenses",staffattendance:"staffattendance",assignments:"assignments",
+    leaveApplications:"leaveApplications",gkBackup:"gkBackup"
+  };
+  const collections={
+    students:S.students||{},fees:S.fees||{},paymentRecords:S.paymentRecords||{},
+    tests:S.tests||{},attendance:S.att||{},diary:S.diary||{},
+    courseAttendance:S.courseAttendance||{},courseFees:S.courseFees||{},
+    teachers:S.teachers||{},salaries:S.salaries||{},expenses:S.expenses||{},
+    staffattendance:S.tatt||{},assignments:S.assignments||{},
+    leaveApplications:S.leaveApplications||{},gkBackup:gkBackupRows||{}
+  };
+  let info=S.info?{centre:S.info}:{};
   if(db){
-    const snaps=await Promise.all([db.collection("courseAttendance").get(),db.collection("courseFees").get()]);
-    courseAttendance={};snaps[0].docs.forEach(d=>courseAttendance[d.id]=d.data()||{});
-    courseFees={};snaps[1].docs.forEach(d=>courseFees[d.id]=d.data()||{});
+    // Read every collection represented in the backup from Firestore itself.
+    // This captures older records omitted from dashboard listeners and includes
+    // the payment ledger even when it is not subscribed by the live UI.
+    const names=Object.keys(collectionNames);
+    const snapshots=await Promise.all(names.map(name=>db.collection(collectionNames[name]).get()));
+    names.forEach((name,index)=>{
+      const rows={};
+      snapshots[index].docs.forEach(doc=>{rows[doc.id]=doc.data()||{};});
+      collections[name]=rows;
+    });
+    const centreSnapshot=await db.doc("info/centre").get();
+    info=centreSnapshot.exists?{centre:centreSnapshot.data()||{}}:{};
   }
-  return {version:2,createdAt:new Date().toISOString(),app:"TASVIA Academy",collections:{
-    students:S.students||{},fees:S.fees||{},paymentRecords:S.paymentRecords||{},tests:S.tests||{},attendance:S.att||{},diary:S.diary||{},
-    courseAttendance,courseFees,
-    teachers:S.teachers||{},salaries:S.salaries||{},expenses:S.expenses||{},staffattendance:S.tatt||{},assignments:S.assignments||{},leaveApplications:S.leaveApplications||{},
-    info:S.info?{centre:S.info}:{} ,gkBackup:gkBackupRows||{}
-  }};
+  return {version:2,createdAt:new Date().toISOString(),app:"TASVIA Academy",collections:{...collections,info}};
 }
 async function backupNow(){
   if(!isAdmin()){toast("Admin access required.");return}
