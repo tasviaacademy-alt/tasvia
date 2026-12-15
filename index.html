@@ -2426,15 +2426,14 @@ async function exportCSV(kind){
 }
 
 async function buildFullBackup(){
-  // The dashboard intentionally loads some collections lazily or with recent-item
-  // limits. A backup must not depend on that partial UI state.
-  const collectionNames={
-    students:"students",fees:"fees",paymentRecords:"paymentRecords",tests:"tests",
-    attendance:"attendance",diary:"diary",courseAttendance:"courseAttendance",
-    courseFees:"courseFees",teachers:"teachers",salaries:"salaries",
-    expenses:"expenses",staffattendance:"staffattendance",assignments:"assignments",
-    leaveApplications:"leaveApplications",gkBackup:"gkBackup"
-  };
+  // Dashboard listeners are intentionally lazy or limited for performance.
+  // Backups must read complete collections directly, never only the visible UI cache.
+  const collectionNames=[
+    "students","fees","paymentRecords","tests","attendance","diary",
+    "courseAttendance","courseFees","teachers","salaries","expenses",
+    "staffattendance","assignments","leaveApplications","gkBackup",
+    "Staff","investmentRecords","photos","parentView","homeworkCompletions"
+  ];
   const collections={
     students:S.students||{},fees:S.fees||{},paymentRecords:S.paymentRecords||{},
     tests:S.tests||{},attendance:S.att||{},diary:S.diary||{},
@@ -2445,12 +2444,11 @@ async function buildFullBackup(){
   };
   let info=S.info?{centre:S.info}:{};
   if(db){
-    // Read every collection represented in the backup from Firestore itself.
-    // This captures older records omitted from dashboard listeners and includes
-    // the payment ledger even when it is not subscribed by the live UI.
-    const names=Object.keys(collectionNames);
-    const snapshots=await Promise.all(names.map(name=>db.collection(collectionNames[name]).get()));
-    names.forEach((name,index)=>{
+    // Include all operational and parent-learning records. Push/device notification
+    // tokens are deliberately excluded because they are device credentials and
+    // should be re-registered by each device rather than restored from a backup.
+    const snapshots=await Promise.all(collectionNames.map(name=>db.collection(name).get()));
+    collectionNames.forEach((name,index)=>{
       const rows={};
       snapshots[index].docs.forEach(doc=>{rows[doc.id]=doc.data()||{};});
       collections[name]=rows;
@@ -2480,7 +2478,7 @@ function restoreBackupFile(){
       const data=JSON.parse(await f.text()),c=data&&data.collections;
       if(!c||data.app!=="TASVIA Academy")throw new Error("Invalid backup");      if(!confirm("Restore this TASVIA backup? Existing matching records will be overwritten. This cannot be undone."))return;
       if(!db)throw new Error("Database unavailable");
-      const maps={students:c.students,fees:c.fees,paymentRecords:c.paymentRecords,tests:c.tests,attendance:c.attendance,diary:c.diary,courseAttendance:c.courseAttendance,courseFees:c.courseFees,teachers:c.teachers,salaries:c.salaries,expenses:c.expenses,staffattendance:c.staffattendance,assignments:c.assignments,leaveApplications:c.leaveApplications,gkBackup:c.gkBackup};
+      const maps={students:c.students,fees:c.fees,paymentRecords:c.paymentRecords,tests:c.tests,attendance:c.attendance,diary:c.diary,courseAttendance:c.courseAttendance,courseFees:c.courseFees,teachers:c.teachers,salaries:c.salaries,expenses:c.expenses,staffattendance:c.staffattendance,assignments:c.assignments,leaveApplications:c.leaveApplications,gkBackup:c.gkBackup,Staff:c.Staff,investmentRecords:c.investmentRecords,photos:c.photos,parentView:c.parentView,homeworkCompletions:c.homeworkCompletions};
       for(const [col,docs] of Object.entries(maps)){
         if(!docs||typeof docs!=="object")continue;
         const entries=Array.isArray(docs)?docs.map(x=>[x.id,x]):Object.entries(docs);
