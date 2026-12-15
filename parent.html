@@ -1796,27 +1796,29 @@ document.body.innerHTML=
     /* Receipt metadata strip */
     doc.setFillColor(244,246,250);doc.roundedRect(14,42,182,13,2,2,"F");
     doc.setFillColor.apply(doc,gold);doc.rect(14,42,1.2,13,"F");
-    function meta(label,value,x){doc.setTextColor.apply(doc,muted);doc.setFont("helvetica","bold");doc.setFontSize(6.5);doc.text(label,x,46.5);doc.setTextColor.apply(doc,navy);doc.setFontSize(9.2);doc.text(String(value||"—"),x,52);}
-    meta("RECEIPT NO.",receipt,19);meta("PAYMENT DATE",p.d||"—",87);meta("FEE MONTH",p.m||"—",142);
-    /* Two-column student and payment information */
+    function displayDate(value){var raw=String(value||"").trim(),m=raw.match(/^(\\d{4})-(\\d{2})-(\\d{2})/);if(m){var dt=new Date(Number(m[1]),Number(m[2])-1,Number(m[3]));return new Intl.DateTimeFormat("en-IN",{day:"2-digit",month:"short",year:"numeric"}).format(dt);}return raw||"—";}
+    var joinedRaw=data.joined||data.joiningDate||data.joining||"";
+    function meta(label,value,x){doc.setTextColor.apply(doc,muted);doc.setFont("helvetica","bold");doc.setFontSize(6.5);doc.text(label,x,46.5);doc.setTextColor.apply(doc,navy);doc.setFontSize(8.6);doc.text(String(value||"—"),x,52);}
+    meta("RECEIPT NO.",receipt,19);meta("PAYMENT DATE",displayDate(p.d),87);meta("FEE MONTH",p.m||"—",142);
+    /* Student joining date and the individual payment date are printed on every receipt. */
     function section(label,x,y,w){doc.setTextColor.apply(doc,navy);doc.setFont("helvetica","bold");doc.setFontSize(7.8);doc.text(label,x,y);doc.setDrawColor.apply(doc,line);doc.setLineWidth(.35);doc.line(x,y+2,w,y+2);doc.setDrawColor.apply(doc,gold);doc.setLineWidth(.8);doc.line(x,y+2,x+9,y+2);}
     function pair(label,value,x,y){doc.setTextColor.apply(doc,muted);doc.setFont("helvetica","normal");doc.setFontSize(7.4);doc.text(label,x,y);doc.setTextColor.apply(doc,ink);doc.setFont("helvetica","bold");doc.setFontSize(8.1);doc.text(doc.splitTextToSize(String(value||"—"),52),x+29,y);}
-    section("STUDENT DETAILS",14,63,96);pair("Student Name",data.name||"Student",14,70);pair("Class / Section",data.cls||"—",14,77);
-    section("PAYMENT DETAILS",112,63,196);pair("Payment Mode",p.mode||"—",112,70);pair("Transaction Ref.",p.id||"—",112,77);
+    section("STUDENT DETAILS",14,63,96);pair("Student Name",data.name||"Student",14,70);pair("Class / Section",data.cls||"—",14,76);pair("Joining Date",displayDate(joinedRaw),14,82);
+    section("PAYMENT DETAILS",112,63,196);pair("Payment Mode",p.mode||"—",112,70);pair("Transaction Ref.",p.id||"—",112,76);pair("Payment Date",displayDate(p.d),112,82);
     /* Fee line item */
-    doc.setFillColor.apply(doc,navy);doc.roundedRect(14,83,182,7,1.5,1.5,"F");
-    doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(7.1);doc.text("DESCRIPTION",18,87.7);doc.text("FEE MONTH",112,87.7);doc.text("AMOUNT (INR)",192,87.7,{align:"right"});
-    doc.setTextColor.apply(doc,ink);doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.text("Monthly Fee - "+String(data.cls||"Student"),18,97);
-    doc.text(String(p.m||"—"),112,97);doc.text(amount,192,97,{align:"right"});
-    doc.setDrawColor.apply(doc,line);doc.setLineWidth(.3);doc.line(14,100,196,100);
+    doc.setFillColor.apply(doc,navy);doc.roundedRect(14,89,182,7,1.5,1.5,"F");
+    doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(7.1);doc.text("DESCRIPTION",18,93.7);doc.text("FEE MONTH",112,93.7);doc.text("AMOUNT (INR)",192,93.7,{align:"right"});
+    doc.setTextColor.apply(doc,ink);doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.text("Monthly Fee - "+String(data.cls||"Student"),18,103);
+    doc.text(String(p.m||"—"),112,103);doc.text(amount,192,103,{align:"right"});
+    doc.setDrawColor.apply(doc,line);doc.setLineWidth(.3);doc.line(14,106,196,106);
     /* Paid confirmation and amount received */
-    doc.setDrawColor.apply(doc,green);doc.setTextColor.apply(doc,green);doc.setLineWidth(1);doc.roundedRect(19,105,32,12,2,2,"S");
-    doc.setFont("helvetica","bold");doc.setFontSize(12);doc.text("PAID",35,113,{align:"center",angle:-5});
-    doc.setFontSize(7.5);doc.text("Payment successfully recorded",57,109);
-    doc.setTextColor.apply(doc,muted);doc.setFont("helvetica","normal");doc.setFontSize(7);doc.text("Mode: "+String(p.mode||"—"),57,114);
-    doc.setFillColor.apply(doc,navy);doc.roundedRect(126,104,70,15,2,2,"F");
-    doc.setTextColor(225,231,244);doc.setFont("helvetica","bold");doc.setFontSize(7);doc.text("TOTAL RECEIVED",131,113);
-    doc.setTextColor.apply(doc,gold);doc.setFontSize(14);doc.text("INR "+amount,192,113,{align:"right"});
+    doc.setDrawColor.apply(doc,green);doc.setTextColor.apply(doc,green);doc.setLineWidth(1);doc.roundedRect(19,110,32,12,2,2,"S");
+    doc.setFont("helvetica","bold");doc.setFontSize(12);doc.text("PAID",35,118,{align:"center",angle:-5});
+    doc.setFontSize(7.5);doc.text("Payment successfully recorded",57,114);
+    doc.setTextColor.apply(doc,muted);doc.setFont("helvetica","normal");doc.setFontSize(7);doc.text("Mode: "+String(p.mode||"—"),57,119);
+    doc.setFillColor.apply(doc,navy);doc.roundedRect(126,109,70,15,2,2,"F");
+    doc.setTextColor(225,231,244);doc.setFont("helvetica","bold");doc.setFontSize(7);doc.text("TOTAL RECEIVED",131,118);
+    doc.setTextColor.apply(doc,gold);doc.setFontSize(14);doc.text("INR "+amount,192,118,{align:"right"});
     /* Manual signature and stamp space */
     doc.setDrawColor(150,157,170);doc.setLineWidth(.35);doc.line(14,127,63,127);
     doc.setTextColor.apply(doc,muted);doc.setFont("helvetica","normal");doc.setFontSize(6.8);doc.text("Authorised Signature",14,131);
