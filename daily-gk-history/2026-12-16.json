@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "date": "2026-12-16",
+  "title": "Daily General Knowledge",
+  "questions": [
+    {
+      "id": "static-india-smallest-state",
+      "category": "Indian Geography",
+      "q": "Which is India's smallest state by area?",
+      "a": "Goa.",
+      "options": [
+        "Manipur.",
+        "Tripura.",
+        "Goa.",
+        "Sikkim."
+      ]
+    },
+    {
+      "id": "static-india-independence",
+      "category": "Indian History",
+      "q": "On which date did India become independent?",
+      "a": "15 August 1947.",
+      "options": [
+        "15 August 1948.",
+        "2 October 1947.",
+        "26 January 1950.",
+        "15 August 1947."
+      ]
+    },
+    {
+      "id": "static-sports-chess",
+      "category": "Sports",
+      "q": "How many squares are there on a standard chessboard?",
+      "a": "64.",
+      "options": [
+        "64.",
+        "100.",
+        "32.",
+        "48."
+      ]
+    },
+    {
+      "id": "static-science-red-planet",
+      "category": "Science & Space",
+      "q": "Which planet is commonly called the Red Planet?",
+      "a": "Mars.",
+      "options": [
+        "Mercury.",
+        "Venus.",
+        "Mars.",
+        "Jupiter."
+      ]
+    },
+    {
+      "id": "static-india-capital",
+      "category": "Indian General Knowledge",
+      "q": "What is the capital of India?",
+      "a": "New Delhi.",
+      "options": [
+        "New Delhi.",
+        "Kolkata",
+        "Chennai",
+        "Mumbai"
+      ]
+    }
+  ]
+}

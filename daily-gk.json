@@ -1,66 +1,66 @@
 {
   "schemaVersion": 3,
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "title": "Daily General Knowledge",
   "questions": [
     {
-      "id": "static-world-equator",
-      "category": "World Geography",
-      "q": "What is the imaginary line that divides Earth into the Northern and Southern Hemispheres?",
-      "a": "The Equator.",
+      "id": "static-india-smallest-state",
+      "category": "Indian Geography",
+      "q": "Which is India's smallest state by area?",
+      "a": "Goa.",
       "options": [
-        "The Prime Meridian.",
-        "The Equator.",
-        "The Tropic of Cancer.",
-        "The Arctic Circle."
+        "Manipur.",
+        "Tripura.",
+        "Goa.",
+        "Sikkim."
       ]
     },
     {
-      "id": "static-ozone",
-      "category": "Environment",
-      "q": "Which atmospheric layer helps protect Earth from much of the Sun's harmful ultraviolet radiation?",
-      "a": "The ozone layer.",
+      "id": "static-india-independence",
+      "category": "Indian History",
+      "q": "On which date did India become independent?",
+      "a": "15 August 1947.",
       "options": [
-        "The troposphere.",
-        "The ozone layer.",
-        "The thermosphere.",
-        "The mesosphere."
+        "15 August 1948.",
+        "2 October 1947.",
+        "26 January 1950.",
+        "15 August 1947."
       ]
     },
     {
-      "id": "static-sports-olympics",
+      "id": "static-sports-chess",
       "category": "Sports",
-      "q": "How often are the Summer Olympic Games normally held?",
-      "a": "Every four years.",
+      "q": "How many squares are there on a standard chessboard?",
+      "a": "64.",
       "options": [
-        "Every three years.",
-        "Every five years.",
-        "Every two years.",
-        "Every four years."
+        "64.",
+        "100.",
+        "32.",
+        "48."
       ]
     },
     {
-      "id": "static-india-national-flag",
-      "category": "National Symbols",
-      "q": "How many colours are there in the Indian national flag, excluding the Ashoka Chakra?",
-      "a": "Three.",
-      "options": [
-        "Three.",
-        "Four.",
-        "Five.",
-        "Two."
-      ]
-    },
-    {
-      "id": "static-science-sun-star",
+      "id": "static-science-red-planet",
       "category": "Science & Space",
-      "q": "What is the Sun?",
-      "a": "A star.",
+      "q": "Which planet is commonly called the Red Planet?",
+      "a": "Mars.",
       "options": [
-        "A planet.",
-        "A moon.",
-        "A star.",
-        "A comet."
+        "Mercury.",
+        "Venus.",
+        "Mars.",
+        "Jupiter."
+      ]
+    },
+    {
+      "id": "static-india-capital",
+      "category": "Indian General Knowledge",
+      "q": "What is the capital of India?",
+      "a": "New Delhi.",
+      "options": [
+        "New Delhi.",
+        "Kolkata",
+        "Chennai",
+        "Mumbai"
       ]
     }
   ]
