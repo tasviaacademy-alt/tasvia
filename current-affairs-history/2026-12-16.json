@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-16",
+  "month": "December 2026",
+  "title": "Daily Current Affairs",
+  "items": [
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "Three farmers climb BSNL tower near Vidhan Bhavan in Nagpur over financial aid demand",
+      "text": "Three farmers, including a woman, climb a BSNL tower in Nagpur demanding ₹2 lakh drought assistance as government pledges relief measures.",
+      "source": "The Hindu National, 2026-12-16",
+      "url": "https://www.thehindu.com/news/national/maharashtra/three-farmers-climb-bsnl-tower-near-vidhan-bhavan-in-nagpur-over-financial-aid-demand/article71821465.ece"
+    },
+    {
+      "category": "Sports",
+      "icon": "🏆",
+      "title": "IPL 2027 mini-auction LIVE: Matheesha Pathirana receives record highest bid in IPL history; goes to MI for ₹28 crore",
+      "text": "Former England all-rounder Ben Stokes will play for Kolkata Knight Riders and Nathan Smith to be with Chennai Super Kings",
+      "source": "The Hindu Sport, 2026-12-16",
+      "url": "https://www.thehindu.com/sport/cricket/indian-premier-league-2027-mini-auction-live-updates-december-16-2026/article71820743.ece"
+    },
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "India Justice Report flags 56,002 human rights complaints pending amid vacancies across 12 State commissions",
+      "text": "The study found declining institutional oversight as visits to prisons and other institutions fell from 117 in 2023-24 to 40 in 2025-26; staff shortages have further weakened investigations, the report suggested that across 23 SHRCs, investigation wings faced nearly 50% vacancies",
+      "source": "The Hindu National, 2026-12-16",
+      "url": "https://www.thehindu.com/news/national/india-justice-report-flags-56002-human-rights-complaints-pending-amid-vacancies-across-12-state-commissions/article71819444.ece"
+    },
+    {
+      "category": "Sports",
+      "icon": "🏆",
+      "title": "Matheesa Pathirana becomes most expensive signing in IPL history as Mumbai Indians bag him for ₹28 crore",
+      "text": "The 23-year-old, bought by Kolkata Knight Riders (KKR) for ₹18 crore last time, surpassed Indian wicketkeeping batter Rishabh Pant’s record",
+      "source": "The Hindu Sport, 2026-12-16",
+      "url": "https://www.thehindu.com/sport/cricket/ipl-auction-2027-matheesa-pathirana-mumbai-indians-record-bid-most-expensive/article71821527.ece"
+    },
+    {
+      "category": "Telangana",
+      "icon": "📰",
+      "title": "Water supply from Singur, Manjeera reservoirs may halt from January first week: Hyderabad Water Board MD",
+      "text": "Officials were asked to map agriculture borewells and other alternative water sources within 10 to 15 kilometres of Outer Ring Road (ORR). Plan to utilise private borewells would be formulated",
+      "source": "The Hindu Telangana, 2026-12-16",
+      "url": "https://www.thehindu.com/news/cities/Hyderabad/water-supply-from-singur-manjeera-reservoirs-may-halt-from-january-first-week-hyderabad-water-board-md/article71819818.ece"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "According to the report “Three farmers climb BSNL tower near Vidhan Bhavan in Nagpur over financial aid demand”, what monetary figure was mentioned?",
+      "a": "₹2 lakh"
+    },
+    {
+      "q": "According to the report “IPL 2027 mini-auction LIVE: Matheesha Pathirana receives record highest bid in IPL history; goes…”, what monetary figure was mentioned?",
+      "a": "₹28 crore"
+    },
+    {
+      "q": "What percentage was reported in the story “India Justice Report flags 56,002 human rights complaints pending amid vacancies across 12 State…”?",
+      "a": "50%"
+    },
+    {
+      "q": "According to the report “Matheesa Pathirana becomes most expensive signing in IPL history as Mumbai Indians bag him for…”, what monetary figure was mentioned?",
+      "a": "₹18 crore"
+    },
+    {
+      "q": "How many kilometres were mentioned in the story “Water supply from Singur, Manjeera reservoirs may halt from January first week: Hyderabad Water…”?",
+      "a": "15 kilometres"
+    }
+  ]
+}

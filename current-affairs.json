@@ -1,69 +1,69 @@
 {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "month": "December 2026",
   "title": "Daily Current Affairs",
   "items": [
     {
       "category": "India",
       "icon": "🇮🇳",
-      "title": "Bengal mine explosion LIVE: Workers allege gross safety protocol violations by private operator",
-      "text": "Follow The Hindu's live updates on the rescue operations underway after over 50 workers were trapped in a mine explosion in West Bengal's Asansol, on December 15, 2026",
-      "source": "The Hindu National, 2026-12-15",
-      "url": "https://www.thehindu.com/news/national/west-bengal/west-bengal-asansol-coal-mine-explosion-workers-trapped-rescue-operations-live-updates-december-15-2026/article71816419.ece"
+      "title": "Three farmers climb BSNL tower near Vidhan Bhavan in Nagpur over financial aid demand",
+      "text": "Three farmers, including a woman, climb a BSNL tower in Nagpur demanding ₹2 lakh drought assistance as government pledges relief measures.",
+      "source": "The Hindu National, 2026-12-16",
+      "url": "https://www.thehindu.com/news/national/maharashtra/three-farmers-climb-bsnl-tower-near-vidhan-bhavan-in-nagpur-over-financial-aid-demand/article71821465.ece"
     },
     {
-      "category": "Economy",
-      "icon": "💹",
-      "title": "SWELECT, Caelux join hands to develop high-efficiency solar panels",
-      "text": "The companies are targeting commercial production by 2028, with the new modules expected to achieve efficiencies of up to 29%",
-      "source": "The Hindu Business, 2026-12-15",
-      "url": "https://www.thehindu.com/business/Industry/swelect-caelux-join-hands-to-develop-high-efficiency-solar-panels/article71818603.ece"
+      "category": "Sports",
+      "icon": "🏆",
+      "title": "IPL 2027 mini-auction LIVE: Matheesha Pathirana receives record highest bid in IPL history; goes to MI for ₹28 crore",
+      "text": "Former England all-rounder Ben Stokes will play for Kolkata Knight Riders and Nathan Smith to be with Chennai Super Kings",
+      "source": "The Hindu Sport, 2026-12-16",
+      "url": "https://www.thehindu.com/sport/cricket/indian-premier-league-2027-mini-auction-live-updates-december-16-2026/article71820743.ece"
     },
     {
       "category": "India",
       "icon": "🇮🇳",
-      "title": "TTD earmarks 92% of darshan time for ordinary pilgrims during 10-day Vaikunta Dwara Darshan",
-      "text": "It aims to facilitate darshan for approximately 8.34 lakh devotees this year, against 7.83 lakh the previous year, through improved time management and scientifically assessed temple capacity",
-      "source": "The Hindu National, 2026-12-15",
-      "url": "https://www.thehindu.com/news/national/andhra-pradesh/ttd-earmarks-92-of-darshan-time-for-ordinary-pilgrims-during-10-day-vaikunta-dwara-darshan/article71818364.ece"
+      "title": "India Justice Report flags 56,002 human rights complaints pending amid vacancies across 12 State commissions",
+      "text": "The study found declining institutional oversight as visits to prisons and other institutions fell from 117 in 2023-24 to 40 in 2025-26; staff shortages have further weakened investigations, the report suggested that across 23 SHRCs, investigation wings faced nearly 50% vacancies",
+      "source": "The Hindu National, 2026-12-16",
+      "url": "https://www.thehindu.com/news/national/india-justice-report-flags-56002-human-rights-complaints-pending-amid-vacancies-across-12-state-commissions/article71819444.ece"
     },
     {
-      "category": "World",
-      "icon": "🌐",
-      "title": "EU lawmakers push for broader weakening of emission targets for cars",
-      "text": "Under pressure from an industry facing fierce competition from China, the commission suggested last year that the envisaged 100% cut in tailpipe emissions by 2035 be lowered to 90%, opening the door to the continued sale of some polluting vehicles.",
-      "source": "The Hindu International, 2026-12-15",
-      "url": "https://www.thehindu.com/sci-tech/energy-and-environment/eu-lawmakers-push-for-broader-weakening-of-emission-targets-for-cars/article71818479.ece"
+      "category": "Sports",
+      "icon": "🏆",
+      "title": "Matheesa Pathirana becomes most expensive signing in IPL history as Mumbai Indians bag him for ₹28 crore",
+      "text": "The 23-year-old, bought by Kolkata Knight Riders (KKR) for ₹18 crore last time, surpassed Indian wicketkeeping batter Rishabh Pant’s record",
+      "source": "The Hindu Sport, 2026-12-16",
+      "url": "https://www.thehindu.com/sport/cricket/ipl-auction-2027-matheesa-pathirana-mumbai-indians-record-bid-most-expensive/article71821527.ece"
     },
     {
-      "category": "Economy",
-      "icon": "💹",
-      "title": "India must accord gold strategic mineral status to unlock mining potential: WGC",
-      "text": "India imports about 650-800 tonnes of gold annually, with its import bill touching an estimated $71.98 billion in FY26. Domestic mine production remains a meagre 1.6 tonnes annually, accounting for less than 1% of global exploration spending.",
-      "source": "The Hindu Business, 2026-12-15",
-      "url": "https://www.thehindu.com/business/markets/india-must-accord-gold-strategic-mineral-status-to-unlock-mining-potential-wgc/article71817940.ece"
+      "category": "Telangana",
+      "icon": "📰",
+      "title": "Water supply from Singur, Manjeera reservoirs may halt from January first week: Hyderabad Water Board MD",
+      "text": "Officials were asked to map agriculture borewells and other alternative water sources within 10 to 15 kilometres of Outer Ring Road (ORR). Plan to utilise private borewells would be formulated",
+      "source": "The Hindu Telangana, 2026-12-16",
+      "url": "https://www.thehindu.com/news/cities/Hyderabad/water-supply-from-singur-manjeera-reservoirs-may-halt-from-january-first-week-hyderabad-water-board-md/article71819818.ece"
     }
   ],
   "quiz": [
     {
-      "q": "How many workers were mentioned in the story “Bengal mine explosion LIVE: Workers allege gross safety protocol violations by private operator”?",
-      "a": "50 workers"
+      "q": "According to the report “Three farmers climb BSNL tower near Vidhan Bhavan in Nagpur over financial aid demand”, what monetary figure was mentioned?",
+      "a": "₹2 lakh"
     },
     {
-      "q": "What percentage was reported in the story “SWELECT, Caelux join hands to develop high-efficiency solar panels”?",
-      "a": "29%"
+      "q": "According to the report “IPL 2027 mini-auction LIVE: Matheesha Pathirana receives record highest bid in IPL history; goes…”, what monetary figure was mentioned?",
+      "a": "₹28 crore"
     },
     {
-      "q": "What percentage was reported in the story “TTD earmarks 92% of darshan time for ordinary pilgrims during 10-day Vaikunta Dwara Darshan”?",
-      "a": "92%"
+      "q": "What percentage was reported in the story “India Justice Report flags 56,002 human rights complaints pending amid vacancies across 12 State…”?",
+      "a": "50%"
     },
     {
-      "q": "What percentage was reported in the story “EU lawmakers push for broader weakening of emission targets for cars”?",
-      "a": "100%"
+      "q": "According to the report “Matheesa Pathirana becomes most expensive signing in IPL history as Mumbai Indians bag him for…”, what monetary figure was mentioned?",
+      "a": "₹18 crore"
     },
     {
-      "q": "According to the report “India must accord gold strategic mineral status to unlock mining potential: WGC”, what monetary figure was mentioned?",
-      "a": "$71.98 billion"
+      "q": "How many kilometres were mentioned in the story “Water supply from Singur, Manjeera reservoirs may halt from January first week: Hyderabad Water…”?",
+      "a": "15 kilometres"
     }
   ]
 }
