@@ -1,69 +1,69 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "month": "December 2026",
   "title": "Daily Current Affairs",
   "items": [
     {
       "category": "India",
       "icon": "🇮🇳",
-      "title": "Expulsion of 2 inductees within 24 hours exposes discord in Haryana BJP",
-      "text": "Showing the door to leaders welcomed by the CM raises questions over who calls the shots in the party unit; State BJP president constitutes two panels in a bid to streamline the induction process",
-      "source": "The Hindu National, 2026-12-17",
-      "url": "https://www.thehindu.com/news/national/haryana/expulsion-of-2-inductees-within-24-hours-exposes-discord-in-haryana-bjp/article71823480.ece"
+      "title": "Seven arrested in Odisha-to-Hyderabad marijuana supply network",
+      "text": "Police seize 21 kg of marijuana, ₹2.95 lakh, two cars, a two-wheeler and seven mobile phones",
+      "source": "The Hindu National, 2026-12-18",
+      "url": "https://www.thehindu.com/news/national/telangana/seven-arrested-in-odisha-to-hyderabad-marijuana-supply-network/article71828085.ece"
     },
     {
       "category": "India",
       "icon": "🇮🇳",
-      "title": "SC says ‘air slightly better this time’, Delhi government affidavit shows 77.5% hospital admission surge in Deepavali month",
-      "text": "Field teams constituted by District Deputy Commissioners of the Delhi Police confiscated 8,391.279 kg of illegal crackers",
-      "source": "The Hindu National, 2026-12-17",
-      "url": "https://www.thehindu.com/news/cities/Delhi/sc-says-air-slightly-better-this-time-delhi-government-affidavit-shows-775-hospital-admission-surge-in-deepavali-month/article71822394.ece"
-    },
-    {
-      "category": "World",
-      "icon": "🌐",
-      "title": "Two Indians arrested with Nvidia chips worth over $200 million in stolen trucks",
-      "text": "Fox News reported that the FBI is investigating the case from the national security perspective",
-      "source": "The Hindu International, 2026-12-17",
-      "url": "https://www.thehindu.com/news/international/two-indians-arrested-with-nvidia-chips-worth-over-200-million-in-stolen-trucks/article71824488.ece"
-    },
-    {
-      "category": "World",
-      "icon": "🌐",
-      "title": "Russia hits Ukraine with deadly strikes despite start of prisoner swap",
-      "text": "The ballistic missile barrage on Tuesday (December 15, 2026) night also wounded 12 people and disrupted heating supplies in parts of Kyiv, the city’s mayor said, as temperatures fell below zero",
-      "source": "The Hindu International, 2026-12-16",
-      "url": "https://www.thehindu.com/news/international/russia-hits-ukraine-with-deadly-strikes-despite-start-of-prisoner-swap/article71824250.ece"
+      "title": "150 retired TTD employees felicitated on Pensioners’ Day",
+      "text": "TTD honors 150+ retired employees on Pensioners’ Day, highlighting welfare efforts and retirement dignity at a Tirupati ceremony.",
+      "source": "The Hindu National, 2026-12-18",
+      "url": "https://www.thehindu.com/news/national/andhra-pradesh/150-retired-ttd-employees-felicitated-on-pensioners-day/article71827760.ece"
     },
     {
       "category": "Sports",
       "icon": "🏆",
-      "title": "IPL mini auction: Pathirana, Siddharth fetch record bids; Baker strikes it rich",
-      "text": "The former becomes the highest-ever buy as MI spends a whopping ₹28 crore while the latter emerges the most expensive uncapped player; Andhra leggie Yeswanth, Bangladesh pacer Nahid and veteran all-rounder Stokes enter the 10-crore club",
-      "source": "The Hindu Sport, 2026-12-16",
-      "url": "https://www.thehindu.com/sport/cricket/ipl-mini-auction-pathirana-siddharth-fetch-record-bids-baker-strikes-it-rich/article71824041.ece"
+      "title": "Consortium completes acquisition of RCB",
+      "text": "Consortium-led group completes ₹16,660 crore acquisition of Royal Challengers Bangalore, including IPL and WPL teams, with leadership appointments.",
+      "source": "The Hindu Sport, 2026-12-18",
+      "url": "https://www.thehindu.com/sport/cricket/consortium-completes-acquisition-of-rcb/article71828576.ece"
+    },
+    {
+      "category": "Economy",
+      "icon": "💹",
+      "title": "India slashes windfall tax on diesel, jet fuel exports",
+      "text": "he windfall tax on diesel ‌exports was cut ‌to ⁠0.5 Indian rupees ($0.0054) a ⁠litre from 8 rupees, while that on aviation turbine fuel ​exports was ‌reduced to zero from 7.5 rupees a litre",
+      "source": "The Hindu Business, 2026-12-17",
+      "url": "https://www.thehindu.com/business/india-slashes-windfall-tax-on-diesel-jet-fuel-exports/article71828562.ece"
+    },
+    {
+      "category": "Sports",
+      "icon": "🏆",
+      "title": "IPL auction: Chennai Super Kings believes it has filled the gaps despite a quiet show",
+      "text": "Super Kings grabbed the limelight in the auction last year when they spent ₹14.20 crore each on uncapped talents Kartik Sharma and Prashant Veer, moves which yielded mixed results",
+      "source": "The Hindu Sport, 2026-12-17",
+      "url": "https://www.thehindu.com/sport/cricket/ipl-auction-chennai-super-kings-believes-it-has-filled-the-gaps-despite-a-quiet-show/article71827583.ece"
     }
   ],
   "quiz": [
     {
-      "q": "How many hours were mentioned in the story “Expulsion of 2 inductees within 24 hours exposes discord in Haryana BJP”?",
-      "a": "24 hours"
+      "q": "According to the report “Seven arrested in Odisha-to-Hyderabad marijuana supply network”, what monetary figure was mentioned?",
+      "a": "₹2.95 lakh"
     },
     {
-      "q": "What percentage was reported in the story “SC says ‘air slightly better this time’, Delhi government affidavit shows 77.5% hospital…”?",
-      "a": "77.5%"
+      "q": "According to the report “150 retired TTD employees felicitated on Pensioners’ Day”, what monetary figure was mentioned?",
+      "a": "rs 150"
     },
     {
-      "q": "According to the report “Two Indians arrested with Nvidia chips worth over $200 million in stolen trucks”, what monetary figure was mentioned?",
-      "a": "$200 million"
+      "q": "According to the report “Consortium completes acquisition of RCB”, what monetary figure was mentioned?",
+      "a": "₹16,660 crore"
     },
     {
-      "q": "How many people were mentioned in the story “Russia hits Ukraine with deadly strikes despite start of prisoner swap”?",
-      "a": "12 people"
+      "q": "According to the report “India slashes windfall tax on diesel, jet fuel exports”, what monetary figure was mentioned?",
+      "a": "$0.0054"
     },
     {
-      "q": "According to the report “IPL mini auction: Pathirana, Siddharth fetch record bids; Baker strikes it rich”, what monetary figure was mentioned?",
-      "a": "₹28 crore"
+      "q": "According to the report “IPL auction: Chennai Super Kings believes it has filled the gaps despite a quiet show”, what monetary figure was mentioned?",
+      "a": "₹14.20 crore"
     }
   ]
 }

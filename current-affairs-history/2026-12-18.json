@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-18",
+  "month": "December 2026",
+  "title": "Daily Current Affairs",
+  "items": [
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "Seven arrested in Odisha-to-Hyderabad marijuana supply network",
+      "text": "Police seize 21 kg of marijuana, ₹2.95 lakh, two cars, a two-wheeler and seven mobile phones",
+      "source": "The Hindu National, 2026-12-18",
+      "url": "https://www.thehindu.com/news/national/telangana/seven-arrested-in-odisha-to-hyderabad-marijuana-supply-network/article71828085.ece"
+    },
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "150 retired TTD employees felicitated on Pensioners’ Day",
+      "text": "TTD honors 150+ retired employees on Pensioners’ Day, highlighting welfare efforts and retirement dignity at a Tirupati ceremony.",
+      "source": "The Hindu National, 2026-12-18",
+      "url": "https://www.thehindu.com/news/national/andhra-pradesh/150-retired-ttd-employees-felicitated-on-pensioners-day/article71827760.ece"
+    },
+    {
+      "category": "Sports",
+      "icon": "🏆",
+      "title": "Consortium completes acquisition of RCB",
+      "text": "Consortium-led group completes ₹16,660 crore acquisition of Royal Challengers Bangalore, including IPL and WPL teams, with leadership appointments.",
+      "source": "The Hindu Sport, 2026-12-18",
+      "url": "https://www.thehindu.com/sport/cricket/consortium-completes-acquisition-of-rcb/article71828576.ece"
+    },
+    {
+      "category": "Economy",
+      "icon": "💹",
+      "title": "India slashes windfall tax on diesel, jet fuel exports",
+      "text": "he windfall tax on diesel ‌exports was cut ‌to ⁠0.5 Indian rupees ($0.0054) a ⁠litre from 8 rupees, while that on aviation turbine fuel ​exports was ‌reduced to zero from 7.5 rupees a litre",
+      "source": "The Hindu Business, 2026-12-17",
+      "url": "https://www.thehindu.com/business/india-slashes-windfall-tax-on-diesel-jet-fuel-exports/article71828562.ece"
+    },
+    {
+      "category": "Sports",
+      "icon": "🏆",
+      "title": "IPL auction: Chennai Super Kings believes it has filled the gaps despite a quiet show",
+      "text": "Super Kings grabbed the limelight in the auction last year when they spent ₹14.20 crore each on uncapped talents Kartik Sharma and Prashant Veer, moves which yielded mixed results",
+      "source": "The Hindu Sport, 2026-12-17",
+      "url": "https://www.thehindu.com/sport/cricket/ipl-auction-chennai-super-kings-believes-it-has-filled-the-gaps-despite-a-quiet-show/article71827583.ece"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "According to the report “Seven arrested in Odisha-to-Hyderabad marijuana supply network”, what monetary figure was mentioned?",
+      "a": "₹2.95 lakh"
+    },
+    {
+      "q": "According to the report “150 retired TTD employees felicitated on Pensioners’ Day”, what monetary figure was mentioned?",
+      "a": "rs 150"
+    },
+    {
+      "q": "According to the report “Consortium completes acquisition of RCB”, what monetary figure was mentioned?",
+      "a": "₹16,660 crore"
+    },
+    {
+      "q": "According to the report “India slashes windfall tax on diesel, jet fuel exports”, what monetary figure was mentioned?",
+      "a": "$0.0054"
+    },
+    {
+      "q": "According to the report “IPL auction: Chennai Super Kings believes it has filled the gaps despite a quiet show”, what monetary figure was mentioned?",
+      "a": "₹14.20 crore"
+    }
+  ]
+}
