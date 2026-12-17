@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-17",
+  "month": "December 2026",
+  "title": "Daily Current Affairs",
+  "items": [
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "Expulsion of 2 inductees within 24 hours exposes discord in Haryana BJP",
+      "text": "Showing the door to leaders welcomed by the CM raises questions over who calls the shots in the party unit; State BJP president constitutes two panels in a bid to streamline the induction process",
+      "source": "The Hindu National, 2026-12-17",
+      "url": "https://www.thehindu.com/news/national/haryana/expulsion-of-2-inductees-within-24-hours-exposes-discord-in-haryana-bjp/article71823480.ece"
+    },
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "SC says ‘air slightly better this time’, Delhi government affidavit shows 77.5% hospital admission surge in Deepavali month",
+      "text": "Field teams constituted by District Deputy Commissioners of the Delhi Police confiscated 8,391.279 kg of illegal crackers",
+      "source": "The Hindu National, 2026-12-17",
+      "url": "https://www.thehindu.com/news/cities/Delhi/sc-says-air-slightly-better-this-time-delhi-government-affidavit-shows-775-hospital-admission-surge-in-deepavali-month/article71822394.ece"
+    },
+    {
+      "category": "World",
+      "icon": "🌐",
+      "title": "Two Indians arrested with Nvidia chips worth over $200 million in stolen trucks",
+      "text": "Fox News reported that the FBI is investigating the case from the national security perspective",
+      "source": "The Hindu International, 2026-12-17",
+      "url": "https://www.thehindu.com/news/international/two-indians-arrested-with-nvidia-chips-worth-over-200-million-in-stolen-trucks/article71824488.ece"
+    },
+    {
+      "category": "World",
+      "icon": "🌐",
+      "title": "Russia hits Ukraine with deadly strikes despite start of prisoner swap",
+      "text": "The ballistic missile barrage on Tuesday (December 15, 2026) night also wounded 12 people and disrupted heating supplies in parts of Kyiv, the city’s mayor said, as temperatures fell below zero",
+      "source": "The Hindu International, 2026-12-16",
+      "url": "https://www.thehindu.com/news/international/russia-hits-ukraine-with-deadly-strikes-despite-start-of-prisoner-swap/article71824250.ece"
+    },
+    {
+      "category": "Sports",
+      "icon": "🏆",
+      "title": "IPL mini auction: Pathirana, Siddharth fetch record bids; Baker strikes it rich",
+      "text": "The former becomes the highest-ever buy as MI spends a whopping ₹28 crore while the latter emerges the most expensive uncapped player; Andhra leggie Yeswanth, Bangladesh pacer Nahid and veteran all-rounder Stokes enter the 10-crore club",
+      "source": "The Hindu Sport, 2026-12-16",
+      "url": "https://www.thehindu.com/sport/cricket/ipl-mini-auction-pathirana-siddharth-fetch-record-bids-baker-strikes-it-rich/article71824041.ece"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "How many hours were mentioned in the story “Expulsion of 2 inductees within 24 hours exposes discord in Haryana BJP”?",
+      "a": "24 hours"
+    },
+    {
+      "q": "What percentage was reported in the story “SC says ‘air slightly better this time’, Delhi government affidavit shows 77.5% hospital…”?",
+      "a": "77.5%"
+    },
+    {
+      "q": "According to the report “Two Indians arrested with Nvidia chips worth over $200 million in stolen trucks”, what monetary figure was mentioned?",
+      "a": "$200 million"
+    },
+    {
+      "q": "How many people were mentioned in the story “Russia hits Ukraine with deadly strikes despite start of prisoner swap”?",
+      "a": "12 people"
+    },
+    {
+      "q": "According to the report “IPL mini auction: Pathirana, Siddharth fetch record bids; Baker strikes it rich”, what monetary figure was mentioned?",
+      "a": "₹28 crore"
+    }
+  ]
+}
