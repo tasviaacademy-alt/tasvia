@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "date": "2026-12-17",
+  "title": "Daily General Knowledge",
+  "questions": [
+    {
+      "id": "static-india-national-song",
+      "category": "National Symbols",
+      "q": "Who wrote India's national song, Vande Mataram?",
+      "a": "Bankim Chandra Chattopadhyay.",
+      "options": [
+        "Bankim Chandra Chattopadhyay.",
+        "Sarojini Naidu.",
+        "Mahatma Gandhi.",
+        "Rabindranath Tagore."
+      ]
+    },
+    {
+      "id": "static-gk-human-heart",
+      "category": "Human Body",
+      "q": "How many chambers does the human heart have?",
+      "a": "Four.",
+      "options": [
+        "Three.",
+        "Two.",
+        "Four.",
+        "Five."
+      ]
+    },
+    {
+      "id": "static-literature-mahabharata",
+      "category": "Literature & Culture",
+      "q": "Who is traditionally credited with composing the Mahabharata?",
+      "a": "Vyasa.",
+      "options": [
+        "Vyasa.",
+        "Valmiki.",
+        "Kalidasa.",
+        "Tulsidas."
+      ]
+    },
+    {
+      "id": "static-gk-vitamin-sunlight",
+      "category": "Health & Science",
+      "q": "Which vitamin can the human body make when skin is exposed to sunlight?",
+      "a": "Vitamin D.",
+      "options": [
+        "Vitamin C.",
+        "Vitamin B12.",
+        "Vitamin A.",
+        "Vitamin D."
+      ]
+    },
+    {
+      "id": "static-environment-tree-gas",
+      "category": "Environment",
+      "q": "Which gas do green plants absorb from the air during photosynthesis?",
+      "a": "Carbon dioxide.",
+      "options": [
+        "Nitrogen.",
+        "Oxygen.",
+        "Hydrogen.",
+        "Carbon dioxide."
+      ]
+    }
+  ]
+}
