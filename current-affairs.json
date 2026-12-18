@@ -1,69 +1,69 @@
 {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "month": "December 2026",
   "title": "Daily Current Affairs",
   "items": [
     {
-      "category": "India",
-      "icon": "🇮🇳",
-      "title": "Seven arrested in Odisha-to-Hyderabad marijuana supply network",
-      "text": "Police seize 21 kg of marijuana, ₹2.95 lakh, two cars, a two-wheeler and seven mobile phones",
-      "source": "The Hindu National, 2026-12-18",
-      "url": "https://www.thehindu.com/news/national/telangana/seven-arrested-in-odisha-to-hyderabad-marijuana-supply-network/article71828085.ece"
+      "category": "World",
+      "icon": "🌐",
+      "title": "NY judge sentences Mangione to 35 years in prison in health exec killing",
+      "text": "Federal prosecutors had initially sought the death penalty against Mangione until the judge handling the case, Margaret Garnett, dismissed the charges that would have made him eligible for capital punishment",
+      "source": "The Hindu International, 2026-12-19",
+      "url": "https://www.thehindu.com/news/international/ny-judge-sentences-mangione-to-35-years-in-prison-in-health-exec-killing/article71832960.ece"
     },
     {
       "category": "India",
       "icon": "🇮🇳",
-      "title": "150 retired TTD employees felicitated on Pensioners’ Day",
-      "text": "TTD honors 150+ retired employees on Pensioners’ Day, highlighting welfare efforts and retirement dignity at a Tirupati ceremony.",
-      "source": "The Hindu National, 2026-12-18",
-      "url": "https://www.thehindu.com/news/national/andhra-pradesh/150-retired-ttd-employees-felicitated-on-pensioners-day/article71827760.ece"
+      "title": "Bengal mine explosion HIGHLIGHTS: 7 teams deployed underground for rescue operation",
+      "text": "Bodies of six more miners located, toll goes up to 42 as search and rescue operations continue",
+      "source": "The Hindu National, 2026-12-19",
+      "url": "https://www.thehindu.com/news/national/west-bengal/west-bengal-coal-mine-explosion-asansol-blast-rescue-operations-rising-death-toll-live-updates-december-18-2026/article71829643.ece"
     },
     {
-      "category": "Sports",
-      "icon": "🏆",
-      "title": "Consortium completes acquisition of RCB",
-      "text": "Consortium-led group completes ₹16,660 crore acquisition of Royal Challengers Bangalore, including IPL and WPL teams, with leadership appointments.",
-      "source": "The Hindu Sport, 2026-12-18",
-      "url": "https://www.thehindu.com/sport/cricket/consortium-completes-acquisition-of-rcb/article71828576.ece"
+      "category": "World",
+      "icon": "🌐",
+      "title": "Japan warns of possible major earthquake after magnitude 7.2 quake off Hokkaido",
+      "text": "Officials said the likelihood of a magnitude 8 quake occurring within one week has risen from 0.1% to 1%",
+      "source": "The Hindu International, 2026-12-19",
+      "url": "https://www.thehindu.com/news/international/japan-warns-of-possible-major-earthquake-after-magnitude-72-quake-off-hokkaido/article71832802.ece"
+    },
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "CBFC chairman engages with stakeholders in Chennai",
+      "text": "The participants requested “a simpler certification process and smoother title approvals” to which Mr. Vempati said that “99% of the guideline-compliant titles are approved with changes made only when objections arise”",
+      "source": "The Hindu National, 2026-12-19",
+      "url": "https://www.thehindu.com/news/national/tamil-nadu/cbfc-chairman-engages-with-stakeholders-in-chennai/article71832177.ece"
     },
     {
       "category": "Economy",
       "icon": "💹",
-      "title": "India slashes windfall tax on diesel, jet fuel exports",
-      "text": "he windfall tax on diesel ‌exports was cut ‌to ⁠0.5 Indian rupees ($0.0054) a ⁠litre from 8 rupees, while that on aviation turbine fuel ​exports was ‌reduced to zero from 7.5 rupees a litre",
-      "source": "The Hindu Business, 2026-12-17",
-      "url": "https://www.thehindu.com/business/india-slashes-windfall-tax-on-diesel-jet-fuel-exports/article71828562.ece"
-    },
-    {
-      "category": "Sports",
-      "icon": "🏆",
-      "title": "IPL auction: Chennai Super Kings believes it has filled the gaps despite a quiet show",
-      "text": "Super Kings grabbed the limelight in the auction last year when they spent ₹14.20 crore each on uncapped talents Kartik Sharma and Prashant Veer, moves which yielded mixed results",
-      "source": "The Hindu Sport, 2026-12-17",
-      "url": "https://www.thehindu.com/sport/cricket/ipl-auction-chennai-super-kings-believes-it-has-filled-the-gaps-despite-a-quiet-show/article71827583.ece"
+      "title": "India to allow 15 EU bank branches over four years under FTA",
+      "text": "EU-India FTA clears 15 EU bank branches in India over four years; boosts cross-border payments growth via UPI and European market access.",
+      "source": "The Hindu Business, 2026-12-18",
+      "url": "https://www.thehindu.com/business/Economy/india-to-allow-15-eu-bank-branches-over-four-years-under-fta/article71832614.ece"
     }
   ],
   "quiz": [
     {
-      "q": "According to the report “Seven arrested in Odisha-to-Hyderabad marijuana supply network”, what monetary figure was mentioned?",
-      "a": "₹2.95 lakh"
+      "q": "How many years were mentioned in the story “NY judge sentences Mangione to 35 years in prison in health exec killing”?",
+      "a": "35 years"
     },
     {
-      "q": "According to the report “150 retired TTD employees felicitated on Pensioners’ Day”, what monetary figure was mentioned?",
-      "a": "rs 150"
+      "q": "How many teams were mentioned in the story “Bengal mine explosion HIGHLIGHTS: 7 teams deployed underground for rescue operation”?",
+      "a": "7 teams"
     },
     {
-      "q": "According to the report “Consortium completes acquisition of RCB”, what monetary figure was mentioned?",
-      "a": "₹16,660 crore"
+      "q": "What percentage was reported in the story “Japan warns of possible major earthquake after magnitude 7.2 quake off Hokkaido”?",
+      "a": "0.1%"
     },
     {
-      "q": "According to the report “India slashes windfall tax on diesel, jet fuel exports”, what monetary figure was mentioned?",
-      "a": "$0.0054"
+      "q": "What percentage was reported in the story “CBFC chairman engages with stakeholders in Chennai”?",
+      "a": "99%"
     },
     {
-      "q": "According to the report “IPL auction: Chennai Super Kings believes it has filled the gaps despite a quiet show”, what monetary figure was mentioned?",
-      "a": "₹14.20 crore"
+      "q": "According to the report “India to allow 15 EU bank branches over four years under FTA”, what monetary figure was mentioned?",
+      "a": "rs 15"
     }
   ]
 }
