@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "date": "2026-12-19",
+  "title": "Daily General Knowledge",
+  "questions": [
+    {
+      "id": "static-gk-computer-keyboard",
+      "category": "Computers",
+      "q": "Which device is mainly used to type text into a computer?",
+      "a": "Keyboard.",
+      "options": [
+        "Keyboard.",
+        "Speaker.",
+        "Printer.",
+        "Monitor."
+      ]
+    },
+    {
+      "id": "static-gk-earth-satellite",
+      "category": "Science & Space",
+      "q": "What is Earth's natural satellite?",
+      "a": "The Moon.",
+      "options": [
+        "Mars.",
+        "The Sun.",
+        "The Moon.",
+        "Venus."
+      ]
+    },
+    {
+      "id": "static-fundamental-rights",
+      "category": "Indian Polity",
+      "q": "Which part of the Indian Constitution lists Fundamental Rights?",
+      "a": "Part III.",
+      "options": [
+        "Part II.",
+        "Part IV.",
+        "Part V.",
+        "Part III."
+      ]
+    },
+    {
+      "id": "static-gk-prime-meridian",
+      "category": "World Geography",
+      "q": "What is the line of longitude at 0 degrees called?",
+      "a": "The Prime Meridian.",
+      "options": [
+        "The Tropic of Cancer.",
+        "The Equator.",
+        "The International Date Line.",
+        "The Prime Meridian."
+      ]
+    },
+    {
+      "id": "static-computer-cpu",
+      "category": "Computer Basics",
+      "q": "What does CPU stand for?",
+      "a": "Central Processing Unit.",
+      "options": [
+        "Arithmetic Logic Unit.",
+        "Graphics Processing Unit.",
+        "Random Access Memory.",
+        "Central Processing Unit."
+      ]
+    }
+  ]
+}
