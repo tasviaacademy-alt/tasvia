@@ -1,69 +1,69 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "month": "December 2026",
   "title": "Daily Current Affairs",
   "items": [
     {
-      "category": "Sports",
-      "icon": "🏆",
-      "title": "India Women’s A set to take lead against England in one-off Test",
-      "text": "India Women’s A trails England by 5 runs after day one, led by Hasabnis and Patil in a tight one-off Test at Wankhede.",
-      "source": "The Hindu Sport, 2026-12-20",
-      "url": "https://www.thehindu.com/sport/cricket/india-womens-a-set-to-take-lead-against-england-in-one-off-test/article71836346.ece"
-    },
-    {
-      "category": "Sports",
-      "icon": "🏆",
-      "title": "Harmanpreet’s purple patch continues as India crush South Africa, seal series",
-      "text": "India, who have taken a 1-0 lead after defeating the hosts by 80 runs in the opening game in Paarl, will be hoping to take an unassailable lead in the three-match series",
-      "source": "The Hindu Sport, 2026-12-20",
-      "url": "https://www.thehindu.com/sport/cricket/india-south-africa-womens-one-day-cricket-match-december-19-2026/article71835166.ece"
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "Bank of Maharashtra cyber fraud: ₹9 crore traced-frozen, ₹2.5 crore back into original accounts",
+      "text": "The police are examining the technical aspects of the cyber intrusion, including its source, with the assistance of ethical hackers and technical experts.",
+      "source": "The Hindu National, 2026-12-21",
+      "url": "https://www.thehindu.com/news/national/maharashtra/bank-of-maharashtra-cyber-fraud-9-crore-traced-frozen-25-crore-back-into-original-accounts/article71839166.ece"
     },
     {
       "category": "India",
       "icon": "🇮🇳",
-      "title": "Absence of economic drivers pushes real-estate sector in Vijayawada into stagnant mode",
-      "text": "According to information from CREDAI, the sector reported 5 to 10 per cent growth this year compared with 2025, which is considered negligible; even brokers engaged in rental business have reported little to no activity this year",
+      "title": "Laser-lit weddings put pilots’ vision at risk near Delhi’s IGI Airport",
+      "text": "Delhi recorded 147 laser-interference incidents in 2025, accounting for nearly 30% of the incidents reported across 21 major airports; police say two to three complaints from ATC in the past 15–16 months yielded no actionable findings during ground verification.",
       "source": "The Hindu National, 2026-12-20",
-      "url": "https://www.thehindu.com/news/national/andhra-pradesh/absence-of-economic-drivers-pushes-real-estate-sector-in-vijayawada-into-stagnant-mode/article71835077.ece"
+      "url": "https://www.thehindu.com/news/cities/Delhi/laser-lit-weddings-put-pilots-vision-at-risk-near-delhis-igi-airport/article71838435.ece"
     },
     {
-      "category": "India",
-      "icon": "🇮🇳",
-      "title": "Cybercriminals siphon off ₹92 cr from Bank of Maharashtra; BCCI, State scheme accounts hit",
-      "text": "Cybercriminals siphon ₹92 crore from Bank of Maharashtra via portal vulnerabilities, impacting BCCI and government schemes in Pune.",
-      "source": "The Hindu National, 2026-12-20",
-      "url": "https://www.thehindu.com/news/national/maharashtra/cybercriminals-siphon-off-92-cr-from-bank-of-maharashtra-bcci-state-scheme-accounts-hit/article71836276.ece"
+      "category": "World",
+      "icon": "🌐",
+      "title": "Defence bill fails to advance despite a six-decade streak of passage in Congress",
+      "text": "The Senate has failed to advance an estimated $1 trillion defence policy bill in early morning voting",
+      "source": "The Hindu International, 2026-12-20",
+      "url": "https://www.thehindu.com/news/international/defence-bill-fails-to-advance-despite-a-six-decade-streak-of-passage-in-congress/article71838950.ece"
     },
     {
-      "category": "Economy",
-      "icon": "💹",
-      "title": "Battery Smart files draft papers for ₹1,650-crore IPO",
-      "text": "The proposed IPO comprises a fresh issue of equity shares worth ₹1,500 crore and an offer for sale (OFS) of ₹150 crore by existing shareholders, according to the Draft Red Herring Prospectus (DRHP)",
-      "source": "The Hindu Business, 2026-12-19",
-      "url": "https://www.thehindu.com/business/battery-smart-files-draft-papers-for-1650-crore-ipo/article71836135.ece"
+      "category": "Telangana",
+      "icon": "📰",
+      "title": "SCTPC preliminary written test records high attendance in Karimnagar, Khammam Police Commissionerate limits, Adilabad district",
+      "text": "SCTPC preliminary written test sees high attendance across Karimnagar, Khammam, and Adilabad with 92%+ turnout at multiple centres.",
+      "source": "The Hindu Telangana, 2026-12-20",
+      "url": "https://www.thehindu.com/news/national/telangana/sctpc-preliminary-written-test-records-high-attendance-in-karimnagar-khammam-police-commissionerate-limits-adilabad-district/article71838537.ece"
+    },
+    {
+      "category": "Sports",
+      "icon": "🏆",
+      "title": "AIFF has a shortfall of ₹51.8 crore, says new chief Praful",
+      "text": "He says the governing body may seek the assistance of the Asian Football Confederation, FIFA and the Indian government regarding the impending dues",
+      "source": "The Hindu Sport, 2026-12-20",
+      "url": "https://www.thehindu.com/sport/football/has-a-shortfall-of-518-crore-says-new-chief-praful/article71838597.ece"
     }
   ],
   "quiz": [
     {
-      "q": "How many runs were mentioned in the story “India Women’s A set to take lead against England in one-off Test”?",
-      "a": "5 runs"
+      "q": "According to the report “Bank of Maharashtra cyber fraud: ₹9 crore traced-frozen, ₹2.5 crore back into original accounts”, what monetary figure was mentioned?",
+      "a": "₹9 crore"
     },
     {
-      "q": "How many runs were mentioned in the story “Harmanpreet’s purple patch continues as India crush South Africa, seal series”?",
-      "a": "80 runs"
+      "q": "What percentage was reported in the story “Laser-lit weddings put pilots’ vision at risk near Delhi’s IGI Airport”?",
+      "a": "30%"
     },
     {
-      "q": "What percentage was reported in the story “Absence of economic drivers pushes real-estate sector in Vijayawada into stagnant mode”?",
-      "a": "10 per cent"
+      "q": "According to the report “Defence bill fails to advance despite a six-decade streak of passage in Congress”, what monetary figure was mentioned?",
+      "a": "$1 trillion"
     },
     {
-      "q": "According to the report “Cybercriminals siphon off ₹92 cr from Bank of Maharashtra; BCCI, State scheme accounts hit”, what monetary figure was mentioned?",
-      "a": "₹92 crore"
+      "q": "What percentage was reported in the story “SCTPC preliminary written test records high attendance in Karimnagar, Khammam Police…”?",
+      "a": "92%"
     },
     {
-      "q": "According to the report “Battery Smart files draft papers for ₹1,650-crore IPO”, what monetary figure was mentioned?",
-      "a": "₹1,500 crore"
+      "q": "According to the report “AIFF has a shortfall of ₹51.8 crore, says new chief Praful”, what monetary figure was mentioned?",
+      "a": "₹51.8 crore"
     }
   ]
 }
