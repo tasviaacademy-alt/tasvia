@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "date": "2026-12-21",
+  "title": "Daily General Knowledge",
+  "questions": [
+    {
+      "id": "static-earth-satellite",
+      "category": "Astronomy",
+      "q": "What is Earth's natural satellite?",
+      "a": "The Moon.",
+      "options": [
+        "The Moon.",
+        "Mars.",
+        "The Sun.",
+        "Venus."
+      ]
+    },
+    {
+      "id": "static-space-isro",
+      "category": "Science & Space",
+      "q": "What is the name of India's national space agency?",
+      "a": "ISRO (Indian Space Research Organisation).",
+      "options": [
+        "DRDO (Defence Research and Development Organisation).",
+        "BARC (Bhabha Atomic Research Centre).",
+        "CSIR (Council of Scientific and Industrial Research).",
+        "ISRO (Indian Space Research Organisation)."
+      ]
+    },
+    {
+      "id": "static-indian-parliament",
+      "category": "Indian Polity",
+      "q": "What are the two houses of the Parliament of India?",
+      "a": "Lok Sabha and Rajya Sabha.",
+      "options": [
+        "Lok Sabha and Rajya Sabha.",
+        "Lok Sabha and Vidhan Sabha.",
+        "Rajya Sabha and the Supreme Court.",
+        "Lok Sabha and the Cabinet."
+      ]
+    },
+    {
+      "id": "static-gk-temperature-instrument",
+      "category": "Science",
+      "q": "Which instrument is used to measure temperature?",
+      "a": "A thermometer.",
+      "options": [
+        "A telescope.",
+        "A barometer.",
+        "A compass.",
+        "A thermometer."
+      ]
+    },
+    {
+      "id": "static-computer-www",
+      "category": "Computer Basics",
+      "q": "What does WWW stand for?",
+      "a": "World Wide Web.",
+      "options": [
+        "World Wide Web.",
+        "Wide World Web.",
+        "Wireless World Web.",
+        "World Web Window."
+      ]
+    }
+  ]
+}
