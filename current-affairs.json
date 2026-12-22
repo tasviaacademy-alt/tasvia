@@ -1,69 +1,69 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "month": "December 2026",
   "title": "Daily Current Affairs",
   "items": [
     {
       "category": "India",
       "icon": "🇮🇳",
-      "title": "Bank of Maharashtra cyber fraud: ₹9 crore traced-frozen, ₹2.5 crore back into original accounts",
-      "text": "The police are examining the technical aspects of the cyber intrusion, including its source, with the assistance of ethical hackers and technical experts.",
-      "source": "The Hindu National, 2026-12-21",
-      "url": "https://www.thehindu.com/news/national/maharashtra/bank-of-maharashtra-cyber-fraud-9-crore-traced-frozen-25-crore-back-into-original-accounts/article71839166.ece"
+      "title": "NIA recovers ammunition in 2021 Lanjhi IED blast case of Jharkhand",
+      "text": "NIA recovers 611 rounds of live ammunition linked to 2021 Lanjhi IED blast in Jharkhand, amid ongoing investigations.",
+      "source": "The Hindu National, 2026-12-22",
+      "url": "https://www.thehindu.com/news/national/bihar/nia-recovers-ammunition-in-2021-lanjhi-ied-blast-case-of-jharkhand/article71842982.ece"
     },
     {
       "category": "India",
       "icon": "🇮🇳",
-      "title": "Laser-lit weddings put pilots’ vision at risk near Delhi’s IGI Airport",
-      "text": "Delhi recorded 147 laser-interference incidents in 2025, accounting for nearly 30% of the incidents reported across 21 major airports; police say two to three complaints from ATC in the past 15–16 months yielded no actionable findings during ground verification.",
-      "source": "The Hindu National, 2026-12-20",
-      "url": "https://www.thehindu.com/news/cities/Delhi/laser-lit-weddings-put-pilots-vision-at-risk-near-delhis-igi-airport/article71838435.ece"
-    },
-    {
-      "category": "World",
-      "icon": "🌐",
-      "title": "Defence bill fails to advance despite a six-decade streak of passage in Congress",
-      "text": "The Senate has failed to advance an estimated $1 trillion defence policy bill in early morning voting",
-      "source": "The Hindu International, 2026-12-20",
-      "url": "https://www.thehindu.com/news/international/defence-bill-fails-to-advance-despite-a-six-decade-streak-of-passage-in-congress/article71838950.ece"
-    },
-    {
-      "category": "Telangana",
-      "icon": "📰",
-      "title": "SCTPC preliminary written test records high attendance in Karimnagar, Khammam Police Commissionerate limits, Adilabad district",
-      "text": "SCTPC preliminary written test sees high attendance across Karimnagar, Khammam, and Adilabad with 92%+ turnout at multiple centres.",
-      "source": "The Hindu Telangana, 2026-12-20",
-      "url": "https://www.thehindu.com/news/national/telangana/sctpc-preliminary-written-test-records-high-attendance-in-karimnagar-khammam-police-commissionerate-limits-adilabad-district/article71838537.ece"
+      "title": "Mumbai Police freeze assets worth ₹4.51 crore in drug trafficking case",
+      "text": "The assets include 20 flats across Mumbai, Virar and Gujarat, bank deposits and seized cash; the two accused have 30 previous cases registered against them",
+      "source": "The Hindu National, 2026-12-22",
+      "url": "https://www.thehindu.com/news/national/maharashtra/mumbai-police-freeze-assets-worth-451-crore-in-drug-trafficking-case/article71842981.ece"
     },
     {
       "category": "Sports",
       "icon": "🏆",
-      "title": "AIFF has a shortfall of ₹51.8 crore, says new chief Praful",
-      "text": "He says the governing body may seek the assistance of the Asian Football Confederation, FIFA and the Indian government regarding the impending dues",
-      "source": "The Hindu Sport, 2026-12-20",
-      "url": "https://www.thehindu.com/sport/football/has-a-shortfall-of-518-crore-says-new-chief-praful/article71838597.ece"
+      "title": "New Zealand claim Adelaide cliffhanger for first test win over Australia in 15 years",
+      "text": "Australia were cruising at 223 for three in the final session but a ​brilliant run-out by Glenn Phillips turned the match, allowing Matt Fisher and Rachin Ravindra to emerge heroes with ⁠the ball.",
+      "source": "The Hindu Sport, 2026-12-22",
+      "url": "https://www.thehindu.com/sport/cricket/new-zealand-claim-adelaide-cliffhanger-for-first-test-win-over-australia-in-15-years/article71842761.ece"
+    },
+    {
+      "category": "Economy",
+      "icon": "💹",
+      "title": "Core sector growth falls to six-month low of 4.55% in November on waning base effect",
+      "text": "Eight of the nine sectors in the Index of Core Industries slowed in November as compared to their performance in October; refinery products sector grows by 5%, driven likely by exports",
+      "source": "The Hindu Business, 2026-12-21",
+      "url": "https://www.thehindu.com/business/Industry/core-sector-growth-falls-to-six-month-low-of-455-in-november-on-waning-base-effect/article71842238.ece"
+    },
+    {
+      "category": "Economy",
+      "icon": "💹",
+      "title": "Four projects approved under ₹37,500-crore coal gasification scheme",
+      "text": "The current ₹37,500 crore incentive package – approved in May this year – received nine applications till date across two sixty-day rolling application windows.",
+      "source": "The Hindu Business, 2026-12-21",
+      "url": "https://www.thehindu.com/business/Economy/four-projects-approved-under-37500-crore-coal-gasification-scheme/article71842420.ece"
     }
   ],
   "quiz": [
     {
-      "q": "According to the report “Bank of Maharashtra cyber fraud: ₹9 crore traced-frozen, ₹2.5 crore back into original accounts”, what monetary figure was mentioned?",
-      "a": "₹9 crore"
+      "q": "According to the report “NIA recovers ammunition in 2021 Lanjhi IED blast case of Jharkhand”, what monetary figure was mentioned?",
+      "a": "rs 611"
     },
     {
-      "q": "What percentage was reported in the story “Laser-lit weddings put pilots’ vision at risk near Delhi’s IGI Airport”?",
-      "a": "30%"
+      "q": "According to the report “Mumbai Police freeze assets worth ₹4.51 crore in drug trafficking case”, what monetary figure was mentioned?",
+      "a": "₹4.51 crore"
     },
     {
-      "q": "According to the report “Defence bill fails to advance despite a six-decade streak of passage in Congress”, what monetary figure was mentioned?",
-      "a": "$1 trillion"
+      "q": "How many years were mentioned in the story “New Zealand claim Adelaide cliffhanger for first test win over Australia in 15 years”?",
+      "a": "15 years"
     },
     {
-      "q": "What percentage was reported in the story “SCTPC preliminary written test records high attendance in Karimnagar, Khammam Police…”?",
-      "a": "92%"
+      "q": "What percentage was reported in the story “Core sector growth falls to six-month low of 4.55% in November on waning base effect”?",
+      "a": "4.55%"
     },
     {
-      "q": "According to the report “AIFF has a shortfall of ₹51.8 crore, says new chief Praful”, what monetary figure was mentioned?",
-      "a": "₹51.8 crore"
+      "q": "According to the report “Four projects approved under ₹37,500-crore coal gasification scheme”, what monetary figure was mentioned?",
+      "a": "₹37,500 crore"
     }
   ]
 }
