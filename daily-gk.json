@@ -1,66 +1,66 @@
 {
   "schemaVersion": 3,
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "title": "Daily General Knowledge",
   "questions": [
     {
-      "id": "static-earth-satellite",
-      "category": "Astronomy",
-      "q": "What is Earth's natural satellite?",
-      "a": "The Moon.",
-      "options": [
-        "The Moon.",
-        "Mars.",
-        "The Sun.",
-        "Venus."
-      ]
-    },
-    {
-      "id": "static-space-isro",
-      "category": "Science & Space",
-      "q": "What is the name of India's national space agency?",
-      "a": "ISRO (Indian Space Research Organisation).",
-      "options": [
-        "DRDO (Defence Research and Development Organisation).",
-        "BARC (Bhabha Atomic Research Centre).",
-        "CSIR (Council of Scientific and Industrial Research).",
-        "ISRO (Indian Space Research Organisation)."
-      ]
-    },
-    {
-      "id": "static-indian-parliament",
+      "id": "static-gk-indian-parliament",
       "category": "Indian Polity",
-      "q": "What are the two houses of the Parliament of India?",
-      "a": "Lok Sabha and Rajya Sabha.",
+      "q": "What is the lower house of India's Parliament called?",
+      "a": "Lok Sabha.",
       "options": [
-        "Lok Sabha and Rajya Sabha.",
-        "Lok Sabha and Vidhan Sabha.",
-        "Rajya Sabha and the Supreme Court.",
-        "Lok Sabha and the Cabinet."
+        "Rajya Sabha.",
+        "Gram Sabha.",
+        "Lok Sabha.",
+        "Vidhan Parishad."
       ]
     },
     {
-      "id": "static-gk-temperature-instrument",
-      "category": "Science",
-      "q": "Which instrument is used to measure temperature?",
-      "a": "A thermometer.",
+      "id": "static-biodiversity",
+      "category": "Environment",
+      "q": "What does biodiversity mean?",
+      "a": "The variety of living organisms in an area or on Earth.",
       "options": [
-        "A telescope.",
-        "A barometer.",
-        "A compass.",
-        "A thermometer."
+        "The number of buildings in a city.",
+        "The variety of living organisms in an area or on Earth.",
+        "The amount of rainfall in a year.",
+        "The movement of water through the atmosphere."
       ]
     },
     {
-      "id": "static-computer-www",
-      "category": "Computer Basics",
-      "q": "What does WWW stand for?",
-      "a": "World Wide Web.",
+      "id": "static-dandi-march",
+      "category": "Indian History",
+      "q": "Who led the Dandi March in 1930?",
+      "a": "Mahatma Gandhi.",
       "options": [
-        "World Wide Web.",
-        "Wide World Web.",
-        "Wireless World Web.",
-        "World Web Window."
+        "Sardar Vallabhbhai Patel.",
+        "Mahatma Gandhi.",
+        "Jawaharlal Nehru.",
+        "Subhas Chandra Bose."
+      ]
+    },
+    {
+      "id": "static-national-anthem",
+      "category": "Indian Culture",
+      "q": "Who wrote the Indian national anthem, Jana Gana Mana?",
+      "a": "Rabindranath Tagore.",
+      "options": [
+        "Subhas Chandra Bose.",
+        "Sarojini Naidu.",
+        "Bankim Chandra Chattopadhyay.",
+        "Rabindranath Tagore."
+      ]
+    },
+    {
+      "id": "static-gk-solar-system-sun",
+      "category": "Science & Space",
+      "q": "Which star is at the centre of our solar system?",
+      "a": "The Sun.",
+      "options": [
+        "Sirius.",
+        "Polaris.",
+        "Alpha Centauri.",
+        "The Sun."
       ]
     }
   ]
