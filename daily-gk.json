@@ -1,66 +1,66 @@
 {
   "schemaVersion": 3,
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "title": "Daily General Knowledge",
   "questions": [
     {
-      "id": "static-gk-indian-parliament",
-      "category": "Indian Polity",
-      "q": "What is the lower house of India's Parliament called?",
-      "a": "Lok Sabha.",
-      "options": [
-        "Rajya Sabha.",
-        "Gram Sabha.",
-        "Lok Sabha.",
-        "Vidhan Parishad."
-      ]
-    },
-    {
-      "id": "static-biodiversity",
+      "id": "static-ozone",
       "category": "Environment",
-      "q": "What does biodiversity mean?",
-      "a": "The variety of living organisms in an area or on Earth.",
+      "q": "Which atmospheric layer helps protect Earth from much of the Sun's harmful ultraviolet radiation?",
+      "a": "The ozone layer.",
       "options": [
-        "The number of buildings in a city.",
-        "The variety of living organisms in an area or on Earth.",
-        "The amount of rainfall in a year.",
-        "The movement of water through the atmosphere."
+        "The mesosphere.",
+        "The troposphere.",
+        "The thermosphere.",
+        "The ozone layer."
       ]
     },
     {
-      "id": "static-dandi-march",
-      "category": "Indian History",
-      "q": "Who led the Dandi March in 1930?",
-      "a": "Mahatma Gandhi.",
+      "id": "static-economics-currency",
+      "category": "Economics",
+      "q": "What is the currency of India?",
+      "a": "The Indian rupee.",
       "options": [
-        "Sardar Vallabhbhai Patel.",
-        "Mahatma Gandhi.",
-        "Jawaharlal Nehru.",
-        "Subhas Chandra Bose."
+        "The Bangladeshi taka.",
+        "The Sri Lankan rupee.",
+        "The Indian rupee.",
+        "The Nepalese rupee."
       ]
     },
     {
-      "id": "static-national-anthem",
-      "category": "Indian Culture",
-      "q": "Who wrote the Indian national anthem, Jana Gana Mana?",
-      "a": "Rabindranath Tagore.",
+      "id": "static-gk-si-force",
+      "category": "Physics",
+      "q": "What is the SI unit of force?",
+      "a": "Newton.",
       "options": [
-        "Subhas Chandra Bose.",
-        "Sarojini Naidu.",
-        "Bankim Chandra Chattopadhyay.",
-        "Rabindranath Tagore."
+        "Joule.",
+        "Watt.",
+        "Newton.",
+        "Pascal."
       ]
     },
     {
-      "id": "static-gk-solar-system-sun",
+      "id": "static-science-sun-star",
       "category": "Science & Space",
-      "q": "Which star is at the centre of our solar system?",
-      "a": "The Sun.",
+      "q": "What is the Sun?",
+      "a": "A star.",
       "options": [
-        "Sirius.",
-        "Polaris.",
-        "Alpha Centauri.",
-        "The Sun."
+        "A star.",
+        "A moon.",
+        "A planet.",
+        "A comet."
+      ]
+    },
+    {
+      "id": "static-gk-telangana-capital",
+      "category": "Telangana GK",
+      "q": "What is the capital city of Telangana?",
+      "a": "Hyderabad.",
+      "options": [
+        "Warangal.",
+        "Karimnagar.",
+        "Hyderabad.",
+        "Nizamabad."
       ]
     }
   ]

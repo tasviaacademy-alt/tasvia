@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "date": "2026-12-23",
+  "title": "Daily General Knowledge",
+  "questions": [
+    {
+      "id": "static-ozone",
+      "category": "Environment",
+      "q": "Which atmospheric layer helps protect Earth from much of the Sun's harmful ultraviolet radiation?",
+      "a": "The ozone layer.",
+      "options": [
+        "The mesosphere.",
+        "The troposphere.",
+        "The thermosphere.",
+        "The ozone layer."
+      ]
+    },
+    {
+      "id": "static-economics-currency",
+      "category": "Economics",
+      "q": "What is the currency of India?",
+      "a": "The Indian rupee.",
+      "options": [
+        "The Bangladeshi taka.",
+        "The Sri Lankan rupee.",
+        "The Indian rupee.",
+        "The Nepalese rupee."
+      ]
+    },
+    {
+      "id": "static-gk-si-force",
+      "category": "Physics",
+      "q": "What is the SI unit of force?",
+      "a": "Newton.",
+      "options": [
+        "Joule.",
+        "Watt.",
+        "Newton.",
+        "Pascal."
+      ]
+    },
+    {
+      "id": "static-science-sun-star",
+      "category": "Science & Space",
+      "q": "What is the Sun?",
+      "a": "A star.",
+      "options": [
+        "A star.",
+        "A moon.",
+        "A planet.",
+        "A comet."
+      ]
+    },
+    {
+      "id": "static-gk-telangana-capital",
+      "category": "Telangana GK",
+      "q": "What is the capital city of Telangana?",
+      "a": "Hyderabad.",
+      "options": [
+        "Warangal.",
+        "Karimnagar.",
+        "Hyderabad.",
+        "Nizamabad."
+      ]
+    }
+  ]
+}
