@@ -1,69 +1,69 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "month": "December 2026",
   "title": "Daily Current Affairs",
   "items": [
     {
-      "category": "India",
-      "icon": "🇮🇳",
-      "title": "NIA recovers ammunition in 2021 Lanjhi IED blast case of Jharkhand",
-      "text": "NIA recovers 611 rounds of live ammunition linked to 2021 Lanjhi IED blast in Jharkhand, amid ongoing investigations.",
-      "source": "The Hindu National, 2026-12-22",
-      "url": "https://www.thehindu.com/news/national/bihar/nia-recovers-ammunition-in-2021-lanjhi-ied-blast-case-of-jharkhand/article71842982.ece"
-    },
-    {
-      "category": "India",
-      "icon": "🇮🇳",
-      "title": "Mumbai Police freeze assets worth ₹4.51 crore in drug trafficking case",
-      "text": "The assets include 20 flats across Mumbai, Virar and Gujarat, bank deposits and seized cash; the two accused have 30 previous cases registered against them",
-      "source": "The Hindu National, 2026-12-22",
-      "url": "https://www.thehindu.com/news/national/maharashtra/mumbai-police-freeze-assets-worth-451-crore-in-drug-trafficking-case/article71842981.ece"
-    },
-    {
       "category": "Sports",
       "icon": "🏆",
-      "title": "New Zealand claim Adelaide cliffhanger for first test win over Australia in 15 years",
-      "text": "Australia were cruising at 223 for three in the final session but a ​brilliant run-out by Glenn Phillips turned the match, allowing Matt Fisher and Rachin Ravindra to emerge heroes with ⁠the ball.",
-      "source": "The Hindu Sport, 2026-12-22",
-      "url": "https://www.thehindu.com/sport/cricket/new-zealand-claim-adelaide-cliffhanger-for-first-test-win-over-australia-in-15-years/article71842761.ece"
+      "title": "Mandhana, Shafali's hit centuries as India complete 3-0 clean sweep of South Africa",
+      "text": "Courtesy of Mandhana's silken 137 off 117 balls and Shafali's destructive 131 off 119 balls, India piled up a massive 378 for 5 in 50 overs.",
+      "source": "The Hindu Sport, 2026-12-23",
+      "url": "https://www.thehindu.com/sport/cricket/mandhana-shafalis-hit-centuries-as-india-complete-3-0-clean-sweep-of-south-africa/article71846820.ece"
+    },
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "Karnataka legislature passes resolution rejecting delimitation-linked Constitution amendment amid BJP protests",
+      "text": "The resolution welcomed the reservation of 33% of seats for women in the Lok Sabha and State Assemblies, but rejected the 132nd Constitution Amendment Bill, 2026",
+      "source": "The Hindu National, 2026-12-23",
+      "url": "https://www.thehindu.com/news/national/karnataka/karnataka-legislature-passes-resolution-rejecting-delimitation-linked-constitution-amendment-amid-bjp-protests/article71844550.ece"
+    },
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "DVAC conducts searches at former DMK Minister Sakkarapani’s residence in disproportionate assets case",
+      "text": "The Dindigul unit of the DVAC has registered a case against the former Minister for Food and Civil Supplies and his wife, Rajalakshmi, for allegedly amassing assets worth ₹10.19 crore, disproportionate to the known sources of their income",
+      "source": "The Hindu National, 2026-12-23",
+      "url": "https://www.thehindu.com/news/national/tamil-nadu/dvac-conducts-searches-at-former-minister-sakkarapanis-residence-in-disproportionate-assets-case/article71844181.ece"
     },
     {
       "category": "Economy",
       "icon": "💹",
-      "title": "Core sector growth falls to six-month low of 4.55% in November on waning base effect",
-      "text": "Eight of the nine sectors in the Index of Core Industries slowed in November as compared to their performance in October; refinery products sector grows by 5%, driven likely by exports",
-      "source": "The Hindu Business, 2026-12-21",
-      "url": "https://www.thehindu.com/business/Industry/core-sector-growth-falls-to-six-month-low-of-455-in-november-on-waning-base-effect/article71842238.ece"
+      "title": "Aditya Birla Group completes ₹17,200 crore Sprng Energy acquisition from Shell",
+      "text": "The transaction, announced on July 13, 2026, valued Sprng Energy at an enterprise value of ₹17,200 crore. Shell separately confirmed that it received $1.6 billion in cash proceeds upon completion",
+      "source": "The Hindu Business, 2026-12-22",
+      "url": "https://www.thehindu.com/business/Industry/aditya-birla-group-completes-17200-crore-sprng-energy-acquisition-from-shell/article71846534.ece"
     },
     {
-      "category": "Economy",
-      "icon": "💹",
-      "title": "Four projects approved under ₹37,500-crore coal gasification scheme",
-      "text": "The current ₹37,500 crore incentive package – approved in May this year – received nine applications till date across two sixty-day rolling application windows.",
-      "source": "The Hindu Business, 2026-12-21",
-      "url": "https://www.thehindu.com/business/Economy/four-projects-approved-under-37500-crore-coal-gasification-scheme/article71842420.ece"
+      "category": "World",
+      "icon": "🌐",
+      "title": "Sri Lanka to crack down on visa overstays, illegal tourism business",
+      "text": "Tourism attracted 2.3 million visitors and earned $3.2 billion last year ‌for the island nation famous for its pristine beaches, ancient temples and ‌sprawling tea plantations",
+      "source": "The Hindu International, 2026-12-22",
+      "url": "https://www.thehindu.com/news/international/sri-lanka-to-crack-down-on-visa-overstays-illegal-tourism-business/article71846404.ece"
     }
   ],
   "quiz": [
     {
-      "q": "According to the report “NIA recovers ammunition in 2021 Lanjhi IED blast case of Jharkhand”, what monetary figure was mentioned?",
-      "a": "rs 611"
+      "q": "What score did South Africa make in the reported match?",
+      "a": "137 runs off 117 balls"
     },
     {
-      "q": "According to the report “Mumbai Police freeze assets worth ₹4.51 crore in drug trafficking case”, what monetary figure was mentioned?",
-      "a": "₹4.51 crore"
+      "q": "What percentage was reported in the story “Karnataka legislature passes resolution rejecting delimitation-linked Constitution amendment…”?",
+      "a": "33%"
     },
     {
-      "q": "How many years were mentioned in the story “New Zealand claim Adelaide cliffhanger for first test win over Australia in 15 years”?",
-      "a": "15 years"
+      "q": "According to the report “DVAC conducts searches at former DMK Minister Sakkarapani’s residence in disproportionate assets…”, what monetary figure was mentioned?",
+      "a": "₹10.19 crore"
     },
     {
-      "q": "What percentage was reported in the story “Core sector growth falls to six-month low of 4.55% in November on waning base effect”?",
-      "a": "4.55%"
+      "q": "According to the report “Aditya Birla Group completes ₹17,200 crore Sprng Energy acquisition from Shell”, what monetary figure was mentioned?",
+      "a": "₹17,200 crore"
     },
     {
-      "q": "According to the report “Four projects approved under ₹37,500-crore coal gasification scheme”, what monetary figure was mentioned?",
-      "a": "₹37,500 crore"
+      "q": "According to the report “Sri Lanka to crack down on visa overstays, illegal tourism business”, what monetary figure was mentioned?",
+      "a": "$3.2 billion"
     }
   ]
 }

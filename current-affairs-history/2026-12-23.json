@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-23",
+  "month": "December 2026",
+  "title": "Daily Current Affairs",
+  "items": [
+    {
+      "category": "Sports",
+      "icon": "🏆",
+      "title": "Mandhana, Shafali's hit centuries as India complete 3-0 clean sweep of South Africa",
+      "text": "Courtesy of Mandhana's silken 137 off 117 balls and Shafali's destructive 131 off 119 balls, India piled up a massive 378 for 5 in 50 overs.",
+      "source": "The Hindu Sport, 2026-12-23",
+      "url": "https://www.thehindu.com/sport/cricket/mandhana-shafalis-hit-centuries-as-india-complete-3-0-clean-sweep-of-south-africa/article71846820.ece"
+    },
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "Karnataka legislature passes resolution rejecting delimitation-linked Constitution amendment amid BJP protests",
+      "text": "The resolution welcomed the reservation of 33% of seats for women in the Lok Sabha and State Assemblies, but rejected the 132nd Constitution Amendment Bill, 2026",
+      "source": "The Hindu National, 2026-12-23",
+      "url": "https://www.thehindu.com/news/national/karnataka/karnataka-legislature-passes-resolution-rejecting-delimitation-linked-constitution-amendment-amid-bjp-protests/article71844550.ece"
+    },
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "DVAC conducts searches at former DMK Minister Sakkarapani’s residence in disproportionate assets case",
+      "text": "The Dindigul unit of the DVAC has registered a case against the former Minister for Food and Civil Supplies and his wife, Rajalakshmi, for allegedly amassing assets worth ₹10.19 crore, disproportionate to the known sources of their income",
+      "source": "The Hindu National, 2026-12-23",
+      "url": "https://www.thehindu.com/news/national/tamil-nadu/dvac-conducts-searches-at-former-minister-sakkarapanis-residence-in-disproportionate-assets-case/article71844181.ece"
+    },
+    {
+      "category": "Economy",
+      "icon": "💹",
+      "title": "Aditya Birla Group completes ₹17,200 crore Sprng Energy acquisition from Shell",
+      "text": "The transaction, announced on July 13, 2026, valued Sprng Energy at an enterprise value of ₹17,200 crore. Shell separately confirmed that it received $1.6 billion in cash proceeds upon completion",
+      "source": "The Hindu Business, 2026-12-22",
+      "url": "https://www.thehindu.com/business/Industry/aditya-birla-group-completes-17200-crore-sprng-energy-acquisition-from-shell/article71846534.ece"
+    },
+    {
+      "category": "World",
+      "icon": "🌐",
+      "title": "Sri Lanka to crack down on visa overstays, illegal tourism business",
+      "text": "Tourism attracted 2.3 million visitors and earned $3.2 billion last year ‌for the island nation famous for its pristine beaches, ancient temples and ‌sprawling tea plantations",
+      "source": "The Hindu International, 2026-12-22",
+      "url": "https://www.thehindu.com/news/international/sri-lanka-to-crack-down-on-visa-overstays-illegal-tourism-business/article71846404.ece"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What score did South Africa make in the reported match?",
+      "a": "137 runs off 117 balls"
+    },
+    {
+      "q": "What percentage was reported in the story “Karnataka legislature passes resolution rejecting delimitation-linked Constitution amendment…”?",
+      "a": "33%"
+    },
+    {
+      "q": "According to the report “DVAC conducts searches at former DMK Minister Sakkarapani’s residence in disproportionate assets…”, what monetary figure was mentioned?",
+      "a": "₹10.19 crore"
+    },
+    {
+      "q": "According to the report “Aditya Birla Group completes ₹17,200 crore Sprng Energy acquisition from Shell”, what monetary figure was mentioned?",
+      "a": "₹17,200 crore"
+    },
+    {
+      "q": "According to the report “Sri Lanka to crack down on visa overstays, illegal tourism business”, what monetary figure was mentioned?",
+      "a": "$3.2 billion"
+    }
+  ]
+}
