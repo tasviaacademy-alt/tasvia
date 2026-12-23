@@ -1,69 +1,69 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "month": "December 2026",
   "title": "Daily Current Affairs",
   "items": [
     {
       "category": "Sports",
       "icon": "🏆",
-      "title": "Mandhana, Shafali's hit centuries as India complete 3-0 clean sweep of South Africa",
-      "text": "Courtesy of Mandhana's silken 137 off 117 balls and Shafali's destructive 131 off 119 balls, India piled up a massive 378 for 5 in 50 overs.",
-      "source": "The Hindu Sport, 2026-12-23",
-      "url": "https://www.thehindu.com/sport/cricket/mandhana-shafalis-hit-centuries-as-india-complete-3-0-clean-sweep-of-south-africa/article71846820.ece"
-    },
-    {
-      "category": "India",
-      "icon": "🇮🇳",
-      "title": "Karnataka legislature passes resolution rejecting delimitation-linked Constitution amendment amid BJP protests",
-      "text": "The resolution welcomed the reservation of 33% of seats for women in the Lok Sabha and State Assemblies, but rejected the 132nd Constitution Amendment Bill, 2026",
-      "source": "The Hindu National, 2026-12-23",
-      "url": "https://www.thehindu.com/news/national/karnataka/karnataka-legislature-passes-resolution-rejecting-delimitation-linked-constitution-amendment-amid-bjp-protests/article71844550.ece"
-    },
-    {
-      "category": "India",
-      "icon": "🇮🇳",
-      "title": "DVAC conducts searches at former DMK Minister Sakkarapani’s residence in disproportionate assets case",
-      "text": "The Dindigul unit of the DVAC has registered a case against the former Minister for Food and Civil Supplies and his wife, Rajalakshmi, for allegedly amassing assets worth ₹10.19 crore, disproportionate to the known sources of their income",
-      "source": "The Hindu National, 2026-12-23",
-      "url": "https://www.thehindu.com/news/national/tamil-nadu/dvac-conducts-searches-at-former-minister-sakkarapanis-residence-in-disproportionate-assets-case/article71844181.ece"
-    },
-    {
-      "category": "Economy",
-      "icon": "💹",
-      "title": "Aditya Birla Group completes ₹17,200 crore Sprng Energy acquisition from Shell",
-      "text": "The transaction, announced on July 13, 2026, valued Sprng Energy at an enterprise value of ₹17,200 crore. Shell separately confirmed that it received $1.6 billion in cash proceeds upon completion",
-      "source": "The Hindu Business, 2026-12-22",
-      "url": "https://www.thehindu.com/business/Industry/aditya-birla-group-completes-17200-crore-sprng-energy-acquisition-from-shell/article71846534.ece"
+      "title": "Tennis: Vaidehee, Sahaja advance",
+      "text": "Vaidehee, the third-seeded Indian, beat Japanese qualifier Hiroko Kuwata 7-5, 1-6, 6-2 in two hours and seven minutes in her tournament opener",
+      "source": "The Hindu Sport, 2026-12-24",
+      "url": "https://www.thehindu.com/sport/tennis/tennis-vaidehee-sahaja-advance/article71850523.ece"
     },
     {
       "category": "World",
       "icon": "🌐",
-      "title": "Sri Lanka to crack down on visa overstays, illegal tourism business",
-      "text": "Tourism attracted 2.3 million visitors and earned $3.2 billion last year ‌for the island nation famous for its pristine beaches, ancient temples and ‌sprawling tea plantations",
-      "source": "The Hindu International, 2026-12-22",
-      "url": "https://www.thehindu.com/news/international/sri-lanka-to-crack-down-on-visa-overstays-illegal-tourism-business/article71846404.ece"
+      "title": "Trump administration says the U.S. and China have agreed to extend their trade truce for 6 months",
+      "text": "The Trump administration says the U.S. and China will extend their trade truce by six months until July 10, 2027",
+      "source": "The Hindu International, 2026-12-24",
+      "url": "https://www.thehindu.com/news/international/trump-administration-says-the-us-and-china-have-agreed-to-extend-their-trade-truce-for-6-months/article71850520.ece"
+    },
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "Naman Dhir fined 15% of match fee for ICC Code of Conduct breach",
+      "text": "Additionally, one demerit point has been added to Dhir’s disciplinary record for the Level 1 offence. It was his first offence in a 24-month period.",
+      "source": "The Hindu National, 2026-12-24",
+      "url": "https://www.thehindu.com/sport/cricket/naman-dhir-fined-15-of-match-fee-for-icc-code-of-conduct-breach/article71850380.ece"
+    },
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "Chandigarh Municipal Corporation polls record 75.3% turnout, up sharply from 2021",
+      "text": "It added that the provisional turnout of 75.3% represents an increase of 15.5 % points as compared to the voter turnout of 60.8% recorded during the 2021 Municipal Corporation Election.",
+      "source": "The Hindu National, 2026-12-24",
+      "url": "https://www.thehindu.com/news/national/chandigarh/chandigarh-municipal-corporation-polls-record-753-turnout-up-sharply-from-2021/article71850057.ece"
+    },
+    {
+      "category": "World",
+      "icon": "🌐",
+      "title": "Restricting children’s access to social media leads to drop in online harm: Australian study",
+      "text": "While 6.1% of children had received an intimate video or photo before the limits were enforced, six months after, that had dropped to 4.1%",
+      "source": "The Hindu International, 2026-12-23",
+      "url": "https://www.thehindu.com/news/international/restricting-childrens-access-to-social-media-leads-to-drop-in-online-harm-australian-study/article71849584.ece"
     }
   ],
   "quiz": [
     {
-      "q": "What score did South Africa make in the reported match?",
-      "a": "137 runs off 117 balls"
+      "q": "How many hours were mentioned in the report “Tennis: Vaidehee, Sahaja advance”?",
+      "a": "2 hours"
     },
     {
-      "q": "What percentage was reported in the story “Karnataka legislature passes resolution rejecting delimitation-linked Constitution amendment…”?",
-      "a": "33%"
+      "q": "How many months were mentioned in the report “Trump administration says the U.S. and China have agreed to extend their trade truce for 6 months”?",
+      "a": "6 months"
     },
     {
-      "q": "According to the report “DVAC conducts searches at former DMK Minister Sakkarapani’s residence in disproportionate assets…”, what monetary figure was mentioned?",
-      "a": "₹10.19 crore"
+      "q": "What percentage was reported in the story “Naman Dhir fined 15% of match fee for ICC Code of Conduct breach”?",
+      "a": "15%"
     },
     {
-      "q": "According to the report “Aditya Birla Group completes ₹17,200 crore Sprng Energy acquisition from Shell”, what monetary figure was mentioned?",
-      "a": "₹17,200 crore"
+      "q": "What percentage was reported in the story “Chandigarh Municipal Corporation polls record 75.3% turnout, up sharply from 2021”?",
+      "a": "75.3%"
     },
     {
-      "q": "According to the report “Sri Lanka to crack down on visa overstays, illegal tourism business”, what monetary figure was mentioned?",
-      "a": "$3.2 billion"
+      "q": "What percentage was reported in the story “Restricting children’s access to social media leads to drop in online harm: Australian study”?",
+      "a": "6.1%"
     }
   ]
 }
