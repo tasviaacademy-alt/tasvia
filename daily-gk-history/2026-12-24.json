@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "date": "2026-12-24",
+  "title": "Daily General Knowledge",
+  "questions": [
+    {
+      "id": "static-gk-national-song",
+      "category": "National Symbols",
+      "q": "Who wrote India's national song, Vande Mataram?",
+      "a": "Bankim Chandra Chattopadhyay.",
+      "options": [
+        "Rabindranath Tagore.",
+        "Bankim Chandra Chattopadhyay.",
+        "Subhas Chandra Bose.",
+        "Sarojini Naidu."
+      ]
+    },
+    {
+      "id": "static-gk-white-blood-cells",
+      "category": "Human Body",
+      "q": "Which blood cells help the body fight infections?",
+      "a": "White blood cells.",
+      "options": [
+        "White blood cells.",
+        "Nerve cells.",
+        "Red blood cells.",
+        "Platelets."
+      ]
+    },
+    {
+      "id": "static-water-formula",
+      "category": "Science",
+      "q": "What is the chemical formula of water?",
+      "a": "H₂O.",
+      "options": [
+        "H₂O.",
+        "O₂.",
+        "CO₂.",
+        "NaCl."
+      ]
+    },
+    {
+      "id": "static-india-constitution",
+      "category": "Indian Polity",
+      "q": "When did the Constitution of India come into effect?",
+      "a": "26 January 1950.",
+      "options": [
+        "2 October 1950.",
+        "26 November 1949.",
+        "15 August 1947.",
+        "26 January 1950."
+      ]
+    },
+    {
+      "id": "static-india-largest-state",
+      "category": "Indian Geography",
+      "q": "Which is India's largest state by area?",
+      "a": "Rajasthan.",
+      "options": [
+        "Madhya Pradesh.",
+        "Maharashtra.",
+        "Uttar Pradesh.",
+        "Rajasthan."
+      ]
+    }
+  ]
+}

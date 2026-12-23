@@ -1,66 +1,66 @@
 {
   "schemaVersion": 3,
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "title": "Daily General Knowledge",
   "questions": [
     {
-      "id": "static-ozone",
-      "category": "Environment",
-      "q": "Which atmospheric layer helps protect Earth from much of the Sun's harmful ultraviolet radiation?",
-      "a": "The ozone layer.",
+      "id": "static-gk-national-song",
+      "category": "National Symbols",
+      "q": "Who wrote India's national song, Vande Mataram?",
+      "a": "Bankim Chandra Chattopadhyay.",
       "options": [
-        "The mesosphere.",
-        "The troposphere.",
-        "The thermosphere.",
-        "The ozone layer."
+        "Rabindranath Tagore.",
+        "Bankim Chandra Chattopadhyay.",
+        "Subhas Chandra Bose.",
+        "Sarojini Naidu."
       ]
     },
     {
-      "id": "static-economics-currency",
-      "category": "Economics",
-      "q": "What is the currency of India?",
-      "a": "The Indian rupee.",
+      "id": "static-gk-white-blood-cells",
+      "category": "Human Body",
+      "q": "Which blood cells help the body fight infections?",
+      "a": "White blood cells.",
       "options": [
-        "The Bangladeshi taka.",
-        "The Sri Lankan rupee.",
-        "The Indian rupee.",
-        "The Nepalese rupee."
+        "White blood cells.",
+        "Nerve cells.",
+        "Red blood cells.",
+        "Platelets."
       ]
     },
     {
-      "id": "static-gk-si-force",
-      "category": "Physics",
-      "q": "What is the SI unit of force?",
-      "a": "Newton.",
+      "id": "static-water-formula",
+      "category": "Science",
+      "q": "What is the chemical formula of water?",
+      "a": "H₂O.",
       "options": [
-        "Joule.",
-        "Watt.",
-        "Newton.",
-        "Pascal."
+        "H₂O.",
+        "O₂.",
+        "CO₂.",
+        "NaCl."
       ]
     },
     {
-      "id": "static-science-sun-star",
-      "category": "Science & Space",
-      "q": "What is the Sun?",
-      "a": "A star.",
+      "id": "static-india-constitution",
+      "category": "Indian Polity",
+      "q": "When did the Constitution of India come into effect?",
+      "a": "26 January 1950.",
       "options": [
-        "A star.",
-        "A moon.",
-        "A planet.",
-        "A comet."
+        "2 October 1950.",
+        "26 November 1949.",
+        "15 August 1947.",
+        "26 January 1950."
       ]
     },
     {
-      "id": "static-gk-telangana-capital",
-      "category": "Telangana GK",
-      "q": "What is the capital city of Telangana?",
-      "a": "Hyderabad.",
+      "id": "static-india-largest-state",
+      "category": "Indian Geography",
+      "q": "Which is India's largest state by area?",
+      "a": "Rajasthan.",
       "options": [
-        "Warangal.",
-        "Karimnagar.",
-        "Hyderabad.",
-        "Nizamabad."
+        "Madhya Pradesh.",
+        "Maharashtra.",
+        "Uttar Pradesh.",
+        "Rajasthan."
       ]
     }
   ]
