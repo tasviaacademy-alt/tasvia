@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "date": "2026-12-25",
+  "title": "Daily General Knowledge",
+  "questions": [
+    {
+      "id": "static-environment-tree-gas",
+      "category": "Environment",
+      "q": "Which gas do green plants absorb from the air during photosynthesis?",
+      "a": "Carbon dioxide.",
+      "options": [
+        "Hydrogen.",
+        "Carbon dioxide.",
+        "Nitrogen.",
+        "Oxygen."
+      ]
+    },
+    {
+      "id": "static-gk-vitamin-sunlight",
+      "category": "Health & Science",
+      "q": "Which vitamin can the human body make when skin is exposed to sunlight?",
+      "a": "Vitamin D.",
+      "options": [
+        "Vitamin B12.",
+        "Vitamin D.",
+        "Vitamin C.",
+        "Vitamin A."
+      ]
+    },
+    {
+      "id": "static-ashoka-chakra-spokes",
+      "category": "National Symbols",
+      "q": "How many spokes are there in the Ashoka Chakra on India's national flag?",
+      "a": "24.",
+      "options": [
+        "32.",
+        "12.",
+        "18.",
+        "24."
+      ]
+    },
+    {
+      "id": "static-science-red-planet",
+      "category": "Science & Space",
+      "q": "Which planet is commonly called the Red Planet?",
+      "a": "Mars.",
+      "options": [
+        "Mercury.",
+        "Jupiter.",
+        "Mars.",
+        "Venus."
+      ]
+    },
+    {
+      "id": "static-india-capital",
+      "category": "Indian General Knowledge",
+      "q": "What is the capital of India?",
+      "a": "New Delhi.",
+      "options": [
+        "New Delhi.",
+        "Chennai",
+        "Mumbai",
+        "Kolkata"
+      ]
+    }
+  ]
+}
