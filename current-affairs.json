@@ -1,69 +1,69 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "month": "December 2026",
   "title": "Daily Current Affairs",
   "items": [
     {
-      "category": "Sports",
-      "icon": "🏆",
-      "title": "Tennis: Vaidehee, Sahaja advance",
-      "text": "Vaidehee, the third-seeded Indian, beat Japanese qualifier Hiroko Kuwata 7-5, 1-6, 6-2 in two hours and seven minutes in her tournament opener",
-      "source": "The Hindu Sport, 2026-12-24",
-      "url": "https://www.thehindu.com/sport/tennis/tennis-vaidehee-sahaja-advance/article71850523.ece"
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "Food street at Puducherry’s Gandhi Thidal to be modernised at ₹6.17 cr.",
+      "text": "The modernised food street aims to bring hygiene of shops up to international standards, with Food Safety and Standards Authority of India (FSSAI) certification to be introduced",
+      "source": "The Hindu National, 2026-12-24",
+      "url": "https://www.thehindu.com/news/cities/puducherry/food-street-at-gandhi-thidal-to-get-a-swanky-makeover-at-617-cr/article71851966.ece"
+    },
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "Naidu urges new AEEs to boost A.P.’s power sector efficiency",
+      "text": "Distributing appointment letters to 631 new Assistant Executive Engineers, the Chief Minister says he wishes to bring the Aggregate Technical and Commercial losses in the power sector from 9.1% to less than 4%",
+      "source": "The Hindu National, 2026-12-24",
+      "url": "https://www.thehindu.com/news/national/andhra-pradesh/naidu-urges-new-aees-to-boost-ap-power-sector-efficiency/article71854085.ece"
+    },
+    {
+      "category": "Economy",
+      "icon": "💹",
+      "title": "Panacea Biotec stock surges on ₹350 cr. UNICEF vaccine order",
+      "text": "Panacea Biotec shares were in the spotlight on Thursday surging 13% intra-day before ending nearly 8% higher with the company announcing it has secured a $37.68 million (₹350 crore) Pentavalent vaccine supply order from UNICEF.",
+      "source": "The Hindu Business, 2026-12-24",
+      "url": "https://www.thehindu.com/business/panacea-biotec-stock-surges-on-350-cr-unicef-vaccine-order/article71853552.ece"
+    },
+    {
+      "category": "Economy",
+      "icon": "💹",
+      "title": "Technology Development Board approves second cohort of 23 firms",
+      "text": "TDB has disbursed ₹3,406 crore to 45 companies, 34 of which are start-ups and four are listed entities",
+      "source": "The Hindu Business, 2026-12-24",
+      "url": "https://www.thehindu.com/sci-tech/technology/technology-development-board-approves-second-cohort-of-23-firms/article71853388.ece"
     },
     {
       "category": "World",
       "icon": "🌐",
-      "title": "Trump administration says the U.S. and China have agreed to extend their trade truce for 6 months",
-      "text": "The Trump administration says the U.S. and China will extend their trade truce by six months until July 10, 2027",
+      "title": "Russia, Ukraine accuse each other of violating Christmas ceasefire",
+      "text": "The U.S.-brokered ceasefire took effect at 11:01 p.m. Wednesday (2101 GMT) (December 23, 2026), after a Russian missile and drone barrage killed 17 people, wounded dozens and forced authorities to close a key bridge in Kyiv, officials said",
       "source": "The Hindu International, 2026-12-24",
-      "url": "https://www.thehindu.com/news/international/trump-administration-says-the-us-and-china-have-agreed-to-extend-their-trade-truce-for-6-months/article71850520.ece"
-    },
-    {
-      "category": "India",
-      "icon": "🇮🇳",
-      "title": "Naman Dhir fined 15% of match fee for ICC Code of Conduct breach",
-      "text": "Additionally, one demerit point has been added to Dhir’s disciplinary record for the Level 1 offence. It was his first offence in a 24-month period.",
-      "source": "The Hindu National, 2026-12-24",
-      "url": "https://www.thehindu.com/sport/cricket/naman-dhir-fined-15-of-match-fee-for-icc-code-of-conduct-breach/article71850380.ece"
-    },
-    {
-      "category": "India",
-      "icon": "🇮🇳",
-      "title": "Chandigarh Municipal Corporation polls record 75.3% turnout, up sharply from 2021",
-      "text": "It added that the provisional turnout of 75.3% represents an increase of 15.5 % points as compared to the voter turnout of 60.8% recorded during the 2021 Municipal Corporation Election.",
-      "source": "The Hindu National, 2026-12-24",
-      "url": "https://www.thehindu.com/news/national/chandigarh/chandigarh-municipal-corporation-polls-record-753-turnout-up-sharply-from-2021/article71850057.ece"
-    },
-    {
-      "category": "World",
-      "icon": "🌐",
-      "title": "Restricting children’s access to social media leads to drop in online harm: Australian study",
-      "text": "While 6.1% of children had received an intimate video or photo before the limits were enforced, six months after, that had dropped to 4.1%",
-      "source": "The Hindu International, 2026-12-23",
-      "url": "https://www.thehindu.com/news/international/restricting-childrens-access-to-social-media-leads-to-drop-in-online-harm-australian-study/article71849584.ece"
+      "url": "https://www.thehindu.com/news/international/russia-ukraine-accuse-each-other-of-violating-christmas-ceasefire/article71853459.ece"
     }
   ],
   "quiz": [
     {
-      "q": "How many hours were mentioned in the report “Tennis: Vaidehee, Sahaja advance”?",
-      "a": "2 hours"
+      "q": "According to the report “Food street at Puducherry’s Gandhi Thidal to be modernised at ₹6.17 cr.”, what monetary figure was mentioned?",
+      "a": "₹6.17"
     },
     {
-      "q": "How many months were mentioned in the report “Trump administration says the U.S. and China have agreed to extend their trade truce for 6 months”?",
-      "a": "6 months"
+      "q": "What percentage was reported in the story “Naidu urges new AEEs to boost A.P.’s power sector efficiency”?",
+      "a": "9.1%"
     },
     {
-      "q": "What percentage was reported in the story “Naman Dhir fined 15% of match fee for ICC Code of Conduct breach”?",
-      "a": "15%"
+      "q": "According to the report “Panacea Biotec stock surges on ₹350 cr. UNICEF vaccine order”, what monetary figure was mentioned?",
+      "a": "$37.68 million"
     },
     {
-      "q": "What percentage was reported in the story “Chandigarh Municipal Corporation polls record 75.3% turnout, up sharply from 2021”?",
-      "a": "75.3%"
+      "q": "According to the report “Technology Development Board approves second cohort of 23 firms”, what monetary figure was mentioned?",
+      "a": "₹3,406 crore"
     },
     {
-      "q": "What percentage was reported in the story “Restricting children’s access to social media leads to drop in online harm: Australian study”?",
-      "a": "6.1%"
+      "q": "How many people were mentioned in the story “Russia, Ukraine accuse each other of violating Christmas ceasefire”?",
+      "a": "17 people"
     }
   ]
 }
