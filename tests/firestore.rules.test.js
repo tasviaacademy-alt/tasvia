@@ -8,7 +8,7 @@ const {
   assertSucceeds,
   assertFails
 } = require("@firebase/rules-unit-testing");
-const { doc, setDoc, getDoc, updateDoc, collection, getDocs, Timestamp } = require("firebase/firestore");
+const { doc, setDoc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit, Timestamp } = require("firebase/firestore");
 
 const projectId = "demo-tasvia-academy";
 let env;
@@ -105,6 +105,12 @@ test("active parents can read their own durable inbox and mark an item read", as
   const ref = doc(db, "parentNotifications", "PARENT-ACTIVE", "items", "notice-001");
   const snapshot = await assertSucceeds(getDoc(ref));
   assert.equal(snapshot.data().title, "Attendance Updated");
+  const inbox = await assertSucceeds(getDocs(query(
+    collection(db, "parentNotifications", "PARENT-ACTIVE", "items"),
+    orderBy("createdAt", "desc"),
+    limit(20)
+  )));
+  assert.equal(inbox.size, 1);
   await assertSucceeds(updateDoc(ref, { readAt: Timestamp.now() }));
 });
 
