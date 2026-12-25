@@ -124,7 +124,7 @@ No verified scheduled Firestore backup configuration or recovery test was found 
 
 - `tests/student-archive-contract.test.js` adds Node's built-in test-runner checks for portal loading, archive/reactivation flags, history writes, parent-link deactivation, role gates and relevant Firestore rule clauses.
 - `.github/workflows/portal-contract-tests.yml` runs those checks on matching pull requests and pushes.
-- A source-level inspection was performed against the current `main` files and all nine manual archive contract checks passed. This is not a substitute for executing the GitHub Actions job or Firebase Emulator tests; no successful CI run is claimed yet.
+- The archive-only contract suite passed in GitHub Actions on the earlier development-branch commit. The expanded payment-ledger and JavaScript syntax checks added in the current PR are awaiting their own CI result. Firebase Emulator tests remain outstanding.
 
 ## 7. Payment reliability work added on the working branch
 
@@ -141,4 +141,4 @@ The code and contract tests are on the development branch. They still require a 
 
 ## 8. Deployment safety
 
-This branch is intentionally isolated from `main`. No production Firestore data, production security rules, hosting configuration or live deployment has been changed. The archive workflow exists in the current production source; this branch adds regression checks only for that workflow. The PR must remain a draft until CI, emulator, schema and portal regression tests are complete.
+This branch is isolated from `main`. No production Firestore data, production security rules or production deployment has been changed. It adds a parent-device archive guard, a durable payment-ledger write path, and regression tests while preserving existing fee-cycle and archive behavior. The PR must remain a draft until the expanded CI suite, Firebase Emulator, schema and portal regression tests are complete.
