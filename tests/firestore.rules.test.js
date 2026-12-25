@@ -1,0 +1,82 @@
+const test = require("node:test");
+const { before, after } = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const {
+  initializeTestEnvironment,
+  assertSucceeds,
+  assertFails
+} = require("@firebase/rules-unit-testing");
+const { doc, setDoc, getDoc, collection, getDocs } = require("firebase/firestore");
+
+const projectId = "demo-tasvia-academy";
+let env;
+
+before(async () => {
+  env = await initializeTestEnvironment({
+    projectId,
+    firestore: {
+      rules: fs.readFileSync(path.resolve(__dirname, "..", "firestore.rules"), "utf8")
+    }
+  });
+
+  await env.withSecurityRulesDisabled(async (context) => {
+    const db = context.firestore();
+    await setDoc(doc(db, "Staff", "staff@tasviaacademy.com"), {
+      email: "staff@tasviaacademy.com",
+      role: "staff"
+    });
+    await setDoc(doc(db, "students", "STU001"), { active: true });
+    await setDoc(doc(db, "students", "STU002"), { active: false });
+    await setDoc(doc(db, "parentView", "PARENT-ACTIVE"), { studentId: "STU001" });
+    await setDoc(doc(db, "parentView", "PARENT-INACTIVE"), { studentId: "STU002" });
+  });
+});
+
+after(async () => {
+  if (env) await env.cleanup();
+});
+
+test("authenticated TASVIA staff can create and read a payment ledger record", async () => {
+  const db = env.authenticatedContext("staff-001", {
+    email: "staff@tasviaacademy.com"
+  }).firestore();
+  const ref = doc(db, "paymentRecords", "payment-001");
+  await assertSucceeds(setDoc(ref, {
+    id: "payment-001",
+    studentId: "STU001",
+    amount: 500,
+    month: "2026-12",
+    date: "2026-12-25",
+    mode: "UPI"
+  }));
+  const snapshot = await assertSucceeds(getDoc(ref));
+  assert.equal(snapshot.data().studentId, "STU001");
+  assert.equal(snapshot.data().amount, 500);
+});
+
+test("unauthenticated users cannot read or write payment ledger records", async () => {
+  const db = env.unauthenticatedContext().firestore();
+  await assertFails(getDoc(doc(db, "paymentRecords", "payment-001")));
+  await assertFails(setDoc(doc(db, "paymentRecords", "payment-unauthorized"), {
+    studentId: "STU001",
+    amount: 500
+  }));
+});
+
+test("a parent bearer code can read its active linked student view", async () => {
+  const db = env.unauthenticatedContext().firestore();
+  const snapshot = await assertSucceeds(getDoc(doc(db, "parentView", "PARENT-ACTIVE")));
+  assert.equal(snapshot.data().studentId, "STU001");
+});
+
+test("a parent bearer code loses access when its student is inactive", async () => {
+  const db = env.unauthenticatedContext().firestore();
+  await assertFails(getDoc(doc(db, "parentView", "PARENT-INACTIVE")));
+});
+
+test("parent bearer codes cannot list all parent records", async () => {
+  const db = env.unauthenticatedContext().firestore();
+  await assertFails(getDocs(collection(db, "parentView")));
+});
