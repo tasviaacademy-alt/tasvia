@@ -124,9 +124,9 @@ No verified scheduled Firestore backup configuration or recovery test was found 
 
 - `tests/student-archive-contract.test.js` adds Node's built-in test-runner checks for portal loading, archive/reactivation flags, history writes, parent-link deactivation, role gates and relevant Firestore rule clauses.
 - `.github/workflows/portal-contract-tests.yml` runs those checks on matching pull requests and pushes.
-- GitHub Actions run #43 passed all 18 source-contract, payment-ledger, archive, parent-inbox, and JavaScript syntax tests.
+- GitHub Actions run #47 passed all 18 source-contract, payment-ledger, archive, parent-inbox, and JavaScript syntax tests.
 - The same run passed all 9 Firestore Security Rules tests against the isolated Firestore Emulator.
-- The iPhone Parent Web Push validation workflow also passed (run #47).
+- The iPhone Parent Web Push validation workflow also passed (run #49).
 - Vercel generated a READY preview deployment for the branch. This is a preview build only, not a production deployment.
 
 ## 7. Payment reliability work added on the working branch
