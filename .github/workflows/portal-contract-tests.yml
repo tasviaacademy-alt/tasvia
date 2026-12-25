@@ -6,6 +6,7 @@ on:
       - "student-archive.js"
       - "index.html"
       - "firestore.rules"
+      - "functions/**"
       - "tests/**"
       - ".github/workflows/portal-contract-tests.yml"
   push:
