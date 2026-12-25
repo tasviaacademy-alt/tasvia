@@ -50,3 +50,25 @@ test("Firestore rules reserve discontinuation approval and history reads for adm
   const historyRules = rules.slice(rules.indexOf("match /studentStatusHistory/{eventId}"), rules.indexOf("match /parentView/{code}"));
   assert.match(historyRules, /allow get, list: if admin\(\)/);
 });
+
+
+test("archived parent links cannot register new push notification devices", () => {
+  const functions = read("functions/index.js");
+  const registration = functions.slice(
+    functions.indexOf("exports.registerParentDevice"),
+    functions.indexOf("exports.notifyParentOnPortalUpdate")
+  );
+  assert.match(registration, /parentSnap\.get\("accessDisabled"\) === true/);
+  assert.match(registration, /collection\("students"\)\.doc\(studentId\)\.get\(\)/);
+  assert.match(registration, /studentSnap\.get\("active"\) === false/);
+  assert.match(registration, /return res\.status\(403\)\.json\(\{ error: "Parent link is not active" \}\)/);
+});
+
+test("fee cycle logic preserves the joining-date anniversary rule", () => {
+  const staffPage = read("index.html");
+  assert.match(staffPage, /Sep 8 -> Sep 8-Oct 8, then Oct 9-Nov 8/);
+  assert.match(staffPage, /function currentFeeCycle\(s\)/);
+  assert.match(staffPage, /paymentFeeMonth\(p\)===completedMonth/);
+  assert.match(staffPage, /function paymentFeeMonth\(p\)/);
+  assert.match(staffPage, /selected fee month is authoritative/i);
+});
