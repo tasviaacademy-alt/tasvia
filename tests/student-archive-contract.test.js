@@ -2,6 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const vm = require("node:vm");
 
 const root = path.resolve(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
@@ -108,4 +109,20 @@ test("removing a payment also removes its permanent ledger record", () => {
   const removePayment = staffPage.slice(start, end);
   assert.match(removePayment, /remove\("paymentRecords\/"\+pid\)/);
   assert.match(removePayment, /delete S\.paymentRecords\[pid\]/);
+});
+
+
+test("Staff Portal inline JavaScript parses without syntax errors", () => {
+  const scripts = [...staffPage.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+    .map(match => match[1].trim())
+    .filter(Boolean);
+  assert.ok(scripts.length >= 2, "expected the Staff Portal's inline scripts");
+  scripts.forEach((source, index) => {
+    assert.doesNotThrow(() => new vm.Script(source, { filename: `index.html:inline-script-${index + 1}` }));
+  });
+});
+
+test("Cloud Functions source parses without syntax errors", () => {
+  const functions = read("functions/index.js");
+  assert.doesNotThrow(() => new vm.Script(functions, { filename: "functions/index.js" }));
 });
