@@ -40,9 +40,12 @@
       studentId:id,studentName:s.name||"",...event("discontinued",{date:meta.discontinuedDate,reason:meta.discontinuedReason,remarks:meta.discontinuationRemarks})
     });
     if(s.pcode){
-      // This blocks parent reads through Firestore rules while retaining the existing
-      // parentView record and all its historic snapshot data for staff recovery.
-      batch.set(db.doc("parentView/"+String(s.pcode).toUpperCase()),{studentStatus:"discontinued",accessDisabled:true,accessDisabledAt:stamp()},{merge:true});
+      const code=String(s.pcode).toUpperCase();
+      // Parent reads and new notification registrations are denied by Firestore rules.
+      // Removing the token root also stops the existing server-side notification poller
+      // from discovering this student's nested device subscriptions.
+      batch.set(db.doc("parentView/"+code),{studentStatus:"discontinued",accessDisabled:true,accessDisabledAt:stamp()},{merge:true});
+      batch.delete(db.doc("parentNotificationTokens/"+code));
     }
     if(requestId){
       batch.set(db.doc(REQUESTS+"/"+requestId),{
