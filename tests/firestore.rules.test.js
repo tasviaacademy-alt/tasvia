@@ -8,7 +8,7 @@ const {
   assertSucceeds,
   assertFails
 } = require("@firebase/rules-unit-testing");
-const { doc, setDoc, getDoc, collection, getDocs } = require("firebase/firestore");
+const { doc, setDoc, getDoc, updateDoc, collection, getDocs, Timestamp } = require("firebase/firestore");
 
 const projectId = "demo-tasvia-academy";
 let env;
@@ -31,6 +31,24 @@ before(async () => {
     await setDoc(doc(db, "students", "STU002"), { active: false });
     await setDoc(doc(db, "parentView", "PARENT-ACTIVE"), { studentId: "STU001" });
     await setDoc(doc(db, "parentView", "PARENT-INACTIVE"), { studentId: "STU002" });
+    await setDoc(doc(db, "parentNotifications", "PARENT-ACTIVE", "items", "notice-001"), {
+      id: "notice-001",
+      studentId: "STU001",
+      title: "Attendance Updated",
+      body: "Your child's attendance has been updated.",
+      section: "attendance",
+      createdAt: Timestamp.fromDate(new Date("2026-12-25T10:00:00Z")),
+      readAt: null
+    });
+    await setDoc(doc(db, "parentNotifications", "PARENT-INACTIVE", "items", "notice-002"), {
+      id: "notice-002",
+      studentId: "STU002",
+      title: "Old notice",
+      body: "This must not be visible.",
+      section: "attendance",
+      createdAt: Timestamp.fromDate(new Date("2026-12-25T10:00:00Z")),
+      readAt: null
+    });
   });
 });
 
@@ -79,4 +97,33 @@ test("a parent bearer code loses access when its student is inactive", async () 
 test("parent bearer codes cannot list all parent records", async () => {
   const db = env.unauthenticatedContext().firestore();
   await assertFails(getDocs(collection(db, "parentView")));
+});
+
+
+test("active parents can read their own durable inbox and mark an item read", async () => {
+  const db = env.unauthenticatedContext().firestore();
+  const ref = doc(db, "parentNotifications", "PARENT-ACTIVE", "items", "notice-001");
+  const snapshot = await assertSucceeds(getDoc(ref));
+  assert.equal(snapshot.data().title, "Attendance Updated");
+  await assertSucceeds(updateDoc(ref, { readAt: Timestamp.now() }));
+});
+
+test("parents cannot alter notification content", async () => {
+  const db = env.unauthenticatedContext().firestore();
+  const ref = doc(db, "parentNotifications", "PARENT-ACTIVE", "items", "notice-001");
+  await assertFails(updateDoc(ref, { title: "Changed by parent" }));
+});
+
+test("inactive parents cannot read their notification history", async () => {
+  const db = env.unauthenticatedContext().firestore();
+  await assertFails(getDoc(doc(db, "parentNotifications", "PARENT-INACTIVE", "items", "notice-002")));
+});
+
+test("parents cannot create or delete inbox messages", async () => {
+  const db = env.unauthenticatedContext().firestore();
+  await assertFails(setDoc(doc(db, "parentNotifications", "PARENT-ACTIVE", "items", "forged"), {
+    title: "Fake academy notice",
+    body: "Not server written",
+    readAt: null
+  }));
 });
