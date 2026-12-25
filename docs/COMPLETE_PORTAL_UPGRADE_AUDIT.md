@@ -35,10 +35,15 @@ The Firebase project is identified in the project context as `tasvia-academy`; t
 - `notifyParentsOnCentreNotice` sends academy notice notifications.
 - Invalid FCM device tokens are removed.
 
-### Student archive groundwork
-- `studentDiscontinuationRequests` and `studentStatusHistory` collections already have rules.
-- Parent-link reads check the linked student's active state.
-- This means discontinuation/archival must be reconciled with the existing request workflow and parent-link deactivation logic, rather than introducing a competing archive mechanism.
+### Student archive workflow — source-verified
+- `student-archive.js` is already loaded by `index.html` and extends the existing Staff/Admin dashboard.
+- Staff can submit a discontinuation request; Admin can archive directly or approve pending staff requests.
+- Archival sets `students/{id}.active=false`, `studentStatus=discontinued` and `isArchived=true`, writes a `studentStatusHistory` event, marks the linked `parentView` document disabled, and deletes the parent notification-token root document.
+- Normal student lists use the existing `active(s)` filter, which excludes records with `active=false`.
+- Admin-only reactivation sets the student active again, updates the parent-view status and writes a history event.
+- The `parentView` read rule checks the linked student's `active` field, so an archived student loses bearer-link reads.
+- No attendance, test, homework, fee or payment history deletion was found in the archive module.
+- This is an existing implemented workflow, not merely groundwork. The remaining gap is automated end-to-end verification against the Firebase Emulator and real parent/staff/admin test accounts.
 
 ### Existing collections referenced in rules
 - `students`, `fees`, `paymentRecords`, `tests`, `attendance`, `diary`
@@ -115,6 +120,12 @@ No verified scheduled Firestore backup configuration or recovery test was found 
 - Firebase Emulator security tests pass.
 - Existing PWA, APK, Staff Portal and Parent Portal regression tests pass.
 
-## 6. Deployment safety
+## 6. Verification added on the working branch
 
-This branch is intentionally isolated from `main`. No production Firestore data, production security rules, hosting configuration or live deployment has been changed by this audit. A pull request should remain a draft until the remaining source/schema inspection and tests are complete.
+- `tests/student-archive-contract.test.js` adds Node's built-in test-runner checks for portal loading, archive/reactivation flags, history writes, parent-link deactivation, role gates and relevant Firestore rule clauses.
+- `.github/workflows/portal-contract-tests.yml` runs those checks on matching pull requests and pushes.
+- A source-level inspection was performed against the current `main` files and all nine manual archive contract checks passed. This is not a substitute for executing the GitHub Actions job or Firebase Emulator tests; no successful CI run is claimed yet.
+
+## 7. Deployment safety
+
+This branch is intentionally isolated from `main`. No production Firestore data, production security rules, hosting configuration or live deployment has been changed. The archive workflow exists in the current production source; this branch adds regression checks only for that workflow. The PR must remain a draft until CI, emulator, schema and portal regression tests are complete.
