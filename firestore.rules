@@ -265,7 +265,8 @@ service cloud.firestore {
           && request.resource.data.platform == 'android'
           && request.resource.data.updatedAt is timestamp
           && exists(/databases/$(database)/documents/parentView/$(code))
-          && get(/databases/$(database)/documents/parentView/$(code)).data.studentId is string;
+          && get(/databases/$(database)/documents/parentView/$(code)).data.studentId is string
+          && get(/databases/$(database)/documents/students/$(get(/databases/$(database)/documents/parentView/$(code)).data.studentId)).data.active != false;
         allow delete: if staff();
       }
 
@@ -288,7 +289,8 @@ service cloud.firestore {
           && request.resource.data.platform == 'ios-web'
           && request.resource.data.updatedAt is timestamp
           && exists(/databases/$(database)/documents/parentView/$(code))
-          && get(/databases/$(database)/documents/parentView/$(code)).data.studentId is string;
+          && get(/databases/$(database)/documents/parentView/$(code)).data.studentId is string
+          && get(/databases/$(database)/documents/students/$(get(/databases/$(database)/documents/parentView/$(code)).data.studentId)).data.active != false;
         allow delete: if !signedIn() && resource.data.code == code;
       }
     }
@@ -327,6 +329,7 @@ service cloud.firestore {
           && request.resource.data.questions.size() <= 5
           && backupId == request.resource.data.code + "_" + request.resource.data.date
           && exists(/databases/$(database)/documents/parentView/$(request.resource.data.code))
+          && get(/databases/$(database)/documents/students/$(get(/databases/$(database)/documents/parentView/$(request.resource.data.code)).data.studentId)).data.active != false
         );
 
       allow delete: if staff();
