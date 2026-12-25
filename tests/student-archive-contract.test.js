@@ -8,6 +8,7 @@ const root = path.resolve(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 const archive = read("student-archive.js");
 const staffPage = read("index.html");
+const parentPage = read("parent.html");
 const rules = read("firestore.rules");
 
 test("staff/admin portal loads the student archive module", () => {
@@ -125,4 +126,39 @@ test("Staff Portal inline JavaScript parses without syntax errors", () => {
 test("Cloud Functions source parses without syntax errors", () => {
   const functions = read("functions/index.js");
   assert.doesNotThrow(() => new vm.Script(functions, { filename: "functions/index.js" }));
+});
+
+
+test("Parent Portal inline JavaScript parses without syntax errors", () => {
+  const scripts = [...parentPage.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+    .map(match => match[1].trim())
+    .filter(Boolean);
+  assert.ok(scripts.length >= 2, "expected the Parent Portal's inline scripts");
+  scripts.forEach((source, index) => {
+    assert.doesNotThrow(() => new vm.Script(source, { filename: `parent.html:inline-script-${index + 1}` }));
+  });
+});
+
+test("Parent Portal renders a live durable notification inbox", () => {
+  assert.match(parentPage, /id="tasviaPersistentInbox"/);
+  assert.match(parentPage, /window\.__tasviaRenderParentInbox/);
+  assert.match(parentPage, /data-parent-inbox-read/);
+  assert.match(parentPage, /collection\("parentNotifications"\)/);
+  assert.match(parentPage, /orderBy\("createdAt","desc"\)\.limit\(20\)/);
+});
+
+test("Cloud Functions persist parent-view and centre announcements to the inbox", () => {
+  const functions = read("functions/index.js");
+  assert.match(functions, /async function persistParentNotification\(/);
+  assert.match(functions, /collection\("parentNotifications"\)/);
+  assert.match(functions, /await persistParentNotification\(code, event\.id, notice, link\)/);
+  assert.match(functions, /const parentViews = await db\.collection\("parentView"\)\.get\(\)/);
+});
+
+test("parent inbox rules allow only active-link reads and readAt updates", () => {
+  const rules = read("firestore.rules");
+  const inbox = rules.slice(rules.indexOf("match /parentNotifications/{code}"), rules.indexOf("match /parentNotificationTokens/{code}"));
+  assert.match(inbox, /allow get, list: if activeParentNotificationReader\(code\)/);
+  assert.match(inbox, /affectedKeys\(\)\.hasOnly\(\['readAt'\]\)/);
+  assert.match(inbox, /allow create, delete: if false/);
 });
