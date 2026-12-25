@@ -39,16 +39,22 @@ function notificationDocumentId(eventId) {
 
 async function persistParentNotification(code, eventId, notice, link) {
   const id = notificationDocumentId(eventId);
-  await db.collection("parentNotifications").doc(code).collection("items").doc(id).set({
-    id,
-    eventId: String(eventId || "").slice(0, 160),
-    title: String(notice.title || "TASVIA Academy update").slice(0, 120),
-    body: String(notice.body || "Please open the Parent Portal for details.").slice(0, 300),
-    section: String(notice.section || "announcements").slice(0, 40),
-    url: String(link || PARENT_URL).slice(0, 500),
-    createdAt: FieldValue.serverTimestamp(),
-    readAt: null
-  }, { merge: true });
+  const ref = db.collection("parentNotifications").doc(code).collection("items").doc(id);
+  await db.runTransaction(async (tx) => {
+    const existing = await tx.get(ref);
+    const previous = existing.exists ? (existing.data() || {}) : {};
+    tx.set(ref, {
+      id,
+      eventId: String(eventId || "").slice(0, 160),
+      title: String(notice.title || "TASVIA Academy update").slice(0, 120),
+      body: String(notice.body || "Please open the Parent Portal for details.").slice(0, 300),
+      section: String(notice.section || "announcements").slice(0, 40),
+      url: String(link || PARENT_URL).slice(0, 500),
+      // Keep the original timestamp and read state if Cloud Functions retries this event.
+      createdAt: previous.createdAt || FieldValue.serverTimestamp(),
+      readAt: previous.readAt || null
+    }, { merge: true });
+  });
 }
 
 function normalizePin(value) {
