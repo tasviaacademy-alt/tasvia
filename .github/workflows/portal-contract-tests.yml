@@ -5,6 +5,7 @@ on:
     paths:
       - "student-archive.js"
       - "index.html"
+      - "parent.html"
       - "firestore.rules"
       - "functions/**"
       - "tests/**"
