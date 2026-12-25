@@ -157,5 +157,4 @@
   const observer=new MutationObserver(enhance);
   if(document.documentElement)observer.observe(document.documentElement,{subtree:true,childList:true});
   document.addEventListener("DOMContentLoaded",enhance);
-  setInterval(enhance,1200);
 })();
