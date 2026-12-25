@@ -151,6 +151,8 @@ test("Cloud Functions persist parent-view and centre announcements to the inbox"
   const functions = read("functions/index.js");
   assert.match(functions, /async function persistParentNotification\(/);
   assert.match(functions, /collection\("parentNotifications"\)/);
+  assert.match(functions, /previous\.readAt \|\| null/);
+  assert.match(functions, /previous\.createdAt \|\| FieldValue\.serverTimestamp\(\)/);
   assert.match(functions, /await persistParentNotification\(code, event\.id, notice, link\)/);
   assert.match(functions, /const parentViews = await db\.collection\("parentView"\)\.get\(\)/);
 });
