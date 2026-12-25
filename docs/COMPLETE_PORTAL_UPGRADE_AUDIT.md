@@ -124,9 +124,9 @@ No verified scheduled Firestore backup configuration or recovery test was found 
 
 - `tests/student-archive-contract.test.js` adds Node's built-in test-runner checks for portal loading, archive/reactivation flags, history writes, parent-link deactivation, role gates and relevant Firestore rule clauses.
 - `.github/workflows/portal-contract-tests.yml` runs those checks on matching pull requests and pushes.
-- GitHub Actions run #22 passed all 14 source-contract, payment-ledger, archive, and JavaScript syntax tests.
-- The same run passed all 5 Firestore Security Rules tests against the isolated Firestore Emulator.
-- The iPhone Parent Web Push validation workflow also passed (run #36).
+- GitHub Actions run #43 passed all 18 source-contract, payment-ledger, archive, parent-inbox, and JavaScript syntax tests.
+- The same run passed all 9 Firestore Security Rules tests against the isolated Firestore Emulator.
+- The iPhone Parent Web Push validation workflow also passed (run #47).
 - Vercel generated a READY preview deployment for the branch. This is a preview build only, not a production deployment.
 
 ## 7. Payment reliability work added on the working branch
@@ -142,7 +142,16 @@ No verified scheduled Firestore backup configuration or recovery test was found 
 
 The code and contract tests are on the development branch. CI and Emulator checks now pass; staging data-flow, real parent/staff/admin acceptance, and backup/restore verification remain outstanding before production release.
 
-## 8. Firebase Emulator test harness
+## 8. Durable parent notification inbox
+
+- Cloud Functions now persist attendance, homework, test, fee and centre-announcement updates under `parentNotifications/{privateParentCode}/items/{eventIdHash}`.
+- The inbox is written even when a parent has not registered a push device; push notifications remain an optional companion.
+- Event IDs are hashed into stable document IDs, and Cloud Function retries preserve the original created timestamp and the parent's read state.
+- Parent Portal displays the latest 20 messages with unread counts and a Mark Read action.
+- Firestore rules allow only an active private parent link to list/read its own inbox and update only `readAt`. Parents cannot create, delete or edit notification content. Archived students lose access through the linked-student active check.
+- Emulator tests cover active/inactive access, list queries, read receipts, and attempts to forge or edit messages.
+
+## 9. Firebase Emulator test harness
 
 - Added `tests/firestore.rules.test.js` using Firebase Rules Unit Testing.
 - Added an isolated Firestore Emulator port configuration to `firebase.json`.
@@ -150,6 +159,6 @@ The code and contract tests are on the development branch. CI and Emulator check
 - Emulator fixtures are synthetic; the test command does not authenticate to or connect to the production `tasvia-academy` project.
 - The Emulator job passed in GitHub Actions run #22 (5/5 tests). The tests use only synthetic records and a `demo-` project ID.
 
-## 9. Deployment safety
+## 10. Deployment safety
 
 This branch is isolated from `main`. No production Firestore data, production security rules or production deployment has been changed. It adds a parent-device archive guard, a durable payment-ledger write path, and regression tests while preserving existing fee-cycle and archive behavior. The PR remains a draft until staging data-flow, real parent/staff/admin acceptance, and backup/restore checks are complete.
