@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-26",
+  "month": "December 2026",
+  "title": "Daily Current Affairs",
+  "items": [
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "Financial distress could be behind 33.5% decline in Muslim enrolment in educational institutions in J&K: Mirwaiz",
+      "text": "The Mirwaiz referred to the recent Parliament figures that reflected a sharp decline of 33.5% in Muslim student enrolment in higher educational institutions across Jammu and Kashmir between 2019–20 and 2023–24",
+      "source": "The Hindu National, 2026-12-26",
+      "url": "https://www.thehindu.com/news/national/jammu-and-kashmir/financial-distress-could-be-behind-335-decline-in-muslim-enrolment-in-educational-institutions-in-jk-mirwaiz/article71857060.ece"
+    },
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "VTU and Tata technologies sign MoU to establish skill centre in Kanakapura",
+      "text": "VTU and Tata Technologies sign MoU to set up a ₹250 crore Skill Centre in Kanakapura, boosting rural students’ hands-on training in EVs, robotics, and more.",
+      "source": "The Hindu National, 2026-12-26",
+      "url": "https://www.thehindu.com/news/national/karnataka/vtu-and-tata-technologies-sign-mou-to-establish-skill-centre-in-kanakapura/article71857121.ece"
+    },
+    {
+      "category": "Sports",
+      "icon": "🏆",
+      "title": "Shreyanka smashes a record 31 runs in an over in List-A cricket",
+      "text": "Science For All The weekly newsletter from science writers takes the jargon out of science and puts the fun in!",
+      "source": "The Hindu Sport, 2026-12-25",
+      "url": "https://www.thehindu.com/sport/cricket/shreyanka-smashes-a-record-31-runs-in-an-over-in-list-a-cricket/article71857216.ece"
+    },
+    {
+      "category": "World",
+      "icon": "🌐",
+      "title": "Taiwan condemns China maritime drills, urges ships to disregard orders",
+      "text": "China's Ministry of ‌Transport launched the operation and drills on December 23, state broadcaster CCTV reported, ‌calling it a necessary response to ‌what ⁠Beijing described as unilateral moves by Japan ⁠and the Philippines to begin maritime boundary negotiations east of Taiwan",
+      "source": "The Hindu International, 2026-12-25",
+      "url": "https://www.thehindu.com/news/international/taiwan-condemns-china-maritime-drills-urges-ships-to-disregard-orders/article71857149.ece"
+    },
+    {
+      "category": "Economy",
+      "icon": "💹",
+      "title": "OMCs stare at ₹1.4 lakh crore funding need in FY27 as oil volatility, capex boost debt: CareEdge Ratings",
+      "text": "OMC profitability is also expected to moderate in FY27 from the near-record levels of FY26, as volatile crude prices, pressure on margins, LPG under-recoveries and higher logistics costs weigh on earnings",
+      "source": "The Hindu Business, 2026-12-25",
+      "url": "https://www.thehindu.com/business/Industry/indian-oil-marketing-companies-funding-requirement/article71857305.ece"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What percentage was reported in the story “Financial distress could be behind 33.5% decline in Muslim enrolment in educational institutions…”?",
+      "a": "33.5%"
+    },
+    {
+      "q": "According to the report “VTU and Tata technologies sign MoU to establish skill centre in Kanakapura”, what monetary figure was mentioned?",
+      "a": "₹250 crore"
+    },
+    {
+      "q": "How many runs were mentioned in the story “Shreyanka smashes a record 31 runs in an over in List-A cricket”?",
+      "a": "31 runs"
+    },
+    {
+      "q": "How many state were mentioned in the story “Taiwan condemns China maritime drills, urges ships to disregard orders”?",
+      "a": "23, state"
+    },
+    {
+      "q": "According to the report “OMCs stare at ₹1.4 lakh crore funding need in FY27 as oil volatility, capex boost debt: CareEdge…”, what monetary figure was mentioned?",
+      "a": "₹1.4 lakh crore"
+    }
+  ]
+}
