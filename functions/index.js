@@ -150,7 +150,15 @@ exports.registerParentDevice = onRequest({ region: REGION, cors: true, maxInstan
     if (token.length < 30 || token.length > 4096) return res.status(400).json({ error: "Invalid device token" });
 
     const parentSnap = await db.collection("parentView").doc(code).get();
-    if (!parentSnap.exists || !parentSnap.get("studentId")) {
+    if (!parentSnap.exists || !parentSnap.get("studentId") || parentSnap.get("accessDisabled") === true) {
+      return res.status(403).json({ error: "Parent link is not active" });
+    }
+
+    // Admin SDK writes bypass Firestore rules. Re-check the linked student here
+    // so an archived/discontinued student cannot register a fresh device token.
+    const studentId = String(parentSnap.get("studentId") || "").trim().toUpperCase();
+    const studentSnap = await db.collection("students").doc(studentId).get();
+    if (!studentSnap.exists || studentSnap.get("active") === false) {
       return res.status(403).json({ error: "Parent link is not active" });
     }
 
