@@ -130,7 +130,7 @@ test("Cloud Functions source parses without syntax errors", () => {
 
 
 test("Parent Portal inline JavaScript parses without syntax errors", () => {
-  const scripts = [...parentPage.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+  const scripts = [...parentPage.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
     .map(match => match[1].trim())
     .filter(Boolean);
   assert.ok(scripts.length >= 2, "expected the Parent Portal's inline scripts");
