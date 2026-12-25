@@ -214,8 +214,11 @@ exports.notifyParentOnPortalUpdate = onDocumentUpdated({
   if (!validCode(code)) return;
   const before = event.data.before.data() || {};
   const after = event.data.after.data() || {};
-  // Ignore the Student-ID mirror document; notifications belong to the private parent code.
-  if (code === String(after.studentId || "").trim().toUpperCase() || after.accessDisabled === true) return;
+  // Ignore the Student-ID mirror document and revoke notifications for archived links.
+  const studentId = String(after.studentId || "").trim().toUpperCase();
+  if (!studentId || code === studentId || after.accessDisabled === true) return;
+  const linkedStudent = await db.collection("students").doc(studentId).get();
+  if (!linkedStudent.exists || linkedStudent.get("active") === false) return;
   const notice = notificationFor(before, after);
   if (!notice) return;
 
