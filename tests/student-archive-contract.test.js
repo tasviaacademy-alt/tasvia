@@ -113,7 +113,7 @@ test("removing a payment also removes its permanent ledger record", () => {
 
 
 test("Staff Portal inline JavaScript parses without syntax errors", () => {
-  const scripts = [...staffPage.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+  const scripts = [...staffPage.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
     .map(match => match[1].trim())
     .filter(Boolean);
   assert.ok(scripts.length >= 2, "expected the Staff Portal's inline scripts");
