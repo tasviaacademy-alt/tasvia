@@ -124,7 +124,10 @@ No verified scheduled Firestore backup configuration or recovery test was found 
 
 - `tests/student-archive-contract.test.js` adds Node's built-in test-runner checks for portal loading, archive/reactivation flags, history writes, parent-link deactivation, role gates and relevant Firestore rule clauses.
 - `.github/workflows/portal-contract-tests.yml` runs those checks on matching pull requests and pushes.
-- The archive-only contract suite passed in GitHub Actions on the earlier development-branch commit. The expanded payment-ledger and JavaScript syntax checks added in the current PR are awaiting their own CI result. Firebase Emulator tests remain outstanding.
+- GitHub Actions run #22 passed all 14 source-contract, payment-ledger, archive, and JavaScript syntax tests.
+- The same run passed all 5 Firestore Security Rules tests against the isolated Firestore Emulator.
+- The iPhone Parent Web Push validation workflow also passed (run #36).
+- Vercel generated a READY preview deployment for the branch. This is a preview build only, not a production deployment.
 
 ## 7. Payment reliability work added on the working branch
 
@@ -137,7 +140,7 @@ No verified scheduled Firestore backup configuration or recovery test was found 
 - Existing joining-date fee-cycle logic remains unchanged.
 - Firestore rules already grant authenticated staff access to `paymentRecords`; this work does not change live rules or migrate existing payment history.
 
-The code and contract tests are on the development branch. They still require a successful CI run and Firebase Emulator/preview testing before production release.
+The code and contract tests are on the development branch. CI and Emulator checks now pass; staging data-flow, real parent/staff/admin acceptance, and backup/restore verification remain outstanding before production release.
 
 ## 8. Firebase Emulator test harness
 
@@ -145,8 +148,8 @@ The code and contract tests are on the development branch. They still require a 
 - Added an isolated Firestore Emulator port configuration to `firebase.json`.
 - Updated GitHub Actions to run the source contract tests and then install test-only Firebase SDK/CLI dependencies before running the rules tests against a `demo-` project ID.
 - Emulator fixtures are synthetic; the test command does not authenticate to or connect to the production `tasvia-academy` project.
-- The Emulator job must pass before any rules or payment changes are considered ready for staging.
+- The Emulator job passed in GitHub Actions run #22 (5/5 tests). The tests use only synthetic records and a `demo-` project ID.
 
 ## 9. Deployment safety
 
-This branch is isolated from `main`. No production Firestore data, production security rules or production deployment has been changed. It adds a parent-device archive guard, a durable payment-ledger write path, and regression tests while preserving existing fee-cycle and archive behavior. The PR must remain a draft until the expanded CI suite, Firebase Emulator, schema and portal regression tests are complete.
+This branch is isolated from `main`. No production Firestore data, production security rules or production deployment has been changed. It adds a parent-device archive guard, a durable payment-ledger write path, and regression tests while preserving existing fee-cycle and archive behavior. The PR remains a draft until staging data-flow, real parent/staff/admin acceptance, and backup/restore checks are complete.
