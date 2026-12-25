@@ -828,6 +828,9 @@ function subscribe(){
   // Legacy student-ID migration is intentionally NOT automatic. It is a maintenance operation and must never run in the background while staff are recording payments.
   // Fee data is required for parent-view synchronization on every authorized staff device, not only admin devices.
   coll("fees","fees");
+  // Permanent payment ledger is loaded alongside the fee summary. The payment ID
+  // is shared with /fees so legacy and ledger rows can be safely de-duplicated.
+  coll("paymentRecords","paymentRecords");
   coll("courseFees","courseFees");
   coll("courseAttendance","courseAttendance",db.collection("courseAttendance").orderBy("date","desc").limit(3000));
   {const y=+acYear(today()).from.slice(0,4)-1;coll("tests","tests",db.collection("tests").where("date",">=",y+"-06-01"))}
@@ -934,7 +937,18 @@ function tStats(tid,month){
   return {p,a,h};
 }
 /* Payments are a map keyed by id (older array form still read). */
-function payList(sid){const out=new Map();const p=(S.fees[sid]||{}).payments;if(p)(Array.isArray(p)?p:Object.values(p)).filter(Boolean).forEach((x,i)=>{const q=x.id?x:Object.assign({id:"p"+i},x);out.set(q.id,q)});return [...out.values()]}
+function payList(sid){
+  const out=new Map(),p=(S.fees[sid]||{}).payments;
+  if(p)(Array.isArray(p)?p:Object.values(p)).filter(Boolean).forEach((x,i)=>{
+    const q=x.id?x:Object.assign({id:"p"+i},x);out.set(String(q.id),q);
+  });
+  // The permanent ledger supplements legacy fee-document history. Matching IDs
+  // are de-duplicated so the same payment is never counted twice.
+  Object.values(S.paymentRecords||{}).filter(x=>x&&String(x.studentId||"")===String(sid)).forEach(x=>{
+    const id=String(x.id||"");if(id)out.set(id,Object.assign({},out.get(id)||{},x,{id}));
+  });
+  return [...out.values()];
+}
 function paymentMonth(p){
   const raw=String(p?.month??"").trim();
   const date=String(p?.date??"").trim();
@@ -2059,7 +2073,8 @@ function payForm(id){
   // being attached to the wrong fee row and appearing unpaid in the Parent Portal.
   const activeCycleMonth=currentFeeCycle(s).completedMonth||today().slice(0,7);
   const selectedFeeMonth=UI.tab==="fees"?UI.feeMonth:activeCycleMonth;
-  openSheet("Record payment",`<p class="sub" style="margin-top:-8px">${esc(s.name)} · ${clsLabel(s.cls)}</p><form id="fPay" data-id="${id}">
+  const paymentId=uid("p");
+  openSheet("Record payment",`<p class="sub" style="margin-top:-8px">${esc(s.name)} · ${clsLabel(s.cls)}</p><form id="fPay" data-id="${id}" data-payment-id="${paymentId}">
   <div class="two"><label class="f">Amount (₹)<input name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" required value="${esc(s.fee||"")}"></label>
   <label class="f">Fee cycle (starting month)<input name="month" type="month" required value="${selectedFeeMonth}"></label></div>
   <div class="two"><label class="f">Paid on<input name="date" type="date" required value="${today()}"></label>
@@ -2577,7 +2592,7 @@ document.addEventListener("click",async e=>{
     case "close":closeSheet();break;
     case "delStudent":if(confirmDel(b,"Tap again: deletes all records")){const pc=String((S.students[id]||{}).pcode||"").trim().toUpperCase();try{if(db){/* Delete the student first: Firestore rules use its existence as the access gate. */await db.doc("students/"+id).delete();/* Remove both the private-code link and Student-ID mirror. */const courseAttendanceSnap=await db.collection("courseAttendance").where("studentId","==",id).get();for(let i=0;i<courseAttendanceSnap.docs.length;i+=400){const batch=db.batch();courseAttendanceSnap.docs.slice(i,i+400).forEach(doc=>batch.delete(doc.ref));await batch.commit();}await Promise.all([pc?db.doc("parentView/"+pc).delete().catch(e=>{if(e&&e.code!=="not-found"&&e.code!=="firestore/not-found")throw e}):Promise.resolve(),db.doc("parentView/"+id).delete().catch(e=>{if(e&&e.code!=="not-found"&&e.code!=="firestore/not-found")throw e}),db.doc("photos/"+id).delete().catch(()=>{}),db.doc("fees/"+id).delete().catch(()=>{}),db.doc("courseFees/"+id).delete().catch(()=>{})]);}else{if(pc)remove("parentView/"+pc);remove("parentView/"+id);remove("photos/"+id);remove("students/"+id);remove("fees/"+id);}delete photoCache[id];delete S.students[id];delete S.fees[id];if(pc){delete pvCache[pc];try{localStorage.removeItem("tasvia-pv")}catch(_){}}closeSheet();render();toast("Student removed. Parent access revoked.");}catch(err){console.error("Student removal failed:",err);toast("Student removal incomplete. Check connection and retry. The student record deletion is the access cutoff.");}}break;
     case "delPay":if(confirmDel(b,"Remove?")){const pid=b.dataset.p,legacy=Array.isArray((S.fees[id]||{}).payments),cur={};payList(id).forEach(x=>{if(x.id!==pid)cur[x.id]=x});S.fees[id]={payments:cur};
-      if(!db)saveLocal();else if(legacy)put("fees/"+id,S.fees[id]);else {mergeWrite("fees/"+id,{payments:{[pid]:null}},{});remove("paymentRecords/"+pid);}pvCache[S.students[id]?.pcode]=null;render();schedulePV();studentSheet(id);toast("Payment removed")}break;
+      if(!db)saveLocal();else {if(legacy)put("fees/"+id,S.fees[id]);else mergeWrite("fees/"+id,{payments:{[pid]:null}},{});remove("paymentRecords/"+pid);delete S.paymentRecords[pid];}pvCache[S.students[id]?.pcode]=null;render();schedulePV();studentSheet(id);toast("Payment removed")}break;
     case "remindAll":remindSheet();break;
     case "testSound":{const was=PREF.sound;PREF.sound=true;SOUND.alert();PREF.sound=was;banner("TASVIA Academy","This is how alerts will look and sound.");break}
     case "askNotif":Notification.requestPermission().then(()=>render());break;
@@ -2696,32 +2711,41 @@ document.addEventListener("submit",async e=>{
     f.dataset.saving="1";
     const submitButton=f.querySelector('button[type="submit"]');
     if(submitButton){submitButton.disabled=true;submitButton.textContent="Saving…";}
-    const p={id:uid("p"),amount:amt,month:d.month,date:d.date,mode:d.mode,note:(d.note||"").trim()};ownIds.add(p.id);
+    const p={id:String(f.dataset.paymentId||uid("p")),studentId:id,amount:amt,month:d.month,date:d.date,mode:d.mode,note:(d.note||"").trim(),createdAt:Date.now()};ownIds.add(p.id);
     const previousFees=S.fees[id];
     // Payment writes are protected from the legacy student-ID migration so a migration
     // can never delete or orphan a payment that is being recorded at the same time.
     window._tasviaPaymentSaveRunning=true;
     const waitForMigration=async()=>{let n=0;while(window._tasviaIdMigrationRunning&&n++<60)await new Promise(r=>setTimeout(r,500));if(window._tasviaIdMigrationRunning)throw new Error("Student ID migration is still running. Please try the payment again.");};
     const feeWrite=!db?Promise.resolve(saveLocal()).then(()=>true).finally(()=>{window._tasviaPaymentSaveRunning=false}):waitForMigration().then(()=>db.runTransaction(async tx=>{
-      const ref=db.doc("fees/"+id),snap=await tx.get(ref),data=snap.exists?(snap.data()||{}):{},payments=data.payments,next={};
+      const feeRef=db.doc("fees/"+id),ledgerRef=db.doc("paymentRecords/"+p.id);
+      const [feeSnap,ledgerSnap]=await Promise.all([tx.get(feeRef),tx.get(ledgerRef)]);
+      const data=feeSnap.exists?(feeSnap.data()||{}):{},payments=data.payments,next={};
       if(Array.isArray(payments))payments.filter(Boolean).forEach((x,i)=>{const q=x.id?x:Object.assign({id:"p"+i},x);next[q.id]=q});
       else if(payments&&typeof payments==="object")Object.entries(payments).forEach(([k,v])=>{if(v!=null)next[k]=v});
-      next[p.id]=p;
-      tx.set(ref,{studentId:id,payments:next,lastPaymentMonth:p.month,lastPaymentAmount:p.amount,lastPaymentDate:p.date},{merge:true});
-      // The fees document is the authoritative payment history.
-      // Keep the payment transaction limited to /fees so an optional legacy
-      // paymentRecords permission cannot roll back an otherwise valid payment.
+      let record=p;
+      if(ledgerSnap.exists){
+        const existing=ledgerSnap.data()||{};
+        if(String(existing.studentId||"")!==String(id)||Number(existing.amount)!==amt||String(existing.month||"")!==String(d.month)||String(existing.date||"")!==String(d.date)){
+          throw new Error("Payment reference conflict. Reopen the payment form and try again.");
+        }
+        record=Object.assign({},existing,{id:p.id});
+      }
+      next[p.id]=record;
+      tx.set(feeRef,{studentId:id,payments:next,lastPaymentMonth:record.month,lastPaymentAmount:record.amount,lastPaymentDate:record.date},{merge:true});
+      // Write the permanent ledger row in the same transaction as the fee summary.
+      // A stable form ID makes a retry idempotent, including after an uncertain network response.
+      tx.set(ledgerRef,Object.assign({},record,{id:p.id,studentId:id}),{merge:true});
       return true;
     }).then(async()=>{
-      // Read back the authoritative fee document before telling staff the payment is saved.
-      // This prevents a local/optimistic success message when Firestore did not persist it.
-      const saved=await db.doc("fees/"+id).get();
-      const data=saved.exists?(saved.data()||{}):{};
-      const payments=data.payments||{};
-      const confirmed=Array.isArray(payments)
-        ? payments.some(x=>x&&x.id===p.id)
-        : !!(payments&&payments[p.id]);
-      if(!confirmed)throw new Error("Payment could not be verified in Firestore. Please try again.");
+      // Confirm both copies before staff see a successful receipt.
+      const [savedFee,savedLedger]=await Promise.all([db.doc("fees/"+id).get(),db.doc("paymentRecords/"+p.id).get()]);
+      const data=savedFee.exists?(savedFee.data()||{}):{},payments=data.payments||{};
+      const feeConfirmed=Array.isArray(payments)?payments.some(x=>x&&x.id===p.id):!!(payments&&payments[p.id]);
+      const ledgerData=savedLedger.exists?(savedLedger.data()||{}):{};
+      if(!feeConfirmed||!savedLedger.exists||String(ledgerData.studentId||"")!==String(id)){
+        throw new Error("Payment could not be verified in both records. Please try again.");
+      }
       return true;
     })).catch(e=>{toast(errMsg(e));return false}).finally(()=>{window._tasviaPaymentSaveRunning=false});
     const current={payments:Object.fromEntries(payList(id).map(x=>[x.id,x]))};current.payments[p.id]=p;S.fees[id]=current;
