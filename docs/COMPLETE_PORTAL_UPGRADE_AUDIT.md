@@ -139,6 +139,14 @@ No verified scheduled Firestore backup configuration or recovery test was found 
 
 The code and contract tests are on the development branch. They still require a successful CI run and Firebase Emulator/preview testing before production release.
 
-## 8. Deployment safety
+## 8. Firebase Emulator test harness
+
+- Added `tests/firestore.rules.test.js` using Firebase Rules Unit Testing.
+- Added an isolated Firestore Emulator port configuration to `firebase.json`.
+- Updated GitHub Actions to run the source contract tests and then install test-only Firebase SDK/CLI dependencies before running the rules tests against a `demo-` project ID.
+- Emulator fixtures are synthetic; the test command does not authenticate to or connect to the production `tasvia-academy` project.
+- The Emulator job must pass before any rules or payment changes are considered ready for staging.
+
+## 9. Deployment safety
 
 This branch is isolated from `main`. No production Firestore data, production security rules or production deployment has been changed. It adds a parent-device archive guard, a durable payment-ledger write path, and regression tests while preserving existing fee-cycle and archive behavior. The PR must remain a draft until the expanded CI suite, Firebase Emulator, schema and portal regression tests are complete.
