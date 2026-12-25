@@ -126,6 +126,19 @@ No verified scheduled Firestore backup configuration or recovery test was found 
 - `.github/workflows/portal-contract-tests.yml` runs those checks on matching pull requests and pushes.
 - A source-level inspection was performed against the current `main` files and all nine manual archive contract checks passed. This is not a substitute for executing the GitHub Actions job or Firebase Emulator tests; no successful CI run is claimed yet.
 
-## 7. Deployment safety
+## 7. Payment reliability work added on the working branch
+
+- The Staff Portal now creates a stable payment ID when the payment form opens and reuses it on retries.
+- One Firestore transaction writes the same payment row to both the existing per-student `fees/{studentId}` summary and the `paymentRecords/{paymentId}` permanent ledger.
+- A retry with the same payment ID checks the existing ledger row and repairs/keeps the fee summary without creating a second payment.
+- The Staff Portal loads the permanent ledger and merges it with legacy fee-document payment rows by payment ID, avoiding double counting.
+- Payment success is shown only after both Firestore records are read back and verified.
+- Removing a payment removes its corresponding ledger row as well as its fee-summary entry.
+- Existing joining-date fee-cycle logic remains unchanged.
+- Firestore rules already grant authenticated staff access to `paymentRecords`; this work does not change live rules or migrate existing payment history.
+
+The code and contract tests are on the development branch. They still require a successful CI run and Firebase Emulator/preview testing before production release.
+
+## 8. Deployment safety
 
 This branch is intentionally isolated from `main`. No production Firestore data, production security rules, hosting configuration or live deployment has been changed. The archive workflow exists in the current production source; this branch adds regression checks only for that workflow. The PR must remain a draft until CI, emulator, schema and portal regression tests are complete.
