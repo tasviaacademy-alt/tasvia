@@ -157,7 +157,7 @@ The code and contract tests are on the development branch. CI and Emulator check
 - Added an isolated Firestore Emulator port configuration to `firebase.json`.
 - Updated GitHub Actions to run the source contract tests and then install test-only Firebase SDK/CLI dependencies before running the rules tests against a `demo-` project ID.
 - Emulator fixtures are synthetic; the test command does not authenticate to or connect to the production `tasvia-academy` project.
-- The Emulator job passed in GitHub Actions run #22 (5/5 tests). The tests use only synthetic records and a `demo-` project ID.
+- The Emulator job passed in GitHub Actions run #47 (9/9 tests). The tests use only synthetic records and a `demo-` project ID.
 
 ## 10. Deployment safety
 
