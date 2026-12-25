@@ -248,7 +248,7 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/parentView/$(code)).data.studentId is string
         && get(/databases/$(database)/documents/parentView/$(code)).data.studentId != ""
         && get(/databases/$(database)/documents/parentView/$(code)).data.studentId != code
-        && get(/databases/$(database)/documents/parentView/$(code)).data.accessDisabled != true
+        && get(/databases/$(database)/documents/parentView/$(code)).data.get("accessDisabled", false) != true
         && exists(/databases/$(database)/documents/students/$(get(/databases/$(database)/documents/parentView/$(code)).data.studentId))
         && get(/databases/$(database)/documents/students/$(get(/databases/$(database)/documents/parentView/$(code)).data.studentId)).data.active != false;
     }
