@@ -146,11 +146,13 @@
       }
     }
     const sheet=$("sheet");
-    if(sheet&&$("scrim")&&$("scrim").classList.contains("open")&&sheet.querySelector('[data-act="editStudent"]')&&sheet.textContent.includes("Student ID")&&!sheet.querySelector("[data-tasvia-action]")){
-      const edit=sheet.querySelector('[data-act="editStudent"]');
-      if(edit&&active(S.students[edit.dataset.id]||{})){
-        const b=document.createElement("button");b.className="btn sm danger";b.textContent="Discontinue student";b.setAttribute("data-tasvia-action","1");b.setAttribute("data-student",edit.dataset.id);
-        edit.parentElement.appendChild(b);
+    const profile=sheet&&sheet.querySelector("[data-tasvia-profile-id]");
+    if(profile&&$("scrim")&&$("scrim").classList.contains("open")&&!profile.querySelector("[data-tasvia-action]")){
+      const id=profile.getAttribute("data-tasvia-profile-id");
+      if(id&&S.students[id]&&active(S.students[id])){
+        const actions=document.createElement("div");actions.className="acts";actions.style.marginTop="10px";
+        const b=document.createElement("button");b.className="btn sm danger";b.textContent="Discontinue student";b.setAttribute("data-tasvia-action","1");b.setAttribute("data-student",id);
+        actions.appendChild(b);profile.appendChild(actions);
       }
     }
   }
