@@ -1117,7 +1117,7 @@ document.addEventListener("DOMContentLoaded",function(){
       });
     }).then(function(r){
       if(r.status===404) return null;
-      if(r.status===403) throw new Error("Parent link access denied by Firestore. Please ask TASVIA staff to check this student's existing parent link.");
+      if(r.status===403) throw new Error("Parent access is disabled for this student. Please contact TASVIA Academy.");
       if(!r.ok) throw new Error("Parent portal server error (HTTP "+r.status+").");
       return r.json();
     }).then(function(d){
@@ -1146,7 +1146,17 @@ document.addEventListener("DOMContentLoaded",function(){
           throw new Error(payload&&payload.error?payload.error:"Parent login service is unavailable. Please try again.");
         }
         if(!payload||!payload.ok||!payload.data)throw new Error("Parent login service returned an incomplete response.");
-        return {data:payload.data,parentCode:payload.parentCode||studentId};
+        // The login API uses privileged server credentials. Re-read the parentView
+        // through the public Firestore REST API before displaying anything, so the
+        // active-student Firestore rule is enforced even if the legacy API responds.
+        var parentCode=valid(payload.parentCode||"");
+        if(!parentCode)throw new Error("Parent link could not be verified. Please contact TASVIA Academy.");
+        return read(parentCode).then(function(current){
+          if(!current)throw new Error("Student record not found");
+          if(current.accessDisabled||current.studentStatus==="discontinued"||current.left===true)
+            throw new Error("Parent access is disabled for this student. Please contact TASVIA Academy.");
+          return {data:current,parentCode:parentCode};
+        });
       });
     }).catch(function(error){
       if(error&&error.name==="AbortError")throw new Error("Parent login timed out after 15 seconds. Check your connection and tap Retry.");
