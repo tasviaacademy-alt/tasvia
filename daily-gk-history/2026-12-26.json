@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "date": "2026-12-26",
+  "title": "Daily General Knowledge",
+  "questions": [
+    {
+      "id": "static-telangana-river",
+      "category": "Telangana GK",
+      "q": "Which major river flows through Telangana and is one of India's longest rivers?",
+      "a": "Godavari.",
+      "options": [
+        "Narmada.",
+        "Beas.",
+        "Godavari.",
+        "Ravi."
+      ]
+    },
+    {
+      "id": "static-human-lungs",
+      "category": "Human Biology",
+      "q": "Which organs help humans breathe?",
+      "a": "The lungs.",
+      "options": [
+        "The pancreas.",
+        "The stomach.",
+        "The kidneys.",
+        "The lungs."
+      ]
+    },
+    {
+      "id": "static-gk-water-formula",
+      "category": "Science",
+      "q": "What is the chemical formula for water?",
+      "a": "H₂O.",
+      "options": [
+        "NaCl.",
+        "H₂O.",
+        "O₂.",
+        "CO₂."
+      ]
+    },
+    {
+      "id": "static-india-independence",
+      "category": "Indian History",
+      "q": "On which date did India become independent?",
+      "a": "15 August 1947.",
+      "options": [
+        "15 August 1948.",
+        "26 January 1950.",
+        "2 October 1947.",
+        "15 August 1947."
+      ]
+    },
+    {
+      "id": "static-national-animal",
+      "category": "National Symbols",
+      "q": "What is the national animal of India?",
+      "a": "The Bengal tiger.",
+      "options": [
+        "The Indian elephant.",
+        "The snow leopard.",
+        "The Asiatic lion.",
+        "The Bengal tiger."
+      ]
+    }
+  ]
+}

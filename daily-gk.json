@@ -1,66 +1,66 @@
 {
   "schemaVersion": 3,
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "title": "Daily General Knowledge",
   "questions": [
     {
-      "id": "static-environment-tree-gas",
-      "category": "Environment",
-      "q": "Which gas do green plants absorb from the air during photosynthesis?",
-      "a": "Carbon dioxide.",
+      "id": "static-telangana-river",
+      "category": "Telangana GK",
+      "q": "Which major river flows through Telangana and is one of India's longest rivers?",
+      "a": "Godavari.",
       "options": [
-        "Hydrogen.",
-        "Carbon dioxide.",
-        "Nitrogen.",
-        "Oxygen."
+        "Narmada.",
+        "Beas.",
+        "Godavari.",
+        "Ravi."
       ]
     },
     {
-      "id": "static-gk-vitamin-sunlight",
-      "category": "Health & Science",
-      "q": "Which vitamin can the human body make when skin is exposed to sunlight?",
-      "a": "Vitamin D.",
+      "id": "static-human-lungs",
+      "category": "Human Biology",
+      "q": "Which organs help humans breathe?",
+      "a": "The lungs.",
       "options": [
-        "Vitamin B12.",
-        "Vitamin D.",
-        "Vitamin C.",
-        "Vitamin A."
+        "The pancreas.",
+        "The stomach.",
+        "The kidneys.",
+        "The lungs."
       ]
     },
     {
-      "id": "static-ashoka-chakra-spokes",
+      "id": "static-gk-water-formula",
+      "category": "Science",
+      "q": "What is the chemical formula for water?",
+      "a": "H₂O.",
+      "options": [
+        "NaCl.",
+        "H₂O.",
+        "O₂.",
+        "CO₂."
+      ]
+    },
+    {
+      "id": "static-india-independence",
+      "category": "Indian History",
+      "q": "On which date did India become independent?",
+      "a": "15 August 1947.",
+      "options": [
+        "15 August 1948.",
+        "26 January 1950.",
+        "2 October 1947.",
+        "15 August 1947."
+      ]
+    },
+    {
+      "id": "static-national-animal",
       "category": "National Symbols",
-      "q": "How many spokes are there in the Ashoka Chakra on India's national flag?",
-      "a": "24.",
+      "q": "What is the national animal of India?",
+      "a": "The Bengal tiger.",
       "options": [
-        "32.",
-        "12.",
-        "18.",
-        "24."
-      ]
-    },
-    {
-      "id": "static-science-red-planet",
-      "category": "Science & Space",
-      "q": "Which planet is commonly called the Red Planet?",
-      "a": "Mars.",
-      "options": [
-        "Mercury.",
-        "Jupiter.",
-        "Mars.",
-        "Venus."
-      ]
-    },
-    {
-      "id": "static-india-capital",
-      "category": "Indian General Knowledge",
-      "q": "What is the capital of India?",
-      "a": "New Delhi.",
-      "options": [
-        "New Delhi.",
-        "Chennai",
-        "Mumbai",
-        "Kolkata"
+        "The Indian elephant.",
+        "The snow leopard.",
+        "The Asiatic lion.",
+        "The Bengal tiger."
       ]
     }
   ]
