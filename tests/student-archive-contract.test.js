@@ -72,3 +72,40 @@ test("fee cycle logic preserves the joining-date anniversary rule", () => {
   assert.match(staffPage, /function paymentFeeMonth\(p\)/);
   assert.match(staffPage, /selected fee month is authoritative/i);
 });
+
+
+test("payment forms reuse a stable id across retries", () => {
+  const form = staffPage.slice(staffPage.indexOf("function payForm("), staffPage.indexOf("function testForm("));
+  const submit = staffPage.slice(staffPage.indexOf('if(f.id==="fPay")'), staffPage.indexOf('if(f.id==="fTest")'));
+  assert.match(form, /const paymentId=uid\("p"\)/);
+  assert.match(form, /data-payment-id="\$\{paymentId\}"/);
+  assert.match(submit, /id:String\(f\.dataset\.paymentId\|\|uid\("p"\)\)/);
+});
+
+test("payments are saved atomically to the fee summary and permanent ledger", () => {
+  const submit = staffPage.slice(staffPage.indexOf('if(f.id==="fPay")'), staffPage.indexOf('if(f.id==="fTest")'));
+  assert.match(submit, /db\.doc\("paymentRecords\/"\+p\.id\)/);
+  assert.match(submit, /tx\.get\(feeRef\)/);
+  assert.match(submit, /tx\.get\(ledgerRef\)/);
+  assert.match(submit, /tx\.set\(feeRef/);
+  assert.match(submit, /tx\.set\(ledgerRef/);
+  assert.match(submit, /savedLedger\.exists/);
+  assert.match(submit, /Payment could not be verified in both records/);
+});
+
+test("payment history merges ledger rows without counting matching IDs twice", () => {
+  const start = staffPage.indexOf("function payList(");
+  const end = staffPage.indexOf("function paymentMonth(", start);
+  const payList = staffPage.slice(start, end);
+  assert.match(payList, /S\.paymentRecords/);
+  assert.match(payList, /out\.set\(id,Object\.assign/);
+  assert.match(staffPage, /coll\("paymentRecords","paymentRecords"\)/);
+});
+
+test("removing a payment also removes its permanent ledger record", () => {
+  const start = staffPage.indexOf('case "delPay"');
+  const end = staffPage.indexOf('case "remindAll"', start);
+  const removePayment = staffPage.slice(start, end);
+  assert.match(removePayment, /remove\("paymentRecords\/"\+pid\)/);
+  assert.match(removePayment, /delete S\.paymentRecords\[pid\]/);
+});
