@@ -1117,7 +1117,7 @@ document.addEventListener("DOMContentLoaded",function(){
       });
     }).then(function(r){
       if(r.status===404) return null;
-      if(r.status===403) throw new Error("Parent link access denied by Firestore. Please ask TASVIA staff to check this student's existing parent link.");
+      if(r.status===403) throw new Error("Parent access is disabled for this student. Please contact TASVIA Academy.");
       if(!r.ok) throw new Error("Parent portal server error (HTTP "+r.status+").");
       return r.json();
     }).then(function(d){
@@ -1146,7 +1146,17 @@ document.addEventListener("DOMContentLoaded",function(){
           throw new Error(payload&&payload.error?payload.error:"Parent login service is unavailable. Please try again.");
         }
         if(!payload||!payload.ok||!payload.data)throw new Error("Parent login service returned an incomplete response.");
-        return {data:payload.data,parentCode:payload.parentCode||studentId};
+        // The login API uses privileged server credentials. Re-read the parentView
+        // through the public Firestore REST API before displaying anything, so the
+        // active-student Firestore rule is enforced even if the legacy API responds.
+        var parentCode=valid(payload.parentCode||"");
+        if(!parentCode)throw new Error("Parent link could not be verified. Please contact TASVIA Academy.");
+        return read(parentCode).then(function(current){
+          if(!current)throw new Error("Student record not found");
+          if(current.accessDisabled||current.studentStatus==="discontinued"||current.left===true)
+            throw new Error("Parent access is disabled for this student. Please contact TASVIA Academy.");
+          return {data:current,parentCode:parentCode};
+        });
       });
     }).catch(function(error){
       if(error&&error.name==="AbortError")throw new Error("Parent login timed out after 15 seconds. Check your connection and tap Retry.");
@@ -1975,7 +1985,7 @@ document.body.innerHTML=
         console.warn("TASVIA parent login attempt "+attempt,e);
         // Do not retry deterministic failures such as invalid PIN, missing records,
         // permission errors, or a timed-out config load. Show the actionable error.
-        if(attempt<4 && navigator.onLine!==false && !/Invalid PIN|Student record not found|access denied|HTTP 403|configuration is unavailable|timed out/i.test(String(e&&e.message||""))){
+        if(attempt<4 && navigator.onLine!==false && !/Invalid PIN|Student record not found|access denied|Parent access is disabled|Parent link could not be verified|HTTP 403|configuration is unavailable|timed out/i.test(String(e&&e.message||""))){
           setTimeout(load,Math.min(1500*attempt,4500));
           return;
         }
@@ -2023,7 +2033,7 @@ document.body.innerHTML=
         var freshStamp=Math.max(parentTimestampMs(fresh.activityAtClient),parentTimestampMs(fresh.activityAt),parentTimestampMs(fresh.attendanceUpdatedAt),parentTimestampMs(fresh.homeworkUpdatedAt),parentTimestampMs(fresh.updated));var currentStamp=Math.max(parentTimestampMs(current.activityAtClient),parentTimestampMs(current.activityAt),parentTimestampMs(current.attendanceUpdatedAt),parentTimestampMs(current.homeworkUpdatedAt),parentTimestampMs(current.updated));if(freshStamp>currentStamp||["activityAt","activityAtClient","attendanceUpdatedAt","homeworkUpdatedAt","updated"].some(function(k){return JSON.stringify(fresh[k]===undefined?null:fresh[k])!==JSON.stringify(current[k]===undefined?null:current[k]);}))render(fresh,code);
       }).catch(function(e){
         var message=String(e&&e.message||"");
-        if(/access is blocked by Firestore rules|HTTP 403|HTTP 404|Student record not found/i.test(message))revokeParentPortalAccess();
+        if(/access is blocked by Firestore rules|Parent access is disabled|HTTP 403|HTTP 404|Student record not found/i.test(message))revokeParentPortalAccess();
       }).finally(function(){parentRefreshBusy=false;});
     }catch(_){parentRefreshBusy=false;}
   }

@@ -67,7 +67,9 @@ module.exports = async function handler(req, res) {
     const studentSnap = await studentRef.get();
     if (!studentSnap.exists) return res.status(401).json({ error: "Student ID or Parent PIN is incorrect." });
     const student = studentSnap.data() || {};
-    if (student.active === false) return res.status(403).json({ error: "Parent access is currently inactive. Please contact TASVIA Academy." });
+    if (student.active === false || student.studentStatus === "discontinued" || student.isArchived === true) {
+      return res.status(403).json({ error: "Parent access is disabled for this student. Please contact TASVIA Academy." });
+    }
 
     const storedPin = normalizePin(student.pin != null ? student.pin : student.parentPin);
     if (!/^\d{4}$/.test(storedPin) || storedPin !== enteredPin) {
