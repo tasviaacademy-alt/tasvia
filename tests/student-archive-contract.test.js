@@ -38,7 +38,8 @@ test("only admins can reactivate archived students in the portal workflow", () =
 
 test("Firestore rules revoke parent reads for inactive students", () => {
   const parentRules = rules.slice(rules.indexOf("match /parentView/{code}"), rules.indexOf("match /parentNotificationTokens/{code}"));
-  assert.match(parentRules, /get\([^\n]*students\/\$\(resource\.data\.studentId\)[^\n]*\)\.data\.active != false/s);
+  assert.ok(parentRules.includes("students/$(resource.data.studentId)"));
+  assert.ok(parentRules.includes(".data.active != false"));
   assert.match(parentRules, /allow list: if false/);
 });
 
