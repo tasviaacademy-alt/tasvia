@@ -1985,7 +1985,7 @@ document.body.innerHTML=
         console.warn("TASVIA parent login attempt "+attempt,e);
         // Do not retry deterministic failures such as invalid PIN, missing records,
         // permission errors, or a timed-out config load. Show the actionable error.
-        if(attempt<4 && navigator.onLine!==false && !/Invalid PIN|Student record not found|access denied|HTTP 403|configuration is unavailable|timed out/i.test(String(e&&e.message||""))){
+        if(attempt<4 && navigator.onLine!==false && !/Invalid PIN|Student record not found|access denied|Parent access is disabled|Parent link could not be verified|HTTP 403|configuration is unavailable|timed out/i.test(String(e&&e.message||""))){
           setTimeout(load,Math.min(1500*attempt,4500));
           return;
         }
@@ -2033,7 +2033,7 @@ document.body.innerHTML=
         var freshStamp=Math.max(parentTimestampMs(fresh.activityAtClient),parentTimestampMs(fresh.activityAt),parentTimestampMs(fresh.attendanceUpdatedAt),parentTimestampMs(fresh.homeworkUpdatedAt),parentTimestampMs(fresh.updated));var currentStamp=Math.max(parentTimestampMs(current.activityAtClient),parentTimestampMs(current.activityAt),parentTimestampMs(current.attendanceUpdatedAt),parentTimestampMs(current.homeworkUpdatedAt),parentTimestampMs(current.updated));if(freshStamp>currentStamp||["activityAt","activityAtClient","attendanceUpdatedAt","homeworkUpdatedAt","updated"].some(function(k){return JSON.stringify(fresh[k]===undefined?null:fresh[k])!==JSON.stringify(current[k]===undefined?null:current[k]);}))render(fresh,code);
       }).catch(function(e){
         var message=String(e&&e.message||"");
-        if(/access is blocked by Firestore rules|HTTP 403|HTTP 404|Student record not found/i.test(message))revokeParentPortalAccess();
+        if(/access is blocked by Firestore rules|Parent access is disabled|HTTP 403|HTTP 404|Student record not found/i.test(message))revokeParentPortalAccess();
       }).finally(function(){parentRefreshBusy=false;});
     }catch(_){parentRefreshBusy=false;}
   }
