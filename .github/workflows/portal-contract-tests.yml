@@ -5,7 +5,9 @@ on:
     paths:
       - "student-archive.js"
       - "index.html"
+      - "parent.html"
       - "firestore.rules"
+      - "functions/**"
       - "tests/**"
       - ".github/workflows/portal-contract-tests.yml"
   push:
@@ -16,6 +18,7 @@ on:
       - "student-archive.js"
       - "index.html"
       - "firestore.rules"
+      - "functions/**"
       - "tests/**"
       - ".github/workflows/portal-contract-tests.yml"
 
@@ -29,6 +32,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - name: Run archive workflow contract tests
+          node-version: 24
+      - name: Run archive and portal contract tests
         run: node --test tests/student-archive-contract.test.js
+      - name: Install isolated Firebase Emulator test dependencies
+        run: npm install --no-save --ignore-scripts firebase@13.5.1 @firebase/rules-unit-testing@6.0.0 firebase-tools@16.0.1
+      - name: Run Firestore Security Rules tests in the Emulator
+        run: npx firebase emulators:exec --only firestore --project demo-tasvia-academy "node --test tests/firestore.rules.test.js"

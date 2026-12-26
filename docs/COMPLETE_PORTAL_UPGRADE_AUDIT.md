@@ -124,8 +124,41 @@ No verified scheduled Firestore backup configuration or recovery test was found 
 
 - `tests/student-archive-contract.test.js` adds Node's built-in test-runner checks for portal loading, archive/reactivation flags, history writes, parent-link deactivation, role gates and relevant Firestore rule clauses.
 - `.github/workflows/portal-contract-tests.yml` runs those checks on matching pull requests and pushes.
-- A source-level inspection was performed against the current `main` files and all nine manual archive contract checks passed. This is not a substitute for executing the GitHub Actions job or Firebase Emulator tests; no successful CI run is claimed yet.
+- GitHub Actions run #47 passed all 18 source-contract, payment-ledger, archive, parent-inbox, and JavaScript syntax tests.
+- The same run passed all 9 Firestore Security Rules tests against the isolated Firestore Emulator.
+- The iPhone Parent Web Push validation workflow also passed (run #49).
+- Vercel generated a READY preview deployment for the branch. This is a preview build only, not a production deployment.
 
-## 7. Deployment safety
+## 7. Payment reliability work added on the working branch
 
-This branch is intentionally isolated from `main`. No production Firestore data, production security rules, hosting configuration or live deployment has been changed. The archive workflow exists in the current production source; this branch adds regression checks only for that workflow. The PR must remain a draft until CI, emulator, schema and portal regression tests are complete.
+- The Staff Portal now creates a stable payment ID when the payment form opens and reuses it on retries.
+- One Firestore transaction writes the same payment row to both the existing per-student `fees/{studentId}` summary and the `paymentRecords/{paymentId}` permanent ledger.
+- A retry with the same payment ID checks the existing ledger row and repairs/keeps the fee summary without creating a second payment.
+- The Staff Portal loads the permanent ledger and merges it with legacy fee-document payment rows by payment ID, avoiding double counting.
+- Payment success is shown only after both Firestore records are read back and verified.
+- Removing a payment removes its corresponding ledger row as well as its fee-summary entry.
+- Existing joining-date fee-cycle logic remains unchanged.
+- Firestore rules already grant authenticated staff access to `paymentRecords`; this work does not change live rules or migrate existing payment history.
+
+The code and contract tests are on the development branch. CI and Emulator checks now pass; staging data-flow, real parent/staff/admin acceptance, and backup/restore verification remain outstanding before production release.
+
+## 8. Durable parent notification inbox
+
+- Cloud Functions now persist attendance, homework, test, fee and centre-announcement updates under `parentNotifications/{privateParentCode}/items/{eventIdHash}`.
+- The inbox is written even when a parent has not registered a push device; push notifications remain an optional companion.
+- Event IDs are hashed into stable document IDs, and Cloud Function retries preserve the original created timestamp and the parent's read state.
+- Parent Portal displays the latest 20 messages with unread counts and a Mark Read action.
+- Firestore rules allow only an active private parent link to list/read its own inbox and update only `readAt`. Parents cannot create, delete or edit notification content. Archived students lose access through the linked-student active check.
+- Emulator tests cover active/inactive access, list queries, read receipts, and attempts to forge or edit messages.
+
+## 9. Firebase Emulator test harness
+
+- Added `tests/firestore.rules.test.js` using Firebase Rules Unit Testing.
+- Added an isolated Firestore Emulator port configuration to `firebase.json`.
+- Updated GitHub Actions to run the source contract tests and then install test-only Firebase SDK/CLI dependencies before running the rules tests against a `demo-` project ID.
+- Emulator fixtures are synthetic; the test command does not authenticate to or connect to the production `tasvia-academy` project.
+- The Emulator job passed in GitHub Actions run #47 (9/9 tests). The tests use only synthetic records and a `demo-` project ID.
+
+## 10. Deployment safety
+
+This branch is isolated from `main`. No production Firestore data, production security rules or production deployment has been changed. It adds a parent-device archive guard, a durable payment-ledger write path, and regression tests while preserving existing fee-cycle and archive behavior. The PR remains a draft until staging data-flow, real parent/staff/admin acceptance, and backup/restore checks are complete.

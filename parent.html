@@ -1576,6 +1576,21 @@ document.addEventListener("DOMContentLoaded",function(){
     });
     var notificationCenterHtml='<section class="notification-center" style="margin-top:14px;padding:16px;border:1px solid #E1E7F0;border-radius:20px;background:linear-gradient(145deg,#fff,#F8FAFD);box-shadow:0 6px 20px rgba(16,40,88,.06)" aria-labelledby="tasviaNotificationTitle"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px"><b id="tasviaNotificationTitle" style="font-size:18px;color:#102858">🔔 Updates for You</b><span class="tasvia-notification-count" style="border-radius:999px;background:'+ (newNotifications.length?'#C62828':'#16845B') +';color:#fff;padding:4px 9px;font-size:11px;font-weight:900">'+(newNotifications.length?newNotifications.length+' NEW':'ALL CAUGHT UP')+'</span></div>'+
       (newNotifications.length?newNotifications.map(function(n){return '<div class="tasvia-notification-row" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #E9EDF3"><div style="min-width:0"><b style="display:block;color:#182136;font-size:14px">'+esc(n.title)+'</b><small style="display:block;color:#667085;font-size:12px">'+esc(n.detail)+'</small></div><button type="button" data-notify-section="'+esc(n.section)+'" aria-label="View '+esc(n.title)+'" style="flex:0 0 auto;border:1px solid #D7B44C;border-radius:10px;background:#102858;color:#fff;padding:8px 10px;font:700 12px sans-serif;cursor:pointer">View</button></div>';}).join(""):'<div style="padding:10px 12px;border-radius:12px;background:#F1F8F3;color:#26724A;font-size:13px">You’re all caught up. New notices, homework, attendance, fees and test updates will appear here.</div>')+'</section>';
+    var durableInboxHtml='<section id="tasviaPersistentInbox" style="margin-top:14px;padding:16px;border:1px solid #E1E7F0;border-radius:20px;background:#fff;box-shadow:0 6px 20px rgba(16,40,88,.06)" aria-labelledby="tasviaPersistentInboxTitle"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px"><b id="tasviaPersistentInboxTitle" style="font-size:18px;color:#102858">📬 Message History</b><span id="tasviaPersistentInboxCount" style="border-radius:999px;background:#0B2455;color:#fff;padding:4px 9px;font-size:11px;font-weight:900">Loading</span></div><div id="tasviaPersistentInboxList" aria-live="polite"><div class="empty">Loading your recent TASVIA updates…</div></div></section>';
+    window.__tasviaRenderParentInbox=function(rows){
+      var list=document.getElementById("tasviaPersistentInboxList"),count=document.getElementById("tasviaPersistentInboxCount");
+      if(!list||!count)return;
+      rows=Array.isArray(rows)?rows:[];
+      var unread=rows.filter(function(n){return !n.readAt;}).length;
+      count.textContent=unread?unread+" UNREAD":"ALL READ";
+      count.style.background=unread?"#C62828":"#16845B";
+      if(!rows.length){list.innerHTML='<div class="empty">No saved messages yet. New attendance, homework, test, fee and academy notices will appear here.</div>';return;}
+      list.innerHTML=rows.map(function(n){
+        var stamp=n.createdAt&&typeof n.createdAt.toDate==="function"?n.createdAt.toDate():new Date(n.createdAt||Date.now());
+        var date=isNaN(stamp.getTime())?"":stamp.toLocaleString("en-IN",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
+        return '<article style="padding:11px 0;border-top:1px solid #E9EDF3;display:flex;align-items:flex-start;justify-content:space-between;gap:12px"><div style="min-width:0"><b style="display:block;color:#182136;font-size:14px">'+esc(n.title||"TASVIA Academy update")+'</b><span style="display:block;color:#566174;font-size:13px;margin-top:3px">'+esc(n.body||"Open the Parent Portal for details.")+'</span><small style="display:block;color:#8992A0;font-size:11px;margin-top:5px">'+esc(date)+'</small></div>'+(n.readAt?'<span style="flex:0 0 auto;color:#16845B;font-size:11px;font-weight:800">✓ Read</span>':'<button type="button" data-parent-inbox-read="'+esc(n.id||"")+'" style="flex:0 0 auto;border:1px solid #D7B44C;border-radius:9px;background:#102858;color:#fff;padding:7px 9px;font-size:11px;font-weight:800">Mark read</button>')+'</article>';
+      }).join("");
+    };
     document.title=name+" - TASVIA Academy";
     function updateParentClock(){var el=document.getElementById("tasviaLiveDateTime");if(!el)return;var now=new Date();try{el.textContent=new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",weekday:"short",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true}).format(now)+" IST";}catch(_){el.textContent=now.toLocaleString("en-IN")+" IST";}}
 document.body.innerHTML=
@@ -1615,6 +1630,7 @@ document.body.innerHTML=
       '<div class="dash-stat"><b class="'+feeClass+'">'+feeLabel+'</b><small>'+(feePaid?"Next due":"Due date")+' · '+esc(feeDate)+'</small></div>'+
       '</div></section>'+
       notificationCenterHtml+
+       durableInboxHtml+
        progressPanelHtml+
        '<section id="tasviaPortalMotion" class="portal-motion-banner" aria-label="TASVIA learning motivation"><div class="portal-motion-row"><div class="portal-motion-icon" aria-hidden="true">🎓</div><div class="portal-motion-copy"><div class="portal-motion-kicker">TASVIA • Parent Zone</div><div class="portal-motion-title">Every day is a new chance to shine!</div><div class="portal-motion-sub">Learn with confidence. Grow with curiosity. Succeed together.</div></div></div><span class="portal-motion-spark" aria-hidden="true">✦</span></section>'+
       '<div class="dash-actions">'+
@@ -1642,6 +1658,7 @@ document.body.innerHTML=
       '</div>'+
       '<div class="parent-logout-wrap"><button type="button" class="parent-logout-btn" onclick="window.tasviaParentLogout()" aria-label="Log out of TASVIA Parent Portal">↪ Log Out</button></div><div class="parent-footer-note"><b>📌 Save Parent Portal to your Home Screen</b><span>Save this link for quick access to your child’s attendance, homework, fees and updates.</span><div class="parent-footer-updated">✓ Last updated: '+esc(parentUpdatedText)+'</div></div>'+
       '</div></main>';
+    if(window.__tasviaRenderParentInbox)window.__tasviaRenderParentInbox(window.__tasviaParentInboxRows||[]);
 
     // Show the popup only once the monthly fee cycle has actually reached its due date.
     // Do not show it during the active month before the student's joining-date anniversary.
@@ -2766,7 +2783,7 @@ table td{border-color:#E8EDF4!important}
    remains as a fallback for browsers/networks where realtime listeners fail. */
 (function(){
   "use strict";
-  var activeCode="",unsubscribe=null,loading=false,loadPromise=null,db=null,statusNode=null;
+  var activeCode="",unsubscribe=null,inboxUnsubscribe=null,loading=false,loadPromise=null,db=null,statusNode=null;
   function validCode(value){
     value=String(value||"").trim().toUpperCase();
     return /^[A-Z0-9][A-Z0-9._-]{2,63}$/.test(value)?value:"";
@@ -2810,7 +2827,11 @@ table td{border-color:#E8EDF4!important}
     })().catch(function(e){loadPromise=null;throw e;});
     return loadPromise;
   }
-  function stop(){if(unsubscribe){try{unsubscribe();}catch(_){}}unsubscribe=null;}
+  function stop(){
+    if(unsubscribe){try{unsubscribe();}catch(_){}}
+    if(inboxUnsubscribe){try{inboxUnsubscribe();}catch(_){}}
+    unsubscribe=null;inboxUnsubscribe=null;
+  }
   function start(code){
     code=validCode(code);
     if(!code)return;
@@ -2818,6 +2839,15 @@ table td{border-color:#E8EDF4!important}
     stop();activeCode=code;loading=true;status("Connecting live sync…",false);
     ensureFirebase().then(function(firestore){
       if(code!==activeCode)return;
+      // Durable inbox subscription is separate from parentView refreshes and is
+      // available even when this parent has not enabled push notifications.
+      inboxUnsubscribe=firestore.collection("parentNotifications").doc(code).collection("items")
+        .orderBy("createdAt","desc").limit(20).onSnapshot(function(snapshot){
+          if(code!==activeCode)return;
+          var rows=snapshot.docs.map(function(item){return Object.assign({id:item.id},item.data()||{});});
+          window.__tasviaParentInboxRows=rows;
+          if(typeof window.__tasviaRenderParentInbox==="function")window.__tasviaRenderParentInbox(rows);
+        },function(error){console.warn("TASVIA parent inbox unavailable:",error);});
       var serverSeen=false;
       unsubscribe=firestore.collection("parentView").doc(code).onSnapshot(
         {includeMetadataChanges:true},
@@ -2851,6 +2881,16 @@ table td{border-color:#E8EDF4!important}
       status("Auto-refresh active · live setup unavailable",false);
     });
   }
+  document.addEventListener("click",function(ev){
+    var button=ev.target&&ev.target.closest?ev.target.closest("[data-parent-inbox-read]"):null;
+    if(!button)return;
+    var id=String(button.getAttribute("data-parent-inbox-read")||"").trim(),code=activeCode;
+    if(!id||!code)return;
+    ensureFirebase().then(function(firestore){
+      return firestore.collection("parentNotifications").doc(code).collection("items").doc(id)
+        .update({readAt:window.firebase.firestore.FieldValue.serverTimestamp()});
+    }).catch(function(error){console.warn("TASVIA inbox read update failed:",error);});
+  });
   window.__tasviaStartParentLive=start;
   window.addEventListener("online",function(){if(activeCode){status("Reconnecting to live updates…",false);stop();loading=false;start(activeCode);}});
   window.addEventListener("offline",function(){if(activeCode)status("OFFLINE · waiting to reconnect",false);});

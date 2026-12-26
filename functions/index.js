@@ -33,6 +33,30 @@ function changed(before, after, keys) {
   return keys.some((key) => stable(before[key]) !== stable(after[key]));
 }
 
+function notificationDocumentId(eventId) {
+  return createHash("sha256").update(String(eventId || "unknown-event")).digest("hex").slice(0, 48);
+}
+
+async function persistParentNotification(code, eventId, notice, link) {
+  const id = notificationDocumentId(eventId);
+  const ref = db.collection("parentNotifications").doc(code).collection("items").doc(id);
+  await db.runTransaction(async (tx) => {
+    const existing = await tx.get(ref);
+    const previous = existing.exists ? (existing.data() || {}) : {};
+    tx.set(ref, {
+      id,
+      eventId: String(eventId || "").slice(0, 160),
+      title: String(notice.title || "TASVIA Academy update").slice(0, 120),
+      body: String(notice.body || "Please open the Parent Portal for details.").slice(0, 300),
+      section: String(notice.section || "announcements").slice(0, 40),
+      url: String(link || PARENT_URL).slice(0, 500),
+      // Keep the original timestamp and read state if Cloud Functions retries this event.
+      createdAt: previous.createdAt || FieldValue.serverTimestamp(),
+      readAt: previous.readAt || null
+    }, { merge: true });
+  });
+}
+
 function normalizePin(value) {
   return String(value == null ? "" : value).replace(/\D/g, "").slice(-4);
 }
@@ -150,7 +174,15 @@ exports.registerParentDevice = onRequest({ region: REGION, cors: true, maxInstan
     if (token.length < 30 || token.length > 4096) return res.status(400).json({ error: "Invalid device token" });
 
     const parentSnap = await db.collection("parentView").doc(code).get();
-    if (!parentSnap.exists || !parentSnap.get("studentId")) {
+    if (!parentSnap.exists || !parentSnap.get("studentId") || parentSnap.get("accessDisabled") === true) {
+      return res.status(403).json({ error: "Parent link is not active" });
+    }
+
+    // Admin SDK writes bypass Firestore rules. Re-check the linked student here
+    // so an archived/discontinued student cannot register a fresh device token.
+    const studentId = String(parentSnap.get("studentId") || "").trim().toUpperCase();
+    const studentSnap = await db.collection("students").doc(studentId).get();
+    if (!studentSnap.exists || studentSnap.get("active") === false) {
       return res.status(403).json({ error: "Parent link is not active" });
     }
 
@@ -182,9 +214,17 @@ exports.notifyParentOnPortalUpdate = onDocumentUpdated({
   if (!validCode(code)) return;
   const before = event.data.before.data() || {};
   const after = event.data.after.data() || {};
+  // Ignore the Student-ID mirror document and revoke notifications for archived links.
+  const studentId = String(after.studentId || "").trim().toUpperCase();
+  if (!studentId || code === studentId || after.accessDisabled === true) return;
+  const linkedStudent = await db.collection("students").doc(studentId).get();
+  if (!linkedStudent.exists || linkedStudent.get("active") === false) return;
   const notice = notificationFor(before, after);
   if (!notice) return;
 
+  const link = PARENT_URL + "?code=" + encodeURIComponent(code);
+  // Persist first so parents still see the update even when push is disabled or no device is registered.
+  await persistParentNotification(code, event.id, notice, link);
   const devices = await db.collection("parentNotificationTokens").doc(code).collection("devices").get();
   if (devices.empty) return;
 
@@ -192,7 +232,6 @@ exports.notifyParentOnPortalUpdate = onDocumentUpdated({
   const tokens = docs.map((doc) => doc.get("token")).filter((token) => typeof token === "string" && token.length > 30);
   if (!tokens.length) return;
 
-  const link = PARENT_URL + "?code=" + encodeURIComponent(code);
   const result = await getMessaging().sendEachForMulticast({
     tokens,
     notification: { title: notice.title, body: notice.body },
@@ -230,16 +269,29 @@ exports.notifyParentsOnCentreNotice = onDocumentUpdated({
   const after = event.data.after.data() || {};
   if (stable(before.notice || "") === stable(after.notice || "")) return;
 
-  const parentCodes = await db.collection("parentNotificationTokens").get();
-  for (const parentDoc of parentCodes.docs) {
+  // Read private parent views, not just registered push devices, so the in-app inbox
+  // also receives announcements for parents who have not enabled push notifications.
+  const parentViews = await db.collection("parentView").get();
+  for (const parentDoc of parentViews.docs) {
     const code = String(parentDoc.id || "").toUpperCase();
-    if (!validCode(code)) continue;
-    const deviceSnap = await parentDoc.ref.collection("devices").get();
+    const parent = parentDoc.data() || {};
+    const studentId = String(parent.studentId || "").trim().toUpperCase();
+    if (!validCode(code) || !studentId || code === studentId || parent.accessDisabled === true) continue;
+    const student = await db.collection("students").doc(studentId).get();
+    if (!student.exists || student.get("active") === false) continue;
+    const link = PARENT_URL + "?code=" + encodeURIComponent(code);
+    const notice = {
+      title: "New TASVIA Academy Announcement",
+      body: "The academy has posted a new notice. Open the Parent Portal to read it.",
+      section: "announcements"
+    };
+    await persistParentNotification(code, event.id, notice, link);
+
+    const deviceSnap = await db.collection("parentNotificationTokens").doc(code).collection("devices").get();
     if (deviceSnap.empty) continue;
     const docs = deviceSnap.docs;
     const tokens = docs.map((doc) => doc.get("token")).filter((token) => typeof token === "string" && token.length > 30);
     if (!tokens.length) continue;
-    const link = PARENT_URL + "?code=" + encodeURIComponent(code);
     const result = await getMessaging().sendEachForMulticast({
       tokens,
       notification: {
