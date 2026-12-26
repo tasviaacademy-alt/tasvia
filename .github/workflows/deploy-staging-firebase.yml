@@ -1,0 +1,36 @@
+name: Deploy TASVIA staging Firebase backend
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-staging:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out staging branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Authenticate to Google Cloud staging project
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.FIREBASE_STAGING_SERVICE_ACCOUNT_JSON }}
+
+      - name: Set up Firebase CLI
+        run: npm install --global firebase-tools@latest
+
+      - name: Verify staging project target
+        run: |
+          test "${{ vars.FIREBASE_STAGING_PROJECT_ID }}" = "tasvia-academy-staging"
+          echo "Deploy target verified: tasvia-academy-staging"
+
+      - name: Deploy Firestore rules and Cloud Functions to staging only
+        run: |
+          firebase deploy --only firestore:rules,functions --project tasvia-academy-staging --non-interactive
