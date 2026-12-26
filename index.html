@@ -183,6 +183,8 @@ table.t th{color:var(--muted);font-weight:500}
 .money .tot{border-top:1.5px solid var(--line);padding-top:6px;font-weight:700}
 .gate{position:fixed;inset:0;z-index:40;background:var(--board);color:var(--chalk);display:flex;align-items:center;justify-content:center;padding:24px}
 .gate[hidden]{display:none}
+/* Do not expose dashboard placeholders or navigation until staff authentication succeeds. */
+body:has(#gate:not([hidden])) #view,body:has(#gate:not([hidden])) nav{display:none!important}
 .gate form{width:100%;max-width:360px}
 .gate h1{font-size:2.2rem;margin-bottom:2px;text-align:center}.gate .glogo{display:block;width:132px;height:132px;margin:0 auto 12px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px var(--gold),0 12px 30px rgba(0,0,0,.35)}.gate .tag{text-align:center;color:var(--gold);letter-spacing:.08em;font-size:.8rem;margin:0 0 18px;opacity:1}.gate #gateMsg{text-align:center}.gate h1 span{color:var(--gold)}
 .gate p{opacity:.85;margin:0 0 20px}
