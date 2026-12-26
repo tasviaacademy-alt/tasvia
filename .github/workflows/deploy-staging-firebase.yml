@@ -5,6 +5,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 jobs:
   deploy-staging:
@@ -18,10 +19,11 @@ jobs:
         with:
           node-version: 20
 
-      - name: Authenticate to Google Cloud staging project
+      - name: Authenticate to Google Cloud using GitHub OIDC
         uses: google-github-actions/auth@v2
         with:
-          credentials_json: ${{ secrets.FIREBASE_STAGING_SERVICE_ACCOUNT_JSON }}
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: tasvia-github-deploy@tasvia-academy-staging.iam.gserviceaccount.com
 
       - name: Set up Firebase CLI
         run: npm install --global firebase-tools@latest
