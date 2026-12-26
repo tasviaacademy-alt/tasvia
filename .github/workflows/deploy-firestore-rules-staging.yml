@@ -1,0 +1,45 @@
+name: Deploy Firestore Rules to Staging
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/complete-portal-upgrade
+    paths:
+      - firestore.rules
+      - firebase.json
+      - '.github/workflows/deploy-firestore-rules-staging.yml'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          package-manager-cache: false
+
+      - name: Install Firebase CLI
+        run: npm install -g firebase-tools
+
+      - name: Authenticate Firebase staging
+        env:
+          FIREBASE_STAGING_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_STAGING_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "$FIREBASE_STAGING_SERVICE_ACCOUNT" ]; then
+            echo "::error::Missing FIREBASE_STAGING_SERVICE_ACCOUNT repository secret."
+            exit 1
+          fi
+          printf '%s' "$FIREBASE_STAGING_SERVICE_ACCOUNT" > "$RUNNER_TEMP/firebase-staging-service-account.json"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-staging-service-account.json" >> "$GITHUB_ENV"
+
+      - name: Deploy Firestore rules to staging only
+        run: firebase deploy --only firestore:rules --project tasvia-academy-staging --non-interactive
+
+      - name: Clean credentials
+        if: always()
+        run: rm -f "$RUNNER_TEMP/firebase-staging-service-account.json"
