@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "date": "2026-12-28",
+  "title": "Daily General Knowledge",
+  "questions": [
+    {
+      "id": "static-first-pm",
+      "category": "Indian History",
+      "q": "Who was the first Prime Minister of independent India?",
+      "a": "Jawaharlal Nehru.",
+      "options": [
+        "Dr. Rajendra Prasad.",
+        "Sardar Vallabhbhai Patel.",
+        "Lal Bahadur Shastri.",
+        "Jawaharlal Nehru."
+      ]
+    },
+    {
+      "id": "static-solar-planet",
+      "category": "Science",
+      "q": "Which is the largest planet in our Solar System?",
+      "a": "Jupiter.",
+      "options": [
+        "Earth.",
+        "Saturn.",
+        "Neptune.",
+        "Jupiter."
+      ]
+    },
+    {
+      "id": "static-human-heart",
+      "category": "Human Biology",
+      "q": "Which organ pumps blood around the human body?",
+      "a": "The heart.",
+      "options": [
+        "The lungs.",
+        "The heart.",
+        "The liver.",
+        "The kidneys."
+      ]
+    },
+    {
+      "id": "static-gk-konark-state",
+      "category": "Indian Geography & Heritage",
+      "q": "In which Indian state is the Sun Temple at Konark located?",
+      "a": "Odisha.",
+      "options": [
+        "Odisha.",
+        "Gujarat.",
+        "Kerala.",
+        "Rajasthan."
+      ]
+    },
+    {
+      "id": "static-computer-cpu",
+      "category": "Computer Basics",
+      "q": "What does CPU stand for?",
+      "a": "Central Processing Unit.",
+      "options": [
+        "Central Processing Unit.",
+        "Graphics Processing Unit.",
+        "Random Access Memory.",
+        "Arithmetic Logic Unit."
+      ]
+    }
+  ]
+}
