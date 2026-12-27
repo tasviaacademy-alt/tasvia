@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-28",
+  "month": "December 2026",
+  "title": "Daily Current Affairs",
+  "items": [
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "Kavitha seeks ₹200 crore for Kondagattu temple development; hill shrine witnesses heavy influx of devotees on penultimate day of Nijaroopa Darshan",
+      "text": "Kavitha criticised Chief Minister A. Revanth Reddy for not announcing any funds for the temple’s development during his visit",
+      "source": "The Hindu National, 2026-12-28",
+      "url": "https://www.thehindu.com/news/national/telangana/kavitha-seeks-200-crore-for-kondagattu-temple-development-hill-shrine-witnesses-heavy-influx-of-devotees-on-penultimate-day-of-nijaroopa-darshan/article71862290.ece"
+    },
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "Worsening traffic woes revive demand for four-lane road linking NH Bypass with Infopark",
+      "text": "RACO to organise an agitation in coordination with landowners and others to apprise the agencies concerned of the need to take the two east-west road projects forward; ₹412-crore project cost likely to be revised",
+      "source": "The Hindu National, 2026-12-28",
+      "url": "https://www.thehindu.com/news/national/kerala/demand-for-four-lane-road-linking-nh-66-bypass-with-infopark-in-kochi-gathers-momentum/article71862367.ece"
+    },
+    {
+      "category": "Sports",
+      "icon": "🏆",
+      "title": "Atkinson’s half-century for England leaves South Africa Test ‘in the balance’",
+      "text": "Atkinson, batting at number eight, made a top score of 75 off 85 balls in an England total of 267, which gave them a lead of 20",
+      "source": "The Hindu Sport, 2026-12-27",
+      "url": "https://www.thehindu.com/sport/cricket/atkinsons-half-century-for-england-leaves-south-africa-test-in-the-balance/article71862855.ece"
+    },
+    {
+      "category": "World",
+      "icon": "🌐",
+      "title": "At least 549 people killed in 1,740 terrorism-related incidents in Pakistan's Khyber Pakhtunkhwa in 2026",
+      "text": "Police also claimed to have recovered around 8,000 kilograms of explosives, 214 hand grenades, 156 pistols, 172 rifles, and more than 3,500 rounds of ammunition",
+      "source": "The Hindu International, 2026-12-27",
+      "url": "https://www.thehindu.com/news/international/at-least-549-people-killed-in-1740-terrorism-related-incidents-in-pakistans-khyber-pakhtunkhwa-in-2026/article71862809.ece"
+    },
+    {
+      "category": "Telangana",
+      "icon": "📰",
+      "title": "Hyderabad crime rises 7% in 2026; crimes against women up 19%, cybercrime climbs 47%",
+      "text": "Cybercrime cases rise 47% and NDPS cases increase 39%; drug seizures show a shift in the quantities of substances recovered, while road accident deaths fall 16%",
+      "source": "The Hindu Telangana, 2026-12-27",
+      "url": "https://www.thehindu.com/news/national/telangana/cybercrime-cases-rise-47-and-ndps-cases-increase-39-drug-seizures-show-a-shift-in-the-quantities-of-substances-recovered-while-road-accident-deaths-fall-16/article71861511.ece"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "According to the report “Kavitha seeks ₹200 crore for Kondagattu temple development; hill shrine witnesses heavy influx…”, what monetary figure was mentioned?",
+      "a": "₹200 crore"
+    },
+    {
+      "q": "According to the report “Worsening traffic woes revive demand for four-lane road linking NH Bypass with Infopark”, what monetary figure was mentioned?",
+      "a": "₹412"
+    },
+    {
+      "q": "What score did Atkinson make in the reported match?",
+      "a": "75 runs off 85 balls"
+    },
+    {
+      "q": "How many people were mentioned in the story “At least 549 people killed in 1,740 terrorism-related incidents in Pakistan's Khyber Pakhtunkhwa…”?",
+      "a": "549 people"
+    },
+    {
+      "q": "What percentage was reported in the story “Hyderabad crime rises 7% in 2026; crimes against women up 19%, cybercrime climbs 47%”?",
+      "a": "7%"
+    }
+  ]
+}
