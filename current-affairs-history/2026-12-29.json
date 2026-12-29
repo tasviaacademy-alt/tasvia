@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-29",
+  "month": "December 2026",
+  "title": "Daily Current Affairs",
+  "items": [
+    {
+      "category": "Economy",
+      "icon": "💹",
+      "title": "SpiceJet will not shut down: CMD Ajay Singh",
+      "text": "He said the airline had received just ₹150 crore of ₹1,500 crore in announced government support, and urged employees to press for the balance",
+      "source": "The Hindu Business, 2026-12-29",
+      "url": "https://www.thehindu.com/business/Industry/spicejet-cmd-rules-out-shutdown/article71865806.ece"
+    },
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "Lok Sabha debate on tribal issues turns into war of words between Treasury, Opposition benches",
+      "text": "Parliamentary Affairs Minister Kiren Rijiju accuses Congress of neglecting tribals during its 60 years in power; Opposition amplifies concerns of Chhattisgarh protesters, such as displacement, land rights",
+      "source": "The Hindu National, 2026-12-29",
+      "url": "https://www.thehindu.com/news/national/opposition-raises-tribal-rights-land-acquisition-and-reservation-issues-in-lok-sabha/article71864910.ece"
+    },
+    {
+      "category": "World",
+      "icon": "🌐",
+      "title": "Attack by gunmen kills at least 18 people in northwestern Nigeria, lawmaker and residents say",
+      "text": "Gunmen kill at least 18 in Zamfara, Nigeria, during hours-long attack, amid ongoing violence and insecurity in the region.",
+      "source": "The Hindu International, 2026-12-29",
+      "url": "https://www.thehindu.com/news/international/nigeria-gunman-attack-death-toll-updates-december-29-2026/article71866559.ece"
+    },
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "45 deaths, 243 heart attacks this season: Why Sabarimala’s steep climbs and long queues are raising cardiac risks",
+      "text": "Data compiled by Keralam Health authorities indicate there have been 45 deaths at Sabarimala in 2025-2026 season, of which 44 were due to cardiac events, in addition to cardiac-related deaths along the forest route and at referral centres",
+      "source": "The Hindu National, 2026-12-29",
+      "url": "https://www.thehindu.com/news/national/kerala/45-deaths-243-heart-attacks-this-season-why-sabarimalas-steep-climbs-and-long-queues-are-raising-cardiac-risks/article71864493.ece"
+    },
+    {
+      "category": "Economy",
+      "icon": "💹",
+      "title": "Kandla port signs 30-year pact with Essar for ₹2,276-crore cargo terminal",
+      "text": "The project will be developed under the Public-Private Partnership (PPP) model on a Build-Operate-Transfer (BOT) basis, and is expected to augment the port’s cargo-handling capacity by 18.33 million metric tonnes per annum (MMTPA)",
+      "source": "The Hindu Business, 2026-12-28",
+      "url": "https://www.thehindu.com/business/kandla-port-signs-30-year-pact-with-essar-for-2276-crore-cargo-terminal/article71865771.ece"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "According to the report “SpiceJet will not shut down: CMD Ajay Singh”, what monetary figure was mentioned?",
+      "a": "₹150 crore"
+    },
+    {
+      "q": "How many years were mentioned in the story “Lok Sabha debate on tribal issues turns into war of words between Treasury, Opposition benches”?",
+      "a": "60 years"
+    },
+    {
+      "q": "How many people were mentioned in the story “Attack by gunmen kills at least 18 people in northwestern Nigeria, lawmaker and residents say”?",
+      "a": "18 people"
+    },
+    {
+      "q": "How many deaths were mentioned in the story “45 deaths, 243 heart attacks this season: Why Sabarimala’s steep climbs and long queues are…”?",
+      "a": "45 deaths"
+    },
+    {
+      "q": "According to the report “Kandla port signs 30-year pact with Essar for ₹2,276-crore cargo terminal”, what monetary figure was mentioned?",
+      "a": "₹2,276"
+    }
+  ]
+}
