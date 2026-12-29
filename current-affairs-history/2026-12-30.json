@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-30",
+  "month": "December 2026",
+  "title": "Daily Current Affairs",
+  "items": [
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "510 Singur landowners consent to give 150 acres for JSW project, says CM Suvendu",
+      "text": "Earlier this month JSW Group chairman Sajjan Jindal had communicated the proposal to Chief Minister Suvendu Adhikari to invest Rs 45,000 crore for an integrated EV plant in the State and related projects. The initial investment in the project is Rs 25,000 crore and the State government had decided that the plant will come up at Singur",
+      "source": "The Hindu National, 2026-12-30",
+      "url": "https://www.thehindu.com/news/national/singur-farmers-given-consent-forms-for-land-purchase-signing-doesnt-bind-them-to-sell-official/article71867791.ece"
+    },
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "Bhopal Metro pillars being demolished, rebuilt over alignment error; Congress slams Govt",
+      "text": "Ten Bhopal Metro pillars rebuilt after 2–3 inch misalignment; Congress seeks probe into alleged negligence and ₹14 crore costs.",
+      "source": "The Hindu National, 2026-12-30",
+      "url": "https://www.thehindu.com/news/national/madhya-pradesh/10-bhopal-metro-pillars-to-be-rebuilt-over-alignment-errors-congress-demands-probe/article71867790.ece"
+    },
+    {
+      "category": "World",
+      "icon": "🌐",
+      "title": "J&J moves ahead with $5.5 billion talc settlement",
+      "text": "The landmark deal goes a long way toward ending a contentious legal battle that ‌has dogged the New Jersey-based company for a decade, after J&J repeatedly failed to ​resolve the cases through a subsidiary’s bankruptcy",
+      "source": "The Hindu International, 2026-12-30",
+      "url": "https://www.thehindu.com/news/international/jj-moves-ahead-with-55-billion-talc-settlement/article71870126.ece"
+    },
+    {
+      "category": "World",
+      "icon": "🌐",
+      "title": "28 people killed by strike in Yemeni port: Health Ministry",
+      "text": "The Houthis seized the port city of Mokha in September, an area vital to controlling shipping through the Red Sea.",
+      "source": "The Hindu International, 2026-12-29",
+      "url": "https://www.thehindu.com/news/international/28-people-killed-by-strike-in-yemeni-port-health-ministry/article71870148.ece"
+    },
+    {
+      "category": "Sports",
+      "icon": "🏆",
+      "title": "Nortje and Rabada lead South Africa to 191-run win over England to level test series",
+      "text": "Gus Atkinson, who made 48 off 45 balls, and Jofra Archer (34 not out) offered some late resistance with a blazing 79-run ninth-wicket stand before the innings ended in 38.2 overs inside two sessions",
+      "source": "The Hindu Sport, 2026-12-29",
+      "url": "https://www.thehindu.com/sport/cricket/nortje-and-rabada-lead-south-africa-to-191-run-win-over-england-to-level-test-series/article71870095.ece"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "According to the report “510 Singur landowners consent to give 150 acres for JSW project, says CM Suvendu”, what monetary figure was mentioned?",
+      "a": "Rs 45,000 crore"
+    },
+    {
+      "q": "According to the report “Bhopal Metro pillars being demolished, rebuilt over alignment error; Congress slams Govt”, what monetary figure was mentioned?",
+      "a": "₹14 crore"
+    },
+    {
+      "q": "According to the report “J&J moves ahead with $5.5 billion talc settlement”, what monetary figure was mentioned?",
+      "a": "$5.5 billion"
+    },
+    {
+      "q": "How many people were mentioned in the story “28 people killed by strike in Yemeni port: Health Ministry”?",
+      "a": "28 people"
+    },
+    {
+      "q": "What score did England make in the reported match?",
+      "a": "48 runs off 45 balls"
+    }
+  ]
+}
