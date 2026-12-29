@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "date": "2026-12-29",
+  "title": "Daily General Knowledge",
+  "questions": [
+    {
+      "id": "static-first-president",
+      "category": "Indian History",
+      "q": "Who was the first President of India?",
+      "a": "Dr. Rajendra Prasad.",
+      "options": [
+        "V. V. Giri.",
+        "Dr. Rajendra Prasad.",
+        "Dr. Zakir Husain.",
+        "Dr. Sarvepalli Radhakrishnan."
+      ]
+    },
+    {
+      "id": "static-literature-ramayana",
+      "category": "Literature & Culture",
+      "q": "Who is traditionally credited with composing the Sanskrit Ramayana?",
+      "a": "Valmiki.",
+      "options": [
+        "Valmiki.",
+        "Vyasa.",
+        "Kalidasa.",
+        "Tulsidas."
+      ]
+    },
+    {
+      "id": "static-computer-www",
+      "category": "Computer Basics",
+      "q": "What does WWW stand for?",
+      "a": "World Wide Web.",
+      "options": [
+        "Wireless World Web.",
+        "World Web Window.",
+        "World Wide Web.",
+        "Wide World Web."
+      ]
+    },
+    {
+      "id": "static-maths-triangle",
+      "category": "Mathematics",
+      "q": "How many sides does a triangle have?",
+      "a": "Three.",
+      "options": [
+        "Five.",
+        "Six.",
+        "Four.",
+        "Three."
+      ]
+    },
+    {
+      "id": "static-india-republic-day",
+      "category": "Indian Polity",
+      "q": "Which day is celebrated as India's Republic Day?",
+      "a": "26 January.",
+      "options": [
+        "15 August.",
+        "14 November.",
+        "26 January.",
+        "2 October."
+      ]
+    }
+  ]
+}
