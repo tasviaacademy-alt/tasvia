@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "date": "2026-12-30",
+  "title": "Daily General Knowledge",
+  "questions": [
+    {
+      "id": "static-national-flower",
+      "category": "National Symbols",
+      "q": "What is the national flower of India?",
+      "a": "The lotus.",
+      "options": [
+        "The lotus.",
+        "The jasmine.",
+        "The rose.",
+        "The sunflower."
+      ]
+    },
+    {
+      "id": "static-biodiversity",
+      "category": "Environment",
+      "q": "What does biodiversity mean?",
+      "a": "The variety of living organisms in an area or on Earth.",
+      "options": [
+        "The amount of rainfall in a year.",
+        "The movement of water through the atmosphere.",
+        "The number of buildings in a city.",
+        "The variety of living organisms in an area or on Earth."
+      ]
+    },
+    {
+      "id": "static-gk-closest-planet-sun",
+      "category": "Astronomy",
+      "q": "Which planet is closest to the Sun?",
+      "a": "Mercury.",
+      "options": [
+        "Mars.",
+        "Venus.",
+        "Earth.",
+        "Mercury."
+      ]
+    },
+    {
+      "id": "static-gk-transpiration",
+      "category": "Plant Science",
+      "q": "What is the process called in which plants release water vapour mainly through their leaves?",
+      "a": "Transpiration.",
+      "options": [
+        "Germination.",
+        "Fertilisation.",
+        "Transpiration.",
+        "Pollination."
+      ]
+    },
+    {
+      "id": "static-national-anthem",
+      "category": "Indian Culture",
+      "q": "Who wrote the Indian national anthem, Jana Gana Mana?",
+      "a": "Rabindranath Tagore.",
+      "options": [
+        "Sarojini Naidu.",
+        "Bankim Chandra Chattopadhyay.",
+        "Rabindranath Tagore.",
+        "Subhas Chandra Bose."
+      ]
+    }
+  ]
+}
