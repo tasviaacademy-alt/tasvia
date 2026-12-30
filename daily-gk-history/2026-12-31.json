@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "date": "2026-12-31",
+  "title": "Daily General Knowledge",
+  "questions": [
+    {
+      "id": "static-ozone",
+      "category": "Environment",
+      "q": "Which atmospheric layer helps protect Earth from much of the Sun's harmful ultraviolet radiation?",
+      "a": "The ozone layer.",
+      "options": [
+        "The thermosphere.",
+        "The ozone layer.",
+        "The mesosphere.",
+        "The troposphere."
+      ]
+    },
+    {
+      "id": "static-india-parliament-lower-house",
+      "category": "Indian Polity",
+      "q": "Which is the lower house of the Parliament of India?",
+      "a": "Lok Sabha.",
+      "options": [
+        "Supreme Court.",
+        "Rajya Sabha.",
+        "Lok Sabha.",
+        "Vidhan Parishad."
+      ]
+    },
+    {
+      "id": "static-gk-temperature-instrument",
+      "category": "Science",
+      "q": "Which instrument is used to measure temperature?",
+      "a": "A thermometer.",
+      "options": [
+        "A barometer.",
+        "A telescope.",
+        "A compass.",
+        "A thermometer."
+      ]
+    },
+    {
+      "id": "static-literature-mahabharata",
+      "category": "Literature & Culture",
+      "q": "Who is traditionally credited with composing the Mahabharata?",
+      "a": "Vyasa.",
+      "options": [
+        "Valmiki.",
+        "Vyasa.",
+        "Kalidasa.",
+        "Tulsidas."
+      ]
+    },
+    {
+      "id": "static-gk-solar-system-sun",
+      "category": "Science & Space",
+      "q": "Which star is at the centre of our solar system?",
+      "a": "The Sun.",
+      "options": [
+        "Polaris.",
+        "The Sun.",
+        "Alpha Centauri.",
+        "Sirius."
+      ]
+    }
+  ]
+}

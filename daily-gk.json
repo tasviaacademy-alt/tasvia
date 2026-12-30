@@ -1,66 +1,66 @@
 {
   "schemaVersion": 3,
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "title": "Daily General Knowledge",
   "questions": [
     {
-      "id": "static-national-flower",
-      "category": "National Symbols",
-      "q": "What is the national flower of India?",
-      "a": "The lotus.",
-      "options": [
-        "The lotus.",
-        "The jasmine.",
-        "The rose.",
-        "The sunflower."
-      ]
-    },
-    {
-      "id": "static-biodiversity",
+      "id": "static-ozone",
       "category": "Environment",
-      "q": "What does biodiversity mean?",
-      "a": "The variety of living organisms in an area or on Earth.",
+      "q": "Which atmospheric layer helps protect Earth from much of the Sun's harmful ultraviolet radiation?",
+      "a": "The ozone layer.",
       "options": [
-        "The amount of rainfall in a year.",
-        "The movement of water through the atmosphere.",
-        "The number of buildings in a city.",
-        "The variety of living organisms in an area or on Earth."
+        "The thermosphere.",
+        "The ozone layer.",
+        "The mesosphere.",
+        "The troposphere."
       ]
     },
     {
-      "id": "static-gk-closest-planet-sun",
-      "category": "Astronomy",
-      "q": "Which planet is closest to the Sun?",
-      "a": "Mercury.",
+      "id": "static-india-parliament-lower-house",
+      "category": "Indian Polity",
+      "q": "Which is the lower house of the Parliament of India?",
+      "a": "Lok Sabha.",
       "options": [
-        "Mars.",
-        "Venus.",
-        "Earth.",
-        "Mercury."
+        "Supreme Court.",
+        "Rajya Sabha.",
+        "Lok Sabha.",
+        "Vidhan Parishad."
       ]
     },
     {
-      "id": "static-gk-transpiration",
-      "category": "Plant Science",
-      "q": "What is the process called in which plants release water vapour mainly through their leaves?",
-      "a": "Transpiration.",
+      "id": "static-gk-temperature-instrument",
+      "category": "Science",
+      "q": "Which instrument is used to measure temperature?",
+      "a": "A thermometer.",
       "options": [
-        "Germination.",
-        "Fertilisation.",
-        "Transpiration.",
-        "Pollination."
+        "A barometer.",
+        "A telescope.",
+        "A compass.",
+        "A thermometer."
       ]
     },
     {
-      "id": "static-national-anthem",
-      "category": "Indian Culture",
-      "q": "Who wrote the Indian national anthem, Jana Gana Mana?",
-      "a": "Rabindranath Tagore.",
+      "id": "static-literature-mahabharata",
+      "category": "Literature & Culture",
+      "q": "Who is traditionally credited with composing the Mahabharata?",
+      "a": "Vyasa.",
       "options": [
-        "Sarojini Naidu.",
-        "Bankim Chandra Chattopadhyay.",
-        "Rabindranath Tagore.",
-        "Subhas Chandra Bose."
+        "Valmiki.",
+        "Vyasa.",
+        "Kalidasa.",
+        "Tulsidas."
+      ]
+    },
+    {
+      "id": "static-gk-solar-system-sun",
+      "category": "Science & Space",
+      "q": "Which star is at the centre of our solar system?",
+      "a": "The Sun.",
+      "options": [
+        "Polaris.",
+        "The Sun.",
+        "Alpha Centauri.",
+        "Sirius."
       ]
     }
   ]
