@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "date": "2027-01-01",
+  "title": "Daily General Knowledge",
+  "questions": [
+    {
+      "id": "static-gk-human-heart",
+      "category": "Human Body",
+      "q": "How many chambers does the human heart have?",
+      "a": "Four.",
+      "options": [
+        "Three.",
+        "Two.",
+        "Four.",
+        "Five."
+      ]
+    },
+    {
+      "id": "static-fundamental-rights",
+      "category": "Indian Polity",
+      "q": "Which part of the Indian Constitution lists Fundamental Rights?",
+      "a": "Part III.",
+      "options": [
+        "Part II.",
+        "Part III.",
+        "Part V.",
+        "Part IV."
+      ]
+    },
+    {
+      "id": "static-renewable-energy",
+      "category": "Environment",
+      "q": "Which energy source uses sunlight to generate electricity?",
+      "a": "Solar energy.",
+      "options": [
+        "Hydropower.",
+        "Wind energy.",
+        "Solar energy.",
+        "Geothermal energy."
+      ]
+    },
+    {
+      "id": "static-science-sun-star",
+      "category": "Science & Space",
+      "q": "What is the Sun?",
+      "a": "A star.",
+      "options": [
+        "A planet.",
+        "A comet.",
+        "A star.",
+        "A moon."
+      ]
+    },
+    {
+      "id": "static-sports-chess",
+      "category": "Sports",
+      "q": "How many squares are there on a standard chessboard?",
+      "a": "64.",
+      "options": [
+        "48.",
+        "64.",
+        "100.",
+        "32."
+      ]
+    }
+  ]
+}

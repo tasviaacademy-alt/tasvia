@@ -1,66 +1,66 @@
 {
   "schemaVersion": 3,
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "title": "Daily General Knowledge",
   "questions": [
     {
-      "id": "static-ozone",
-      "category": "Environment",
-      "q": "Which atmospheric layer helps protect Earth from much of the Sun's harmful ultraviolet radiation?",
-      "a": "The ozone layer.",
+      "id": "static-gk-human-heart",
+      "category": "Human Body",
+      "q": "How many chambers does the human heart have?",
+      "a": "Four.",
       "options": [
-        "The thermosphere.",
-        "The ozone layer.",
-        "The mesosphere.",
-        "The troposphere."
+        "Three.",
+        "Two.",
+        "Four.",
+        "Five."
       ]
     },
     {
-      "id": "static-india-parliament-lower-house",
+      "id": "static-fundamental-rights",
       "category": "Indian Polity",
-      "q": "Which is the lower house of the Parliament of India?",
-      "a": "Lok Sabha.",
+      "q": "Which part of the Indian Constitution lists Fundamental Rights?",
+      "a": "Part III.",
       "options": [
-        "Supreme Court.",
-        "Rajya Sabha.",
-        "Lok Sabha.",
-        "Vidhan Parishad."
+        "Part II.",
+        "Part III.",
+        "Part V.",
+        "Part IV."
       ]
     },
     {
-      "id": "static-gk-temperature-instrument",
-      "category": "Science",
-      "q": "Which instrument is used to measure temperature?",
-      "a": "A thermometer.",
+      "id": "static-renewable-energy",
+      "category": "Environment",
+      "q": "Which energy source uses sunlight to generate electricity?",
+      "a": "Solar energy.",
       "options": [
-        "A barometer.",
-        "A telescope.",
-        "A compass.",
-        "A thermometer."
+        "Hydropower.",
+        "Wind energy.",
+        "Solar energy.",
+        "Geothermal energy."
       ]
     },
     {
-      "id": "static-literature-mahabharata",
-      "category": "Literature & Culture",
-      "q": "Who is traditionally credited with composing the Mahabharata?",
-      "a": "Vyasa.",
-      "options": [
-        "Valmiki.",
-        "Vyasa.",
-        "Kalidasa.",
-        "Tulsidas."
-      ]
-    },
-    {
-      "id": "static-gk-solar-system-sun",
+      "id": "static-science-sun-star",
       "category": "Science & Space",
-      "q": "Which star is at the centre of our solar system?",
-      "a": "The Sun.",
+      "q": "What is the Sun?",
+      "a": "A star.",
       "options": [
-        "Polaris.",
-        "The Sun.",
-        "Alpha Centauri.",
-        "Sirius."
+        "A planet.",
+        "A comet.",
+        "A star.",
+        "A moon."
+      ]
+    },
+    {
+      "id": "static-sports-chess",
+      "category": "Sports",
+      "q": "How many squares are there on a standard chessboard?",
+      "a": "64.",
+      "options": [
+        "48.",
+        "64.",
+        "100.",
+        "32."
       ]
     }
   ]
