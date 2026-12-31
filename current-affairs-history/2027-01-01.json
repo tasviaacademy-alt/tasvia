@@ -1,0 +1,69 @@
+{
+  "date": "2027-01-01",
+  "month": "January 2027",
+  "title": "Daily Current Affairs",
+  "items": [
+    {
+      "category": "World",
+      "icon": "🌐",
+      "title": "Macron says in his farewell New Year’s Eve address that ’history will judge’ his 10 years in power",
+      "text": "Macron bids farewell with a New Year’s address, saying history will judge his decade in power and urging unity amid tensions.",
+      "source": "The Hindu International, 2027-01-01",
+      "url": "https://www.thehindu.com/news/international/macron-says-in-his-farewell-new-years-eve-address-that-history-will-judge-his-10-years-in-power/article71878014.ece"
+    },
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "Bihar to install one lakh biogas plants",
+      "text": "JEEVIKA Didis to benefit from the clean energy initiative. Each biogas unit with a capacity of two cubic metres will cost around ₹35,000",
+      "source": "The Hindu National, 2027-01-01",
+      "url": "https://www.thehindu.com/news/national/bihar/bihar-to-install-one-lakh-biogas-plants/article71876623.ece"
+    },
+    {
+      "category": "India",
+      "icon": "🇮🇳",
+      "title": "J&K avalanche updates on December 31, 2026: 31 people dead, 25 missing; rescue efforts continue in Gurez",
+      "text": "PM Modi announces ₹2 lakh ex-gratia for the families of those dead and ₹50,000 for those injured; J&K CM Omar Abdullah meets Amit Shah, seeks additional NDRF teams, helicopters for avalanche rescue operations",
+      "source": "The Hindu National, 2027-01-01",
+      "url": "https://www.thehindu.com/news/national/jammu-and-kashmir/jammu-kashmir-bandipora-avalanche-weather-today-live-updates-december-31-2026/article71875826.ece"
+    },
+    {
+      "category": "Sports",
+      "icon": "🏆",
+      "title": "16 world championship medallists to feature in PWL",
+      "text": "The PWL's sixth season will be held from January 4 to 19 at the KD Jadhav Wrestling Arena in Delhi",
+      "source": "The Hindu Sport, 2026-12-31",
+      "url": "https://www.thehindu.com/sport/16-world-championship-medallists-to-feature-in-pwl/article71877753.ece"
+    },
+    {
+      "category": "Sports",
+      "icon": "🏆",
+      "title": "India, hosts USA among 5 teams to secure direct qualification in men’s cricket event at LA Olympics",
+      "text": "Cricket, which will be played in the T20 format at the LA Games, will return to the Olympic programme after a gap of 128 years.",
+      "source": "The Hindu Sport, 2026-12-31",
+      "url": "https://www.thehindu.com/sport/cricket/india-hosts-usa-among-5-teams-to-secure-direct-qualification-in-mens-cricket-event-at-la-olympics/article71877741.ece"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "How many years were mentioned in the story “Macron says in his farewell New Year’s Eve address that ’history will judge’ his 10 years in power”?",
+      "a": "10 years"
+    },
+    {
+      "q": "According to the report “Bihar to install one lakh biogas plants”, what monetary figure was mentioned?",
+      "a": "₹35,000"
+    },
+    {
+      "q": "According to the report “J&K avalanche updates on December 31, 2026: 31 people dead, 25 missing; rescue efforts continue…”, what monetary figure was mentioned?",
+      "a": "₹2 lakh"
+    },
+    {
+      "q": "In which city or place did the reported event take place?",
+      "a": "Delhi"
+    },
+    {
+      "q": "How many teams were mentioned in the story “India, hosts USA among 5 teams to secure direct qualification in men’s cricket event at LA Olympics”?",
+      "a": "5 teams"
+    }
+  ]
+}
