@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "date": "2027-01-02",
+  "title": "Daily General Knowledge",
+  "questions": [
+    {
+      "id": "static-ashoka-chakra-spokes",
+      "category": "National Symbols",
+      "q": "How many spokes are there in the Ashoka Chakra on India's national flag?",
+      "a": "24.",
+      "options": [
+        "12.",
+        "32.",
+        "24.",
+        "18."
+      ]
+    },
+    {
+      "id": "static-india-capital",
+      "category": "Indian General Knowledge",
+      "q": "What is the capital of India?",
+      "a": "New Delhi.",
+      "options": [
+        "Kolkata",
+        "Chennai",
+        "Mumbai",
+        "New Delhi."
+      ]
+    },
+    {
+      "id": "static-sports-olympics",
+      "category": "Sports",
+      "q": "How often are the Summer Olympic Games normally held?",
+      "a": "Every four years.",
+      "options": [
+        "Every four years.",
+        "Every three years.",
+        "Every two years.",
+        "Every five years."
+      ]
+    },
+    {
+      "id": "static-india-smallest-state",
+      "category": "Indian Geography",
+      "q": "Which is India's smallest state by area?",
+      "a": "Goa.",
+      "options": [
+        "Sikkim.",
+        "Manipur.",
+        "Tripura.",
+        "Goa."
+      ]
+    },
+    {
+      "id": "static-dandi-march",
+      "category": "Indian History",
+      "q": "Who led the Dandi March in 1930?",
+      "a": "Mahatma Gandhi.",
+      "options": [
+        "Subhas Chandra Bose.",
+        "Sardar Vallabhbhai Patel.",
+        "Jawaharlal Nehru.",
+        "Mahatma Gandhi."
+      ]
+    }
+  ]
+}

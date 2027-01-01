@@ -1,66 +1,66 @@
 {
   "schemaVersion": 3,
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "title": "Daily General Knowledge",
   "questions": [
     {
-      "id": "static-gk-human-heart",
-      "category": "Human Body",
-      "q": "How many chambers does the human heart have?",
-      "a": "Four.",
+      "id": "static-ashoka-chakra-spokes",
+      "category": "National Symbols",
+      "q": "How many spokes are there in the Ashoka Chakra on India's national flag?",
+      "a": "24.",
       "options": [
-        "Three.",
-        "Two.",
-        "Four.",
-        "Five."
+        "12.",
+        "32.",
+        "24.",
+        "18."
       ]
     },
     {
-      "id": "static-fundamental-rights",
-      "category": "Indian Polity",
-      "q": "Which part of the Indian Constitution lists Fundamental Rights?",
-      "a": "Part III.",
+      "id": "static-india-capital",
+      "category": "Indian General Knowledge",
+      "q": "What is the capital of India?",
+      "a": "New Delhi.",
       "options": [
-        "Part II.",
-        "Part III.",
-        "Part V.",
-        "Part IV."
+        "Kolkata",
+        "Chennai",
+        "Mumbai",
+        "New Delhi."
       ]
     },
     {
-      "id": "static-renewable-energy",
-      "category": "Environment",
-      "q": "Which energy source uses sunlight to generate electricity?",
-      "a": "Solar energy.",
-      "options": [
-        "Hydropower.",
-        "Wind energy.",
-        "Solar energy.",
-        "Geothermal energy."
-      ]
-    },
-    {
-      "id": "static-science-sun-star",
-      "category": "Science & Space",
-      "q": "What is the Sun?",
-      "a": "A star.",
-      "options": [
-        "A planet.",
-        "A comet.",
-        "A star.",
-        "A moon."
-      ]
-    },
-    {
-      "id": "static-sports-chess",
+      "id": "static-sports-olympics",
       "category": "Sports",
-      "q": "How many squares are there on a standard chessboard?",
-      "a": "64.",
+      "q": "How often are the Summer Olympic Games normally held?",
+      "a": "Every four years.",
       "options": [
-        "48.",
-        "64.",
-        "100.",
-        "32."
+        "Every four years.",
+        "Every three years.",
+        "Every two years.",
+        "Every five years."
+      ]
+    },
+    {
+      "id": "static-india-smallest-state",
+      "category": "Indian Geography",
+      "q": "Which is India's smallest state by area?",
+      "a": "Goa.",
+      "options": [
+        "Sikkim.",
+        "Manipur.",
+        "Tripura.",
+        "Goa."
+      ]
+    },
+    {
+      "id": "static-dandi-march",
+      "category": "Indian History",
+      "q": "Who led the Dandi March in 1930?",
+      "a": "Mahatma Gandhi.",
+      "options": [
+        "Subhas Chandra Bose.",
+        "Sardar Vallabhbhai Patel.",
+        "Jawaharlal Nehru.",
+        "Mahatma Gandhi."
       ]
     }
   ]
